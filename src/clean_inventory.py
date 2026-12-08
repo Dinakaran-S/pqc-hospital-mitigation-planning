@@ -6,20 +6,21 @@ from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import rsa, ec
 
 BASE = Path(__file__).resolve().parent.parent
-DATA = BASE / "data"
+RAW_DATA = BASE / "data" / "raw"
+PROCESSED_DATA = BASE / "data" / "processed"
 
 # JSON filename, website, sector
 SITES = [
-    ("cloudflare.json", "www.cloudflare.com", "Big Tech"),
-    ("google.json", "www.google.com", "Big Tech"),
-    ("sbi.json", "www.sbi.co.in", "Bank"),
-    ("hdfc.json", "www.hdfcbank.com", "Bank"),
-    ("iitm.json", "www.iitm.ac.in", "University"),
-    ("amrita.json", "www.amrita.edu", "University"),
-    ("india_gov.json", "www.india.gov.in", "Government"),
-    ("meity.json", "www.meity.gov.in", "Government"),
-    ("apollo.json", "www.apollohospitals.com", "Hospital"),
-    ("aiims_hospital.json", "www.aiims.edu", "Hospital"),
+    ("20261207_054247Z_cloudflare.json", "www.cloudflare.com", "Big Tech"),
+    ("20261207_062636Z_google.json", "www.google.com", "Big Tech"),
+    ("20261208_053738Z_sbi.json", "www.sbi.co.in", "Bank"),
+    ("20261208_054512Z_hdfc.json", "www.hdfcbank.com", "Bank"),
+    ("20261208_101850Z_iitm.json", "www.iitm.ac.in", "University"),
+    ("20261208_103642Z_amrita.json", "www.amrita.edu", "University"),
+    ("20261208_104121Z_india_gov.json", "www.india.gov.in", "Government"),
+    ("20261208_104452Z_meity.json", "www.meity.gov.in", "Government"),
+    ("20261208_104818Z_apollo.json", "www.apollohospitals.com", "Hospital"),
+    ("20261208_114553Z_aiims_hospital.json", "www.aiims.edu", "Hospital"),
 ]
 
 site_rows = []
@@ -27,7 +28,7 @@ cert_rows = []
 
 
 def load_json(filename):
-    with open(DATA / filename, encoding="utf-8") as f:
+    with open(RAW_DATA / filename, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -69,6 +70,7 @@ for filename, site, sector in SITES:
     ips = []
     pq_groups = set()
     pq_statuses = []
+
     tls_statuses = {
         "tls_1_0": [],
         "tls_1_1": [],
@@ -86,7 +88,7 @@ for filename, site, sector in SITES:
 
         result = deployment.get("scan_result") or {}
 
-        # Collect TLS results from every deployment
+        # Collect TLS results
         for version in tls_statuses:
             tls_statuses[version].append(
                 get_tls_support(result, version)
@@ -119,7 +121,7 @@ for filename, site, sector in SITES:
         else:
             pq_statuses.append("UNKNOWN")
 
-        # Extract certificates
+        # Extract certificate chains
         cert_info = result.get("certificate_info") or {}
         cert_result = cert_info.get("result") or {}
 
@@ -148,6 +150,7 @@ for filename, site, sector in SITES:
 
                 cert_rows.append({
                     "site": site,
+                    "server_deployment": deployment_index,
                     "deployment": dep_cert_index + 1,
                     "chain_position": cert_index + 1,
                     "certificate_role": (
@@ -160,13 +163,13 @@ for filename, site, sector in SITES:
                     "issuer": cert.issuer.rfc4514_string(),
                     "not_before": cert.not_valid_before_utc.isoformat(),
                     "not_after": cert.not_valid_after_utc.isoformat(),
-                    "is_self_signed": str(
+                    "is_self_issued": str(
                         cert.subject == cert.issuer
                     ).lower(),
                     "chain_length": len(chain),
                 })
 
-    # Aggregate TLS results across deployments
+    # Aggregate TLS results
     tls_final = {
         version: aggregate_status(statuses)
         for version, statuses in tls_statuses.items()
@@ -201,7 +204,7 @@ def write_csv(filename, rows):
         return
 
     with open(
-        DATA / filename,
+        PROCESSED_DATA / filename,
         "w",
         newline="",
         encoding="utf-8"
@@ -216,11 +219,13 @@ def write_csv(filename, rows):
         writer.writerows(rows)
 
 
-# Generate inventory files
+# Generate processed inventory files
+PROCESSED_DATA.mkdir(parents=True, exist_ok=True)
+
 write_csv("sites.csv", site_rows)
 write_csv("certs.csv", cert_rows)
 
 print("EXTRACTION COMPLETE")
 print("Sites:", len(site_rows))
 print("Certificates:", len(cert_rows))
-print("Files created: data/sites.csv and data/certs.csv")
+print("Files created: data/processed/sites.csv and data/processed/certs.csv")
