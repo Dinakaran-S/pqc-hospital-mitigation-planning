@@ -164,3 +164,9 @@ These are observations from the collected scans, not permanent configuration cla
 ## 10. Research Scope
 
 This project is an academic research prototype intended to investigate practical post-quantum mitigation planning. It is not a production security scanner or a certification of organizational security.
+
+## ML-KEM Benchmark Documentation
+
+The repository includes a reproducible ML-KEM implementation benchmark using liboqs.
+
+See [ML-KEM Benchmark Methodology](docs/mlkem_benchmark_methodology.md) for the native build configuration, experimental methodology, benchmark results, limitations, and reproduction instructions.

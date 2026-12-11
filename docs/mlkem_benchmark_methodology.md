@@ -55,9 +55,61 @@ The Release configuration included:
 
 The Python wrapper was explicitly verified to load the Release DLL:
 
-`C:\Users\dinak\_oqs-release\bin\oqs.dll`
+`%USERPROFILE%\_oqs-release\bin\oqs.dll`
 
 The loaded library reported version `0.16.0`.
+
+### 2.3 Reproducing the Native Release Build
+
+The native library was built from the liboqs 0.16.0 source release using CMake and Microsoft Visual Studio 18 (2026), targeting x64.
+
+Source repository: https://github.com/open-quantum-safe/liboqs
+
+Source version: `0.16.0`
+
+The following PowerShell commands reproduce the documented Release configuration.
+
+**Configure:**
+
+```powershell
+cmake -S "$env:USERPROFILE\liboqs-src" `
+      -B "$env:USERPROFILE\liboqs-release-build" `
+      -G "Visual Studio 18 2026" `
+      -A x64 `
+      -DCMAKE_INSTALL_PREFIX="$env:USERPROFILE\_oqs-release" `
+      -DBUILD_SHARED_LIBS=ON `
+      -DOQS_BUILD_ONLY_LIB=ON `
+      -DOQS_DIST_BUILD=ON `
+      -DOQS_USE_OPENSSL=OFF `
+      -DOQS_OPT_TARGET=auto `
+      -DOQS_ENABLE_KEM_ML_KEM=ON
+```
+
+**Build:**
+
+```powershell
+cmake --build "$env:USERPROFILE\liboqs-release-build" --config Release --parallel
+```
+
+**Install:**
+
+```powershell
+cmake --install "$env:USERPROFILE\liboqs-release-build" --config Release
+```
+
+**Verify the installed library:**
+
+```powershell
+$env:OQS_INSTALL_PATH = "$env:USERPROFILE\_oqs-release"
+
+Test-Path "$env:OQS_INSTALL_PATH\bin\oqs.dll"
+
+python -c "import oqs; print(oqs.oqs_version()); print(oqs.native()._name)"
+```
+
+The expected library version is `0.16.0`, and the loaded DLL should be located under the `_oqs-release\bin` directory.
+
+The build configuration records the settings used in this experiment. Reproduction on another machine may require compatible CMake, compiler, and Visual Studio installations.
 
 ## 3. Benchmark Configuration
 
