@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action-aware PQC mitigation planning</title>
+<meta name="claude:search" content="Results page for an open research benchmark that plans post-quantum cryptography mitigation for hospital cryptographic inventories. Shows planner comparison, sensitivity charts, action mix and parameter sources, all on synthetic data. Also called a results dashboard or research companion page.">
+<style>
+/* layout idea: one reading column, figures full width, tables as ledgers */
+:root{--bg:#f6f7f4;--surface:#ffffff;--ink:#1c2420;--muted:#5a665f;--line:#d9ded6;--accent:#0b6b5f;--warn:#9a5b00;--warnbg:#fff4de;
+--c1:#0072B2;--c2:#D55E00;--c3:#009E73;--c4:#CC79A7;--c5:#E69F00;--c6:#56B4E9;--c7:#8a8a8a;
+--display:"Fraunces",Georgia,serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131815;--surface:#1b221e;--ink:#e8ede9;--muted:#9aa89f;--line:#2e3832;--accent:#4cc3b0;--warn:#f0b35a;--warnbg:#2b2417}}
+:root[data-theme="dark"]{--bg:#131815;--surface:#1b221e;--ink:#e8ede9;--muted:#9aa89f;--line:#2e3832;--accent:#4cc3b0;--warn:#f0b35a;--warnbg:#2b2417;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+h2{font-size:1.45rem;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.sub{color:var(--muted);max-width:68ch}
+.banner{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:.95rem;max-width:none}
+section{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.95rem}
+select,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.chip i{width:14px;height:4px;border-radius:2px;display:inline-block}
+button.chip[aria-pressed="true"]{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+button.chip[aria-pressed="false"]{opacity:.45}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.93rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;white-space:nowrap}
+.bar{display:block;height:8px;border-radius:4px;background:var(--c1);min-width:2px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;border:1px solid var(--line);white-space:nowrap}
+.pill.assumption{color:var(--warn);border-color:var(--warn)}
+.pill.source-checked{color:var(--accent);border-color:var(--accent)}
+.pill.derived-from-repo{color:var(--c1);border-color:var(--c1)}
+.pill.unverified{color:var(--c2);border-color:var(--c2)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--muted);font:12px var(--body)}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.5 var(--mono);margin:0}
+.note{color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="note" id="meta"></p>
+<h1>Action-aware post-quantum mitigation planning for hospital cryptographic inventories</h1>
+<p class="sub">An open benchmark and planner. For each cryptographic asset it chooses one action (do nothing, compensate, reduce retention, hybridize, migrate) to minimise expected exposure to harvest-now-decrypt-later attacks under a budget, with vendor-controlled assets either blocked or delayed.</p>
+<p class="banner"><strong>Read this first.</strong> Every number on this page comes from synthetic inventories and assumed parameters (see the sources table below). They show how the methods behave under stated assumptions. They are not findings about any real hospital.</p>
+</header>
+
+<section id="bench">
+<h2>Planner comparison</h2>
+<p class="sub">Mean residual exposure relative to doing nothing (1.0), over the benchmark grid: three budgets, both vendor readings, all seeds. Lower is better.</p>
+<div class="card"><table id="benchTable"></table></div>
+<p class="note">Most of the optimizer's lead comes from having actions other than migration, not from ordering assets better or from solving exactly. If those actions are much less effective than assumed, the lead shrinks (see the effectiveness sweep).</p>
+</section>
+
+<section id="sweep">
+<h2>Sensitivity sweeps</h2>
+<div class="controls">
+<label>Parameter <select id="exp"></select></label>
+<span role="group" aria-label="Vendor reading"><button id="mBlocked" aria-pressed="true">Vendor blocked</button> <button id="mDelayed" aria-pressed="false">Vendor delayed</button></span>
+</div>
+<div class="legend" id="legend" role="group" aria-label="Methods shown"></div>
+<div class="card"><svg id="sweepSvg" viewBox="0 0 900 380" role="img" aria-label="Sensitivity chart"></svg></div>
+<p class="note" id="expNote"></p>
+</section>
+
+<section id="scen">
+<h2>Earlier or later quantum arrival</h2>
+<p class="sub">The central scenario set puts arrival at 8, 15 or 25 years. The short-horizon stress set puts it at 5, 7 or 9. Both are assumptions, not forecasts.</p>
+<div class="controls"><label>Budget <select id="scenBudget"></select></label></div>
+<div class="card"><table id="scenTable"></table></div>
+</section>
+
+<section id="usage">
+<h2>What the optimizer chooses</h2>
+<p class="sub">Share of assets given each action, by budget.</p>
+<div class="controls"><span role="group" aria-label="Vendor reading"><button id="uBlocked" aria-pressed="true">Vendor blocked</button> <button id="uDelayed" aria-pressed="false">Vendor delayed</button></span></div>
+<div class="card"><svg id="usageSvg" viewBox="0 0 900 320" role="img" aria-label="Action mix by budget"></svg></div>
+<div class="legend" id="usageLegend"></div>
+</section>
+
+<section id="params">
+<h2>Where each parameter comes from</h2>
+<p class="sub">Status: <span class="pill source-checked">source-checked</span> read from the cited source; <span class="pill derived-from-repo">derived-from-repo</span> computed from this repository's own data; <span class="pill assumption">assumption</span> chosen by us; <span class="pill unverified">unverified</span> not confirmed.</p>
+<div class="card"><table id="paramTable"></table></div>
+</section>
+
+<section id="repro">
+<h2>Reproduce and extend</h2>
+<pre>pip install -r requirements-pqcplan.txt
+python -m pytest -q
+python -m pqcplan.reproduce        # regenerates results/
+python scripts/build_site.py       # regenerates this page
+python -m pqcplan.score --planner mymodule:my_planner   # score your own planner</pre>
+<p class="note">Planners and actions are plug-ins registered by name. Inventories can come from a CycloneDX CBOM enriched with the <code>hcbom:</code> healthcare property set. See the repository's <code>docs/</code> folder.</p>
+</section>
+
+<footer>Related work, verification status of every citation and known limits are in <code>docs/literature.md</code>. No claim of novelty is made.</footer>
+</main>
+<script>
+const D=__DATA__;
+const NS="http://www.w3.org/2000/svg";
+const LABEL={optimizer:"Action-aware optimizer",greedy_action:"Greedy action",migrate_only_optimal:"Migrate-only optimum",cost_of_delay:"Cost of delay",rank_risk:"Rank by risk",europol_style:"Europol-style",europol_scored:"Europol scored",aivd_handbook:"AIVD handbook",rank_mosca:"Rank by Mosca margin",rank_density:"Rank by benefit per cost",rank_lifetime:"Rank by lifetime",rank_weight:"Rank by weight",random_migrate:"Random migrate",defer_all:"Do nothing",opt_no_retention:"Optimizer without retention"};
+const COLORS=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c6)","var(--c7)"];
+const lab=m=>LABEL[m]||m;
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const h=(t,a={},kids=[])=>{const e=document.createElement(t);for(const k in a)k==="text"?e.textContent=a[k]:e.setAttribute(k,a[k]);kids.forEach(c=>e.appendChild(c));return e};
+const f3=x=>x.toFixed(3);
+document.getElementById("meta").textContent=`pqcplan ${D.meta.version} · ${D.meta.benchmark} · generator ${D.meta.generator} · ${D.meta.seeds} seeds × ${D.meta.n_assets} assets`;
+
+// benchmark table
+(function(){
+ const t=document.getElementById("benchTable");
+ t.appendChild(h("tr",{},["Method","Mean relative exposure","","Regret vs best"].map(x=>h("th",{text:x}))));
+ D.bench.forEach(r=>{
+  const bar=h("span",{class:"bar"});bar.style.width=Math.max(2,r.mean_relative_exposure*100)+"%";
+  if(r.method==="optimizer")bar.style.background="var(--accent)";
+  const c=h("td",{style:"width:32%"},[bar]);
+  t.appendChild(h("tr",{},[h("td",{text:lab(r.method)}),h("td",{class:"n",text:f3(r.mean_relative_exposure)}),c,h("td",{class:"n",text:f3(r.mean_regret_vs_best)})]));
+ });
+})();
+
+// sweeps
+const SHOW0=["optimizer","migrate_only_optimal","cost_of_delay","rank_risk","europol_scored","aivd_handbook","rank_mosca"];
+const on=new Set(SHOW0);
+let mode="blocked";
+const EXPS={budget_fraction:["Budget (share of full migration cost)","Larger budgets help every method; the gap between action-aware and migrate-only plans stays large."],blocked_share:["Share of vendor-controlled assets","More vendor control raises exposure. The delayed reading is milder than the blocked one."],arrival_shift:["Shift in quantum arrival years","Moves of -5 to +10 years change results by a few points: long-lived records dominate."],effectiveness_scale:["Scale on non-migration action effectiveness","At 0.25 the optimizer's lead over migrate-only nearly vanishes. The finding depends on this assumption."],vendor_delay:["Extra delay for vendor-dependent actions (years)","Only meaningful for the delayed reading."],retention_factor:["Retention lifetime multiplier","Retention is rarely chosen, even when much stronger."]};
+const expSel=document.getElementById("exp");
+Object.keys(EXPS).forEach(k=>expSel.appendChild(h("option",{value:k,text:EXPS[k][0]})));
+const methods=[...new Set(D.sweeps.map(r=>r.method))].filter(m=>m!=="defer_all");
+const colorOf=m=>COLORS[Math.max(0,SHOW0.indexOf(m))%COLORS.length];
+function drawLegend(){
+ const lg=document.getElementById("legend");lg.textContent="";
+ methods.forEach(m=>{const b=h("button",{class:"chip","aria-pressed":on.has(m)},[h("i"),document.createTextNode(lab(m))]);
+  b.firstChild.style.background=SHOW0.includes(m)?colorOf(m):"var(--c7)";
+  b.onclick=()=>{on.has(m)?on.delete(m):on.add(m);drawLegend();drawSweep()};lg.appendChild(b)});
+}
+function drawSweep(){
+ const exp=expSel.value;
+ if(exp==="vendor_delay"&&mode==="blocked")setMode("delayed");
+ document.getElementById("mBlocked").disabled=exp==="vendor_delay";
+ const rows=D.sweeps.filter(r=>r.experiment===exp&&r.vendor_mode===mode&&on.has(r.method));
+ const svg=document.getElementById("sweepSvg");svg.textContent="";
+ const W=900,H=380,L=56,R=20,T=14,B=48;
+ const xs=[...new Set(D.sweeps.filter(r=>r.experiment===exp).map(r=>r.value))].sort((a,b)=>a-b);
+ const x0=xs[0],x1=xs[xs.length-1];
+ const X=v=>L+(x1===x0?0.5:(v-x0)/(x1-x0))*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
+ for(let g=0;g<=1.0001;g+=0.2){el("line",{x1:L,x2:W-R,y1:Y(g),y2:Y(g),stroke:"var(--line)"},svg);el("text",{x:L-8,y:Y(g)+4,"text-anchor":"end"},svg).textContent=g.toFixed(1)}
+ xs.forEach(v=>{el("text",{x:X(v),y:H-B+18,"text-anchor":"middle"},svg).textContent=v});
+ el("text",{x:(L+W-R)/2,y:H-8,"text-anchor":"middle"},svg).textContent=EXPS[exp][0];
+ const yl=el("text",{x:14,y:(T+H-B)/2,"text-anchor":"middle",transform:`rotate(-90 14 ${(T+H-B)/2})`},svg);yl.textContent="Relative exposure (1 = do nothing)";
+ [...on].forEach(m=>{
+  const pts=rows.filter(r=>r.method===m).sort((a,b)=>a.value-b.value);if(!pts.length)return;
+  const col=SHOW0.includes(m)?colorOf(m):"var(--c7)";
+  el("path",{d:pts.map((p,i)=>(i?"L":"M")+X(p.value)+" "+Y(p.m)).join(""),fill:"none",stroke:col,"stroke-width":2.2},svg);
+  pts.forEach(p=>{const c=el("circle",{cx:X(p.value),cy:Y(p.m),r:3.6,fill:col},svg);el("title",{},c).textContent=`${lab(m)}, ${p.value}: ${f3(p.m)} (sd ${f3(p.sd)})`});
+ });
+ document.getElementById("expNote").textContent=EXPS[exp][1]+" Hover a point for its value and standard deviation across seeds.";
+}
+function setMode(m){mode=m;document.getElementById("mBlocked").setAttribute("aria-pressed",m==="blocked");document.getElementById("mDelayed").setAttribute("aria-pressed",m==="delayed")}
+document.getElementById("mBlocked").onclick=()=>{setMode("blocked");drawSweep()};
+document.getElementById("mDelayed").onclick=()=>{setMode("delayed");drawSweep()};
+expSel.onchange=drawSweep;
+drawLegend();drawSweep();
+
+// scenario table
+(function(){
+ const bs=[...new Set(D.scen.map(r=>r.budget_fraction))].sort();
+ const sel=document.getElementById("scenBudget");bs.forEach(b=>sel.appendChild(h("option",{value:b,text:Math.round(b*100)+"% of full migration cost"})));
+ sel.value=0.25;
+ function draw(){
+  const t=document.getElementById("scenTable");t.textContent="";
+  t.appendChild(h("tr",{},["Method","Blocked, central","Blocked, short","Delayed, central","Delayed, short"].map(x=>h("th",{text:x}))));
+  const get=(m,s,v)=>{const r=D.scen.find(r=>r.method===m&&r.scenario_set===s&&r.vendor_mode===v&&String(r.budget_fraction)===String(sel.value));return r?f3(r.mean_relative_exposure):""};
+  ["optimizer","greedy_action","migrate_only_optimal","cost_of_delay","rank_risk","europol_scored","aivd_handbook","rank_mosca"].forEach(m=>{
+   t.appendChild(h("tr",{},[h("td",{text:lab(m)}),...[["central-v1","blocked"],["short-v1","blocked"],["central-v1","delayed"],["short-v1","delayed"]].map(([s,v])=>h("td",{class:"n",text:get(m,s,v)}))]))});
+ }
+ sel.onchange=draw;draw();
+})();
+
+// action usage stacked bars
+(function(){
+ const ACTS=["defer","compensate","retain","retain_purge","hybridize","migrate","compensate_sig","migrate_sig"];
+ const acts=ACTS.filter(a=>D.usage.some(r=>r.action===a));
+ const col=a=>COLORS[acts.indexOf(a)%COLORS.length];
+ const lg=document.getElementById("usageLegend");
+ acts.forEach(a=>{const s=h("span",{class:"chip"},[h("i"),document.createTextNode(a)]);s.firstChild.style.background=col(a);lg.appendChild(s)});
+ let um="blocked";
+ function draw(){
+  const svg=document.getElementById("usageSvg");svg.textContent="";
+  const W=900,H=320,L=56,R=20,T=14,B=44;
+  const bs=[...new Set(D.usage.map(r=>r.budget_fraction))].sort((a,b)=>a-b);
+  const bw=(W-L-R)/bs.length*0.7,step=(W-L-R)/bs.length;
+  for(let g=0;g<=1.0001;g+=0.25){const y=T+(1-g)*(H-T-B);el("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"var(--line)"},svg);el("text",{x:L-8,y:y+4,"text-anchor":"end"},svg).textContent=Math.round(g*100)+"%"}
+  bs.forEach((b,i)=>{
+   let acc=0;const x=L+i*step+(step-bw)/2;
+   acts.forEach(a=>{const r=D.usage.find(r=>r.vendor_mode===um&&r.budget_fraction===b&&r.action===a);if(!r||!r.share_of_assets)return;
+    const hgt=r.share_of_assets*(H-T-B),y=T+(H-T-B)-acc-hgt;acc+=hgt;
+    const rc=el("rect",{x,y,width:bw,height:hgt,fill:col(a)},svg);el("title",{},rc).textContent=`${a}: ${(r.share_of_assets*100).toFixed(1)}% of assets at ${Math.round(b*100)}% budget`});
+   el("text",{x:x+bw/2,y:H-B+18,"text-anchor":"middle"},svg).textContent=Math.round(b*100)+"%";
+  });
+  el("text",{x:(L+W-R)/2,y:H-8,"text-anchor":"middle"},svg).textContent="Budget (share of full migration cost)";
+  document.getElementById("uBlocked").setAttribute("aria-pressed",um==="blocked");document.getElementById("uDelayed").setAttribute("aria-pressed",um==="delayed");
+ }
+ document.getElementById("uBlocked").onclick=()=>{um="blocked";draw()};
+ document.getElementById("uDelayed").onclick=()=>{um="delayed";draw()};
+ draw();
+})();
+
+// parameters
+(function(){
+ const t=document.getElementById("paramTable");
+ t.appendChild(h("tr",{},["Parameter","Value","Status","Source and note"].map(x=>h("th",{text:x}))));
+ D.params.forEach(p=>t.appendChild(h("tr",{},[h("td",{text:p.parameter}),h("td",{text:p.value}),h("td",{},[h("span",{class:"pill "+p.status,text:p.status})]),h("td",{text:[p.reference,p.note].filter(Boolean).join(" — ")})])));
+})();
+</script>
+</body>
+</html>
