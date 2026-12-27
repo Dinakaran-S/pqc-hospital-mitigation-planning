@@ -274,6 +274,9 @@ def enrich_cbom(document, rows):
 
 
 def main(argv):
+    if argv[:1] in (["--help"], ["-h"]):
+        print(__doc__)
+        return 0
     if len(argv) == 4 and argv[0] == "--enrich":
         import csv
         with open(argv[1], encoding="utf-8") as f:
