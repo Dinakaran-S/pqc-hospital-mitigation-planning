@@ -41,7 +41,7 @@ See also the new leads in `docs/resources.md` (Europol prioritisation paper, AIV
 - NIST FIPS 203 (ML-KEM): standard, but not opened here. The key and ciphertext sizes we use come from this repository's own benchmark output.
 - The IETF hybrid key-exchange draft for X25519MLKEM768: not opened.
 - Smith's rule (weighted shortest processing time, W. E. Smith 1956): not opened; cite from the original or a scheduling textbook.
-- "PQC Planner": no paper or tool found by this name. Add the citation if you have one.
+- "PQC Planner": the project master record names it as Gharote et al., COMSNETS 2026 (poster track) and says it was read in full; an earlier web search here did not find it. The paper PDF was supplied and checked on 27 Dec 2026 (DOI 10.1109/COMSNETS67989.2026.11418114). Notes: `notes/pqc_planner.md`; table: `docs/prior_art.csv`.
 
 ## Gap statement the author may want to test
 

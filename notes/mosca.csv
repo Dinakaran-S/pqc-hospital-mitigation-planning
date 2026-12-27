@@ -1,0 +1,7 @@
+data_type,X_years_confidential,Y_years_migration,reason_X,reason_Y,Z10,Z15,Z20
+Clinical record (EHR),30,5,assumption: records kept for decades,assumption: vendor-hosted systems are slow to change,"=IF(B2+C2>10,""RISK"",""ok"")","=IF(B2+C2>15,""RISK"",""ok"")","=IF(B2+C2>20,""RISK"",""ok"")"
+Medical imaging archive (PACS),25,6,assumption: long retention of studies,assumption: archives and modalities depend on vendors,"=IF(B3+C3>10,""RISK"",""ok"")","=IF(B3+C3>15,""RISK"",""ok"")","=IF(B3+C3>20,""RISK"",""ok"")"
+Genomic data,50,4,assumption: sensitive for a lifetime and beyond,assumption: research systems are easier to change,"=IF(B4+C4>10,""RISK"",""ok"")","=IF(B4+C4>15,""RISK"",""ok"")","=IF(B4+C4>20,""RISK"",""ok"")"
+Billing and payment data,7,3,assumption: statutory retention of several years,assumption: standard IT stack,"=IF(B5+C5>10,""RISK"",""ok"")","=IF(B5+C5>15,""RISK"",""ok"")","=IF(B5+C5>20,""RISK"",""ok"")"
+Telemedicine session,5,2,assumption: content rarely needed after the visit,assumption: modern software stacks,"=IF(B6+C6>10,""RISK"",""ok"")","=IF(B6+C6>15,""RISK"",""ok"")","=IF(B6+C6>20,""RISK"",""ok"")"
+Bedside device telemetry,8,8,assumption: moderate clinical value,assumption: device refresh cycles are long,"=IF(B7+C7>10,""RISK"",""ok"")","=IF(B7+C7>15,""RISK"",""ok"")","=IF(B7+C7>20,""RISK"",""ok"")"

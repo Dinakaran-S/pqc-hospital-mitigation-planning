@@ -8,4 +8,4 @@ scan_start_utc,scan_end_utc,site,sector,resolved_ips,provider,tls10,tls11,tls12,
 2026-12-08T10:41:21.975935Z,2026-12-08T10:41:39.335068Z,www.india.gov.in,Government,23.53.240.225,Not verified,false,false,true,true,true,X25519MLKEM768,SSLyze 7.0.1 supported_groups scan,
 2026-12-08T10:44:52.957462Z,2026-12-08T10:45:17.269059Z,www.meity.gov.in,Government,23.53.240.210,Not verified,false,false,true,true,true,X25519MLKEM768,SSLyze 7.0.1 supported_groups scan,
 2026-12-08T10:48:18.106154Z,2026-12-08T10:48:36.310706Z,www.apollohospitals.com,Hospital,4.187.151.192,Not verified,false,false,false,true,false,,SSLyze 7.0.1 supported_groups scan,
-2026-12-08T11:45:53.201732Z,2026-12-08T11:46:18.799321Z,www.aiims.edu,Hospital,203.115.96.82,Not verified,true,true,true,false,false,,SSLyze 7.0.1 supported_groups scan,
+2026-12-08T11:45:53.201732Z,2026-12-08T11:46:18.799321Z,www.aiims.edu,Hospital,203.115.96.82,Not verified,true,true,true,false,false,,SSLyze 7.0.1 supported_groups scan,no TLS 1.3 so hybrid key exchange is not applicable; accepts TLS 1.0/1.1

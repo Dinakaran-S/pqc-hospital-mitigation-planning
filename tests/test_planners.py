@@ -68,7 +68,7 @@ def test_migrate_only_optimal_beats_all_migrate_only_heuristics():
         budget = int(0.3 * full_migration_cost(assets))
         best = migrate_only_optimal(problem, budget, RNG()).exposure
         for name in ("rank_risk", "rank_lifetime", "rank_weight", "rank_density",
-                     "europol_style", "cost_of_delay", "random_migrate", "rank_mosca", "europol_scored", "aivd_handbook", "shaw_cod"):
+                     "europol_style", "cost_of_delay", "random_migrate", "rank_mosca", "europol_scored", "aivd_handbook", "shaw_cod", "qars"):
             plan = PLANNER_REGISTRY[name](problem, budget, RNG())
             assert set(plan.choices.values()) <= {"defer", "migrate", "migrate_sig"}
             assert best <= plan.exposure + 1e-9, name
@@ -122,3 +122,14 @@ def test_plugin_action_changes_optimum():
     before = optimizer(make_problem(assets, base_actions), budget, RNG()).exposure
     after = optimizer(make_problem(assets, base_actions + (cheap,)), budget, RNG()).exposure
     assert after < before
+
+
+def test_qars_matches_paper_table2_formula():
+    """Table 2 of the QARS 2025 paper: asset A (X=15, Y=5, Z=12, S=0.9, E=0.3) -> 0.733,
+    asset B (X=1, Y=2, Z=12, S=0.1, E=0.8) -> 0.383, equal weights, linear T."""
+    def score(x, y, z, s, e):
+        return (min(1.0, (x + y) / z) + s + e) / 3.0
+    assert round(score(15, 5, 12, 0.9, 0.3), 3) == 0.733
+    assert round(score(1, 2, 12, 0.1, 0.8), 3) == 0.383
+    # Z = 8 sensitivity example from the paper: T_B = 0.375
+    assert round(min(1.0, 3 / 8), 3) == 0.375

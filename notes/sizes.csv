@@ -1,0 +1,6 @@
+algorithm,purpose,public_key_bytes,second_value_name,second_value_bytes,source
+X25519,key exchange,32,shared_secret,32,RFC 7748
+ML-KEM-768,key encapsulation,1184,ciphertext,1088,NIST FIPS 203
+Ed25519,signature,32,signature,64,RFC 8032
+ML-DSA-65,signature,1952,signature,3309,NIST FIPS 204
+RSA-2048,key exchange and signature,256,signature,256,RFC 8017 (modulus length; DER-encoded keys are larger)

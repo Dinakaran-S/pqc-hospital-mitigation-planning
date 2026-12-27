@@ -147,6 +147,50 @@ def mosca_margin(problem, asset):
 rank_mosca = _ranking("rank_mosca", mosca_margin)
 
 
+# QARS (Grigaliunas and Bruzgiene, Electronics 2025, 14, 3338), Eq. (2)-(8):
+#   QARS = wT*T + wS*S + wE*E, equal weights 1/3 in the baseline calibration;
+#   T = min(1, (X + Y)/Z) (the paper's linear surrogate; Table 2 uses it);
+#   S = g(sensitivity label), e.g. g(Low) = 0.25, g(Critical) = 1;
+#   E = v*q, v = 1 if RSA/ECC/DH is in use else 0, q in [0,1] harvestability.
+_QARS_SENSITIVITY = (0.25, 0.50, 0.75, 1.00)   # Low, Moderate, High, Critical;
+#   the paper gives only the end points, the middle two values are OUR assumption.
+
+
+@register_planner("qars")
+def qars(problem, budget, rng):
+    """QARS 2025 score as a ranking baseline (formulas read from the paper).
+
+    The formulas are the paper's. MAPPING OF OUR FIELDS IS AN ASSUMPTION:
+    X = data lifetime; Y = migration delay (+ vendor delay if blocked); Z = mean
+    arrival over our scenarios; sensitivity label = quartile of asset weight;
+    v = 1 for key-exchange assets (signature assets: v = 1 as well, although the
+    paper says integrity risk is not modelled); q = 0.8 for key exchange and 0.2
+    for signatures (the paper gives no values for q). Order: QARS high first,
+    migrate in order while budget remains.
+    """
+    z = sum(sc.probability * sc.arrival_year for sc in problem.scenarios)
+    weights = sorted(a.weight for a in problem.assets)
+    n = len(weights)
+    cuts = [weights[(n * k) // 4] for k in (1, 2, 3)] if n >= 4 else [0, 0, 0]
+
+    def label(w):
+        return sum(1 for c in cuts if w >= c)
+
+    def score(a):
+        mig = migration_option(problem, a)
+        if mig is None:
+            return float("-inf")
+        action = next(x for x in problem.actions if x.name == mig.action)
+        y = action.delay_years + extra_delay(a, action, problem.vendor)
+        t = min(1.0, (a.data_lifetime_years + y) / z)
+        sens = _QARS_SENSITIVITY[label(a.weight)]
+        expo = 1.0 * (0.8 if a.role == "kex" else 0.2)
+        return (t + sens + expo) / 3.0
+
+    order = sorted(problem.assets, key=score, reverse=True)
+    return make_plan("qars", fill_in_order(problem, order, budget))
+
+
 def europol_levels(problem, n_levels=5):
     """Ordinal quantum-risk level 1..n_levels from exposure-if-deferred ranks."""
     ordered = sorted(problem.assets, key=lambda a: defer_exposure(problem, a))

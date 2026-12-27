@@ -16,7 +16,7 @@ Three features make a hospital inventory different from the financial and enterp
 2. **Vendor control.** Much of the cryptography sits inside vendor-managed products such as medical devices, imaging systems and electronic health record platforms. The hospital often cannot migrate these on its own schedule. A healthcare network measurement report (Forescout, 2026, vendor report) finds that medical-device and IoT traffic lags IT in PQC adoption **[verify as grey literature]**.
 3. **Mitigation is more than migration.** When migration is blocked or unaffordable, a hospital can still reduce harm, for example by adding a compensating control around a link, by shortening how long data is kept, or by deploying a hybrid scheme. These are different actions with different costs, effects and delays.
 
-Our own small survey illustrates the gap between deployment and readiness: of ten hospital-related public endpoints, nine support TLS 1.3, two still accept legacy TLS versions, and five negotiate hybrid post-quantum key exchange (see `notes/data_reconciliation.md`; ten endpoints is too few to generalise).
+Our own small survey illustrates the gap between deployment and readiness: of ten public endpoints (two of them hospital sites, the rest comparison sectors), nine support TLS 1.3, two still accept legacy TLS versions, and five negotiate hybrid post-quantum key exchange (see `notes/data_reconciliation.md`; ten endpoints is too few to generalise).
 
 ### 1.3 What this work does
 

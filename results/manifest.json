@@ -1,5 +1,5 @@
 {
-  "pqcplan_version": "0.2.0",
+  "pqcplan_version": "0.3.0",
   "benchmark": "pqcplan-bench-v1",
   "generator_version": "pqcplan-inventory-v1.0",
   "seeds": [
@@ -56,15 +56,20 @@
     "ablation.csv": "33e40ad327571129b8462bf232a7133331b53242b721e676568cb77f0a8e00c6",
     "action_sets.csv": "e62ac6e61a3f3abe4179b942c614e0b27cfe335e193d316b4958c74a6b536bf6",
     "action_usage.csv": "2383797226d4732f120387215e0d9abf7cc1174dff78e66ad843187d41eaa637",
-    "benchmark_scores.csv": "a360f87d609155ce05a5d42680978f6e51a4aceb88eeba199e71e6a5b2204b3a",
+    "benchmark_scores.csv": "8c0df0097d08e3f05e7b00cd805f2e754cbf861f6ea759b57e77a968c665314b",
     "breakeven.csv": "c73be0410c9b17ff7485292f2f30fed984371f65eef357f86ff105feb9ef58ba",
     "cbom_bench_seed0.json": "fb598ebb969ed7f8cef1d0743c83d009f86c86c0f556b64dc78b80825089b4df",
+    "fanout.csv": "d1cb8520a0c5caeb71f8fa195ce8ce1204d5c00bade5b2a1171789c9dfdd6a92",
+    "fanout_summary.csv": "7198b04b2ed58f76367cf43b496dae0aa6cf219e6d66a68059c770a5000b3056",
     "funding_split.csv": "f17ba665030880697f5a331ce79ce7e5b550671de9c12959ec341b9e507a3385",
+    "gateway_sensitivity.csv": "88ad1be499e5ec471ea7a2f96c0a4444ab9cfc819ab0f5c987f1cac3eda4d200",
     "inventory_bench_seed0.csv": "d4bd1b450f297affd8aa57e9690cd171616b36a5040679e24cde3dcfd3587e48",
+    "lattice.csv": "5a1e39af93665ccef34607f9e67803350376915e6b60ea78e50fe694fac2780e",
     "paired_stats.csv": "c0003c116c11cd6667d9d919c8c9ae648db24a824454e743db44e15aabdba6a9",
     "parameters.md": "9c832edb8ed4c67091565a6c0630ca4f597d3680e4f4abeb3ca426aeb8725a3d",
-    "scenario_sets.csv": "ff2678650b2a15ddd3fe84f7d6f74e9395793e97fe923254f80f4111a78d04ec",
-    "sweeps.csv": "dea3296252d0f7a851c1a49458202aa154e2e925d36a1d11c10a1b2eb3de0249",
-    "sweeps_summary.csv": "1f9623cb8f01cc14355c975e02f953658de5d504e716689c175bf353198ba67e"
+    "regime_map.csv": "13e8a1d6e4d6805db794b0288f8c40d493f906c724ad5025509345a6fa4436d3",
+    "scenario_sets.csv": "4dad5885b803394c5a8f8546a7b94a6abeb7364cd5bafeac654670d40363c524",
+    "sweeps.csv": "bcae968bf2960e5dddac4b3a022f5801f8c26f18c3b8b4fdec5377390afe766e",
+    "sweeps_summary.csv": "081d4c395487da174f4818e3ed878f5531db68bb426e2a491367a874c26b6d8b"
   }
 }

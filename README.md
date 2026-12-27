@@ -1,25 +1,41 @@
 # Action-Aware Post-Quantum Mitigation Planning for Hospital Cryptographic Inventories
 
-An open, reusable benchmark and planner for choosing **which post-quantum protection step to take for each cryptographic asset** (do nothing, compensate, reduce retention, hybridize, migrate) under a budget, when some assets are controlled by vendors.
+**The primary purpose of this project is the action-aware planning system.** Most post-quantum prioritization methods rank assets and migrate them in order. A hospital cannot always do that: some assets are controlled by vendors and cannot migrate in time, and some of the cheapest protection comes from steps that are not migration at all (a gateway in front of a whole network zone, a compensating control, shorter data retention). This project treats mitigation as **choosing an action for every asset under a budget and vendor constraints**, solves that choice exactly, and evaluates it against ranking-based plans on a reproducible, open benchmark.
 
 **Live pages:** [results](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/) · [interactive explorer](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/explorer.html) · [manuscript draft](docs/manuscript.md)
 
-> **Read this first.** The planner and benchmark run on **synthetic** hospital inventories with **assumed** parameters. Every result is conditional on those assumptions and says nothing about any real hospital. The exploratory TLS survey below is real but small (10 public endpoints). The paper is a working draft; no claim of novelty is made. See [`docs/literature.md`](docs/literature.md) for related work and verification status.
+> **Read this first.** The planner and benchmark run on **synthetic** hospital inventories with **assumed** parameters. Every result is conditional on those assumptions and says nothing about any real hospital. The TLS survey further down is real but small (10 public endpoints, two of them hospitals). The paper is a working draft; no claim of novelty is made. See [`docs/literature.md`](docs/literature.md) for related work and verification status.
+
+## The action-aware system in one picture
+
+For each asset the planner picks one action: do nothing, compensate, reduce retention, hybridize, migrate, or put the asset behind a shared gateway or segment. It minimizes expected exposure to harvest-now-decrypt-later attacks within the budget. Vendor control is modelled two ways, "blocked" (the vendor-dependent actions are unavailable) and "delayed" (available after extra years); both are reported.
+
+| Question | Answer in this repository |
+|---|---|
+| What can be chosen? | Eight per-asset actions plus gateway and segment shared actions (`pqcplan/model.py`, `pqcplan/shared.py`) |
+| How is exposure measured? | Expected exposure over quantum-arrival scenarios (planner), and independently by a Monte Carlo harm simulator with harvest channels and CVaR95 (`pqcplan/harm_sim.py`) |
+| How is the best plan found? | Exact multiple-choice knapsack, extended to fixed-charge shared actions for disjoint groups (`pqcplan/planners.py`, `pqcplan/shared.py`) |
+| What is it compared with? | 17 single-action planners including QARS, Europol 2026 and AIVD handbook scoring, a cost-of-delay planner, a migrate-only optimum, plus group-aware greedy and a "ranking plus gateway" rule |
+| Where does ranking fail? | Fan-out sweep, regret decomposition, regime map, gateway sensitivity (`docs/shared_actions.md`) |
+| Can I plug in my own? | Yes: `@register_planner`, `register_action`, parameter overrides, a seeded benchmark and `python -m pqcplan.score` |
+
+## Headline results (synthetic data, assumed parameters)
+
+* At a 25% budget with 30% of assets vendor-affected, the action-aware optimizer leaves about 0.28 of the do-nothing exposure, against 0.57 to 0.69 for ranking and migrate-only plans. The gain comes mainly from allowing actions other than migration, not from better ordering or exact solving, and it shrinks if those actions are much less effective than assumed ([`docs/mitigation_model.md`](docs/mitigation_model.md)).
+* With shared gateways (zones of 10 assets), the shared-aware optimum leaves about 0.12, group-aware greedy 0.26, and ranking 0.59. On the independent simulator the same plans score 0.27, 0.41 and 0.70: the planner is optimistic because the simulator knows a gateway does not protect stolen at-rest data, but the ordering of methods is unchanged.
+* **This depends on assumed gateway cost and effectiveness.** If the gateway costs 8 times the assumed price, or protects only 30%, shared actions add nothing in these runs. Real quotes and expert-elicited values are the main missing input. Details and caveats: [`docs/shared_actions.md`](docs/shared_actions.md).
 
 ## What is here
 
 | Part | What it gives you |
 |---|---|
-| `pqcplan/` | Exposure model, action and planner registries, an exact budget-constrained optimizer, 15 planners including published scoring schemes (Europol 2026, AIVD handbook) as baselines, phased budgets, vendor "blocked" and "delayed" readings |
-| Benchmark `pqcplan-bench-v1` | Seeded synthetic inventory generator (with a golden-hash test), sensitivity sweeps, short-horizon arrival set, one command to reproduce everything |
-| CBOM adapter | A healthcare property set (`hcbom:`) for CycloneDX CBOM, a JSON Schema, and `python -m pqcplan.cbom --enrich` to add it to any scanner's CBOM |
+| `pqcplan/` | **The action-aware system:** exposure model, action and planner registries, exact optimizer, shared actions, independent harm simulator, experiments, phased budgets, vendor readings |
+| Benchmark `pqcplan-bench-v1` | Seeded synthetic inventory generator (golden-hash test), sensitivity sweeps, short-horizon arrival set, one command to reproduce everything |
+| CBOM adapter | A healthcare property set (`hcbom:`) for CycloneDX CBOM, a JSON Schema, and `python -m pqcplan.cbom --enrich` |
 | Pages | Static results page and an in-browser explorer (JavaScript port, tested against Python) |
-| `elicitation/` | Questionnaire, invitation draft and a script to turn expert answers into parameter overrides |
-| `src/`, `data/` | The original TLS and certificate survey and an ML-KEM (liboqs) benchmark |
-
-## Headline result (synthetic data, assumed parameters)
-
-At a 25% budget with 30% of assets vendor-affected, the action-aware optimizer leaves about 0.28 of the do-nothing exposure, against 0.57 to 0.69 for ranking and migrate-only plans. The gain comes mainly from allowing actions other than migration, not from better ordering or exact solving, and it shrinks if those actions are much less effective than assumed (see the effectiveness sweep). Details: [`docs/mitigation_model.md`](docs/mitigation_model.md).
+| `elicitation/` | Questionnaire, invitation draft and a script that turns expert answers into parameter overrides |
+| `docs/review_protocol.md` | Draft scoping-review protocol for interim controls on non-migratable assets |
+| Supporting evidence | The original TLS and certificate survey (`src/`, `data/`) and an ML-KEM (liboqs) benchmark, which motivate the problem and ground the cost assumptions |
 
 ## Quick start
 
@@ -55,16 +71,18 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 ## Documentation
 
 - [`docs/mitigation_model.md`](docs/mitigation_model.md): the model, actions and results
+- [`docs/shared_actions.md`](docs/shared_actions.md): gateways and segments, the independent simulator, where ranking fails
 - [`docs/baselines.md`](docs/baselines.md): every baseline and where it comes from
 - [`docs/cbom_healthcare_property_set.md`](docs/cbom_healthcare_property_set.md): the CBOM property set
-- [`docs/literature.md`](docs/literature.md), [`docs/resources.md`](docs/resources.md): sources, with verification status
+- [`docs/literature.md`](docs/literature.md), [`docs/prior_art.csv`](docs/prior_art.csv), [`docs/resources.md`](docs/resources.md): sources, with verification status
+- [`docs/review_protocol.md`](docs/review_protocol.md): scoping-review protocol (draft)
 - [`docs/manuscript.md`](docs/manuscript.md): assembled paper draft
 
 ## Repository structure
 
 ```text
 .
-├── pqcplan/        # planning package (model, planners, benchmark, CBOM adapter, params, elicit)
+├── pqcplan/        # THE ACTION-AWARE SYSTEM (model, planners, shared actions, harm simulator, experiments, benchmark, CBOM adapter)
 ├── schemas/        # JSON Schema for the hcbom: property set
 ├── examples/       # CBOM and parameter-override examples
 ├── elicitation/    # expert questionnaire kit
@@ -87,6 +105,7 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 
 - Replace assumed parameters with expert-elicited or measured values (kit in `elicitation/`).
 - Validate on at least one real CBOM from a healthcare setting.
+- Build a time-indexed model (bridge with a gateway until the vendor patch arrives) and a faithful PQC Planner reimplementation.
 - Compare with timing-based planners (for example Lee's `open_pqc_transition_planner`) on a shared benchmark.
 - Register the `hcbom:` property prefix with the CycloneDX community.
 - Complete the literature search and format the manuscript for a venue.
@@ -95,7 +114,7 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 
 Python 3.14, NumPy, optional matplotlib, pytest; SSLyze 7.0.1 and Cryptography 51.0.1 for the survey; liboqs for the ML-KEM benchmark.
 
-## Exploratory TLS and certificate survey
+## Supporting evidence: exploratory TLS and certificate survey
 
 ### Dataset
 
@@ -192,7 +211,7 @@ These are observations from the collected scans, not permanent configuration cla
 - Hosting-provider attribution has not been verified; IP or certificate clues alone are insufficient to establish ownership.
 - Results describe observations at scan time and may change.
 
-## ML-KEM Benchmark Documentation
+## Supporting evidence: ML-KEM benchmark
 
 The repository includes a reproducible ML-KEM implementation benchmark using liboqs.
 
