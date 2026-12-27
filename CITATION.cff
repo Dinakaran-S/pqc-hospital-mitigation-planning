@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark, please cite it using these metadata."
+title: "pqcplan: action-aware post-quantum mitigation planning for hospital cryptographic inventories"
+version: 0.2.0
+date-released: 2026-12-27
+repository-code: "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning"
+url: "https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/"
+license: MIT
+abstract: >-
+  An open Python package and benchmark (pqcplan-bench-v1) for choosing post-quantum
+  mitigation actions (compensate, retain, hybridize, migrate) per cryptographic asset
+  under a budget, with vendor-controlled assets blocked or delayed. Includes a
+  healthcare property set for CycloneDX CBOM. All inventories are synthetic and all
+  parameters are labelled with their provenance.
+keywords:
+  - post-quantum cryptography
+  - cryptographic inventory
+  - CBOM
+  - migration planning
+  - healthcare
+authors:
+  # TODO(author): replace with your real name(s), affiliation and ORCID before releasing.
+  - family-names: "S"
+    given-names: "Dinakaran"

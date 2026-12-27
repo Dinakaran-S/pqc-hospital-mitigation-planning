@@ -17,3 +17,5 @@ The model's costs, effects, delays and lifetimes are assumptions. To replace the
 **Scenarios.** Do not ask staff for arrival dates. Use published expert surveys (see `docs/literature.md`) and sweep the dates.
 
 Use the low, likely and high answers as three runs, not as one average.
+
+A ready-to-use kit is in `elicitation/` (questionnaire, response template, invitation email draft). `python -m pqcplan.elicit` converts responses into override files.
