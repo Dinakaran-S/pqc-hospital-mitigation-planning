@@ -1,8 +1,9 @@
 # Pins used to produce the committed results (Linux, Python 3.13).
 # CI re-checks them on Linux and Windows. Core planning needs only numpy;
-# scipy is needed for the time-indexed MILP and the phase 2/3 analyses.
+# scipy 1.18.1 has no wheel for Python 3.14 yet, so it is skipped there (use Python 3.12 or 3.13 for the full
+# reproduce; on 3.14 run `python -m pqcplan.reproduce --core-only`). scipy is needed for the time-indexed MILP and the phase 2/3 analyses.
 numpy==2.5.5
-scipy==1.18.1
+scipy==1.18.1; python_version < "3.14"
 matplotlib==3.11.2
 jsonschema==4.26.0
 referencing==0.37.0
