@@ -24,6 +24,8 @@ For each asset the planner picks one action: do nothing, compensate, reduce rete
 * At a 25% budget with 30% of assets vendor-affected, the action-aware optimizer leaves about 0.28 of the do-nothing exposure, against 0.57 to 0.69 for ranking and migrate-only plans. The gain comes mainly from allowing actions other than migration, not from better ordering or exact solving, and it shrinks if those actions are much less effective than assumed ([`docs/mitigation_model.md`](docs/mitigation_model.md)).
 * With shared gateways (zones of 10 assets), the shared-aware optimum leaves about 0.12, group-aware greedy 0.26, and ranking 0.59. On the independent simulator the same plans score 0.27, 0.41 and 0.70: the planner is optimistic because the simulator knows a gateway does not protect stolen at-rest data, but the ordering of methods is unchanged.
 * **This depends on assumed gateway cost and effectiveness.** If the gateway costs 8 times the assumed price, or protects only 30%, shared actions add nothing in these runs. Real quotes and expert-elicited values are the main missing input. Details and caveats: [`docs/shared_actions.md`](docs/shared_actions.md).
+* **Timing does not undo the lead.** With the budget arriving over six yearly tranches the optimizer's exposure rises from 0.28 to 0.31 but stays far below ranked migrate-only plans (0.61); choosing start years jointly with actions adds only a few percent ([`docs/timeline.md`](docs/timeline.md)).
+* **Head-to-head with Lee's time-indexed planner** (run on his own synthetic inventories): his plans are the only ones that respect staffing, window, RTO and precedence limits, so ours are not deployable schedules under his model. On our simulator and on his metric the two answer different questions, so this is not a claim to beat his planner ([`docs/lee_head_to_head.md`](docs/lee_head_to_head.md)).
 
 ## What is here
 
@@ -72,6 +74,8 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 
 - [`docs/mitigation_model.md`](docs/mitigation_model.md): the model, actions and results
 - [`docs/shared_actions.md`](docs/shared_actions.md): gateways and segments, the independent simulator, where ranking fails
+- [`docs/timeline.md`](docs/timeline.md): phased budgets and start years
+- [`docs/lee_head_to_head.md`](docs/lee_head_to_head.md): comparison with Lee's time-indexed planner, with the differences listed
 - [`docs/baselines.md`](docs/baselines.md): every baseline and where it comes from
 - [`docs/cbom_healthcare_property_set.md`](docs/cbom_healthcare_property_set.md): the CBOM property set
 - [`docs/literature.md`](docs/literature.md), [`docs/prior_art.csv`](docs/prior_art.csv), [`docs/resources.md`](docs/resources.md): sources, with verification status

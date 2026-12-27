@@ -60,7 +60,7 @@ def _finish(method, opts, picks):
                         sum(o[3] for o in picks.values()))
 
 
-def timeline_milp(problem, budget, years=6, time_limit=60.0):
+def timeline_milp(problem, budget, years=6, time_limit=60.0, max_starts=None):
     import numpy as np
     from scipy.optimize import Bounds, LinearConstraint, milp
     from scipy.sparse import lil_matrix
@@ -68,7 +68,7 @@ def timeline_milp(problem, budget, years=6, time_limit=60.0):
     opts = _options(problem, years)
     flat = [(a, o) for a, lst in opts.items() for o in lst]
     n = len(flat)
-    rows = len(opts) + years
+    rows = len(opts) + years + (years if max_starts else 0)
     A = lil_matrix((rows, n))
     lo, hi = np.zeros(rows), np.zeros(rows)
     idx = {a: r for r, a in enumerate(opts)}
@@ -77,9 +77,14 @@ def timeline_milp(problem, budget, years=6, time_limit=60.0):
         for t in range(o[1], years):
             if o[2]:
                 A[len(opts) + t, j] = o[2]
+        if max_starts and o[2]:
+            A[len(opts) + years + o[1], j] = 1
     lo[:len(opts)], hi[:len(opts)] = 1, 1
-    lo[len(opts):] = -np.inf
-    hi[len(opts):] = _caps(budget, years)
+    lo[len(opts):len(opts) + years] = -np.inf
+    hi[len(opts):len(opts) + years] = _caps(budget, years)
+    if max_starts:
+        lo[len(opts) + years:] = -np.inf
+        hi[len(opts) + years:] = max_starts
     res = milp(c=np.array([o[3] for _, o in flat]), integrality=np.ones(n),
                bounds=Bounds(0, 1), constraints=LinearConstraint(A.tocsr(), lo, hi),
                options={"time_limit": float(time_limit), "mip_rel_gap": 1e-6})
@@ -89,7 +94,7 @@ def timeline_milp(problem, budget, years=6, time_limit=60.0):
     return _finish("timeline_milp", opts, picks)
 
 
-def schedule_static(problem, choices, budget, years=6, method="schedule_static"):
+def schedule_static(problem, choices, budget, years=6, method="schedule_static", max_starts=None):
     """Start a static plan's actions as early as the phased budget allows.
 
     choices: {asset_id: action name}. Order: largest exposure reduction per
@@ -98,6 +103,7 @@ def schedule_static(problem, choices, budget, years=6, method="schedule_static")
     opts = _options(problem, years)
     caps = _caps(budget, years)
     spend = [0.0] * years
+    starts = [0] * years
     picks = {a: lst[0] for a, lst in opts.items()}      # defer first
     want = []
     for a, act in choices.items():
@@ -108,6 +114,8 @@ def schedule_static(problem, choices, budget, years=6, method="schedule_static")
         want.append((gain / max(1, cands[0][2]), a, cands))
     for _, a, cands in sorted(want, key=lambda w: -w[0]):
         for s in range(years):
+            if max_starts and starts[s] >= max_starts:
+                continue
             trial = list(spend)
             trial[s] += cands[s][2]
             running, ok = 0.0, True
@@ -118,12 +126,13 @@ def schedule_static(problem, choices, budget, years=6, method="schedule_static")
                     break
             if ok:
                 spend = trial
+                starts[s] += 1
                 picks[a] = cands[s]
                 break
     return _finish(method, opts, picks)
 
 
-def schedule_ranking(problem, budget, years=6):
+def schedule_ranking(problem, budget, years=6, max_starts=None):
     """Rank assets by migrate gain per cost, fill the total budget with migrate
     only (the common practice), then schedule as early as phasing allows."""
     from .planners import defer_exposure, migration_option, fill_in_order
@@ -134,7 +143,7 @@ def schedule_ranking(problem, budget, years=6):
     order = sorted(problem.assets, key=lambda a: key(problem, a), reverse=True)
     picks = fill_in_order(problem, order, budget)
     return schedule_static(problem, {a: o.action for a, o in picks.items()}, budget, years,
-                           method="schedule_ranking")
+                           method="schedule_ranking", max_starts=max_starts)
 
 
 def static_exposure(problem, budget):

@@ -31,7 +31,7 @@ The delayed reading and the 50% budget give the same shape.
 3. **The action menu keeps its lead under phasing.** At six tranches the
    scheduled optimizer plan sits near 0.31 against 0.61 for ranked
    migrate-only plans, so the earlier headline does not depend on ignoring time.
-4. **Choosing actions and start years jointly helps only a little.** The joint
+4. **Choosing actions and start years jointly helps only a little while capacity is loose** (see the last section for when it binds). The joint
    MILP beats "optimize statically, then schedule" by about 0.003 at 25% budget
    and up to 0.011 at 50% budget with six tranches (about 4%). The static plan
    is already close to the joint optimum under this cost structure.
@@ -43,3 +43,23 @@ The delayed reading and the 50% budget give the same shape.
 - No staffing, window, RTO, precedence or evidence limits, so this is not a
   replacement for Lee's planner. Adding them is the next step.
 - Phasing is a single assumed pattern (equal tranches).
+
+## When change capacity binds (`results/timeline_cap.csv`)
+
+A cap on how many assets can start a change each year is a simple stand-in for
+Lee's staffing and change-window limits. Six tranches, 25% budget, blocked
+reading, 6 seeds, expected exposure relative to doing nothing:
+
+| Starts allowed per year | Joint MILP | Optimizer plan, scheduled | Ranking, scheduled |
+|---|---|---|---|
+| no cap | 0.304 | 0.307 | 0.603 |
+| 8 | 0.306 | 0.317 | 0.603 |
+| 5 | 0.401 | 0.449 | 0.603 |
+| 3 | 0.543 | 0.631 | 0.608 |
+
+With a tight cap, the plan chosen without regard to capacity (many cheap
+actions) loses to simple ranking, because its cheap actions use up the allowed
+starts. Choosing actions and start years jointly stays best. So the earlier
+finding that joint choice adds little holds only while capacity is loose.
+This is a count cap, not Lee's staffing model: effort per action is not
+distinguished. Reproduce with `python scripts/run_timeline_cap.py`.

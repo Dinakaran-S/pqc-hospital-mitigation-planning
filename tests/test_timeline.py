@@ -57,3 +57,16 @@ def test_joint_milp_matches_static_at_one_year_and_never_loses_to_scheduling():
     joint = timeline_milp(pr, B, 4, time_limit=20)
     sched = schedule_static(pr, stat.choices, B, years=4)
     assert joint.exposure <= sched.exposure + 1e-6
+
+
+def test_start_cap_is_respected_and_costs_exposure():
+    pr, B = _setup(seed=4)
+    stat = optimizer(pr, B, np.random.default_rng(0))
+    free = schedule_static(pr, stat.choices, B, years=6)
+    capped = schedule_static(pr, stat.choices, B, years=6, max_starts=4)
+    per_year = {}
+    for act, s in capped.choices.values():
+        if act != "defer":
+            per_year[s] = per_year.get(s, 0) + 1
+    assert max(per_year.values()) <= 4
+    assert capped.exposure >= free.exposure - 1e-9
