@@ -56,3 +56,7 @@ What this does and does not show:
 ## Limits
 
 Actions are independent per asset; no dependencies or shared vendors; phased budgets cover two tranches in the experiments. Exposure is a relative index, not money or probability of breach.
+
+## Short-horizon arrival sensitivity (`scenario_sets.csv`)
+
+`short-v1` sets quantum arrival at 5, 7 and 9 years (probabilities .25/.5/.25). It is an assumed stress case, not a forecast; the central set stays `central-v1`. At 25% budget and 30% vendor-affected assets the optimizer's residual exposure moves from 0.276 to 0.284 (blocked) and from 0.252 to 0.266 (delayed). Baseline ranking is unchanged, and `cost_of_delay` loses most (0.581 to 0.644 blocked). Synthetic data, assumed parameters. Full table: `results/scenario_sets.csv`.

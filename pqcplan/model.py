@@ -112,6 +112,13 @@ SCENARIO_SETS = {
         Scenario("central", 15.0, 0.50),
         Scenario("late", 25.0, 0.25),
     ),
+    # Short-horizon sensitivity set (assumption, not a forecast): quantum
+    # arrival in 5 / 7 / 9 years, same probabilities as the central set.
+    "short-v1": (
+        Scenario("early", 5.0, 0.25),
+        Scenario("central", 7.0, 0.50),
+        Scenario("late", 9.0, 0.25),
+    ),
 }
 SCENARIOS = SCENARIO_SETS["central-v1"]
 

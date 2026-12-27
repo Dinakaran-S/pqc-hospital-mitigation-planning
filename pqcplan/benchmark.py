@@ -65,7 +65,7 @@ def run_cell(params, seed, planner_names=None, extra_planners=None):
         replace(a, lifetime_factor=p["retention_factor"]) if a.name.startswith("retain") else a
         for a in scale_effectiveness(default_actions(), p["effectiveness_scale"])
     )
-    scenarios = shift_scenarios(SCENARIO_SETS[SCENARIO_SET], p["arrival_shift"])
+    scenarios = shift_scenarios(SCENARIO_SETS[p.get("scenario_set", SCENARIO_SET)], p["arrival_shift"])
     vendor = VendorPolicy(p["vendor_mode"], p["vendor_delay"])
     problem = make_problem(assets, actions, scenarios, vendor)
     budget = int(p["budget_fraction"] * full_migration_cost(assets))
@@ -218,3 +218,24 @@ def action_set_experiment(seeds=SEEDS, budget_fraction=0.25, modes=VENDOR_MODES)
                 rows.append({"vendor_mode": mode, "seed": seed, "action_set": name,
                              "relative_exposure": round(optimizer(problem, budget, None).exposure / ref, 5)})
     return rows
+
+
+def scenario_set_experiment(seeds=SEEDS, budget_fractions=(0.10, 0.25, 0.50),
+                            modes=VENDOR_MODES, sets=("central-v1", "short-v1")):
+    """Every planner under the central and the short-horizon arrival sets.
+
+    Rows: mean relative exposure over seeds, per (scenario set, vendor mode,
+    budget, method). Lower is better."""
+    acc = {}
+    for sset in sets:
+        for mode in modes:
+            for bf in budget_fractions:
+                for seed in seeds:
+                    plans, _, problem = run_cell(
+                        {"scenario_set": sset, "vendor_mode": mode, "budget_fraction": bf}, seed)
+                    ref = sum(o[0].exposure for o in problem.options.values())
+                    for p in plans:
+                        acc.setdefault((sset, mode, bf, p.method), []).append(p.exposure / ref)
+    return [{"scenario_set": k[0], "vendor_mode": k[1], "budget_fraction": k[2],
+             "method": k[3], "n": len(v), "mean_relative_exposure": round(float(np.mean(v)), 4)}
+            for k, v in acc.items()]

@@ -49,3 +49,14 @@ def test_mlkem_grounding_loads():
     assert stats["ML-KEM-768"]["public_key_bytes"] == 1184
     assert hybrid_extra_bytes(stats["ML-KEM-768"]) == 1184 + 1088
     assert stats["ML-KEM-512"]["handshake_us"] < stats["ML-KEM-1024"]["handshake_us"]
+
+
+def test_short_horizon_set_registered_and_runs():
+    from pqcplan.benchmark import scenario_set_experiment
+    from pqcplan.model import SCENARIO_SETS
+    assert [s.arrival_year for s in SCENARIO_SETS["short-v1"]] == [5.0, 7.0, 9.0]
+    rows = scenario_set_experiment(seeds=(0,), budget_fractions=(0.25,), modes=("blocked",))
+    sets = {r["scenario_set"] for r in rows}
+    assert sets == {"central-v1", "short-v1"}
+    opt = {r["scenario_set"]: r["mean_relative_exposure"] for r in rows if r["method"] == "optimizer"}
+    assert opt["short-v1"] >= opt["central-v1"] - 0.05
