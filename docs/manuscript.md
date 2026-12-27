@@ -1,5 +1,7 @@
 # Action-Aware Post-Quantum Mitigation Planning for Hospital Cryptographic Inventories
 
+> **SUPERSEDED (Phase 4): the current draft is `docs/paper.md`. This file quotes pre-Phase-1 numbers (for example 0.28) that the corrected model no longer supports. Do not cite it.**
+
 > **DRAFT, assembled from `docs/paper_*.md` by `scripts/assemble_manuscript.py`. Not for submission.** All results are on synthetic inventories with assumed parameters. Items marked [verify] are unchecked. Author names, affiliations, venue template and a formatted reference list are still to be added.
 
 ## Abstract
