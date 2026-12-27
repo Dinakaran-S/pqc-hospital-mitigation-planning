@@ -18,7 +18,7 @@ import numpy as np
 
 from .inventory import generate_inventory, inventory_hash
 from .model import (
-    SCENARIO_SETS, VendorPolicy, full_migration_cost, make_problem,
+    SCENARIO_SETS, ModelOptions, VendorPolicy, full_migration_cost, make_problem,
     scale_effectiveness, shift_scenarios,
 )
 from .registry import default_actions
@@ -41,6 +41,9 @@ DEFAULT = {
     "vendor_mode": "blocked",
     "vendor_delay": 4.0,
     "retention_factor": 0.5,   # lifetime multiplier of retain / retain_purge
+    "harvest_window": "before_arrival",   # or "all" (sensitivity)
+    "channel_aware": True,                # False = one effectiveness per asset (sensitivity)
+    "horizon": 30,
 }
 SWEEPS = {
     "budget_fraction": [0.05, 0.10, 0.15, 0.25, 0.40, 0.60, 0.80, 1.00],
@@ -67,7 +70,8 @@ def run_cell(params, seed, planner_names=None, extra_planners=None):
     )
     scenarios = shift_scenarios(SCENARIO_SETS[p.get("scenario_set", SCENARIO_SET)], p["arrival_shift"])
     vendor = VendorPolicy(p["vendor_mode"], p["vendor_delay"])
-    problem = make_problem(assets, actions, scenarios, vendor)
+    problem = make_problem(assets, actions, scenarios, vendor, horizon=p["horizon"],
+                           model_options=ModelOptions(p["harvest_window"], p["channel_aware"]))
     budget = int(p["budget_fraction"] * full_migration_cost(assets))
     rng = np.random.default_rng(1000 + seed)
     plans = run_planners(problem, budget, rng, planner_names)

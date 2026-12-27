@@ -344,8 +344,10 @@ def cost_of_delay(problem, asset):
         return -1.0
     action = next(a for a in problem.actions if a.name == mig.action)
     d = extra_delay(asset, action, problem.vendor)
-    now = expected_exposure(asset, action, problem.scenarios, problem.horizon, d)
-    later = expected_exposure(asset, action, problem.scenarios, problem.horizon, d + 1.0)
+    now = expected_exposure(asset, action, problem.scenarios, problem.horizon, d,
+                            problem.model_options)
+    later = expected_exposure(asset, action, problem.scenarios, problem.horizon, d + 1.0,
+                              problem.model_options)
     return later - now
 
 

@@ -1,0 +1,5 @@
+cost_resolution,vendor_mode,optimizer,migrate_only_optimal,rank_risk,lead_over_migrate_only
+x1,blocked,0.5184,0.6265,0.6452,0.1082
+x1,delayed,0.5171,0.6214,0.6551,0.1044
+x10,blocked,0.519,0.6265,0.6452,0.1076
+x10,delayed,0.5177,0.6214,0.6551,0.1038

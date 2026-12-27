@@ -1,0 +1,7 @@
+model,action,max_share_removed_at_100pct_effectiveness_zero_delay
+separated (main),compensate,0.561
+separated (main),hybridize,0.561
+separated (main),migrate,1.0
+whole asset (sensitivity),compensate,1.0
+whole asset (sensitivity),hybridize,1.0
+whole asset (sensitivity),migrate,1.0

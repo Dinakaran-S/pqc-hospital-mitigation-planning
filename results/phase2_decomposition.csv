@@ -1,0 +1,13 @@
+row,menu,shared,exact,mean_relative_exposure,factor,gain
+config,0,0,0,0.6452,,
+config,0,0,1,0.6265,,
+config,0,1,0,0.6143,,
+config,0,1,1,0.4014,,
+config,1,0,0,0.5191,,
+config,1,0,1,0.5184,,
+config,1,1,0,0.3974,,
+config,1,1,1,0.3955,,
+shapley_gain,,,,,action menu,0.0982
+shapley_gain,,,,,shared actions,0.109
+shapley_gain,,,,,exact solving,0.0425
+total_gain,,,,,,0.2497

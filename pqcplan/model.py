@@ -27,6 +27,50 @@ SIG_EQUIVALENT_YEARS = 5  # assumption: puts sig and kex exposure on one scale
 
 
 @dataclass(frozen=True)
+class ModelOptions:
+    """Switches that change what the exposure model counts.
+
+    harvest_window:
+      "before_arrival" (main): only traffic recorded before the quantum computer
+          arrives is harvested, so cohort c counts only if c < arrival. This is
+          the harvest-now-decrypt-later threat as defined.
+      "all" (sensitivity): all `horizon` cohorts count, including traffic
+          recorded after arrival (the original model, kept for comparison).
+    channel_aware:
+      True (main): an asset's exposure is split into an in-transit part and an
+          at-rest part (share by category, below). An action is credited only
+          for the part it can protect; retention only shortens at-rest data.
+      False (sensitivity): one effectiveness applies to the whole asset (the
+          original model).
+    """
+    harvest_window: str = "before_arrival"
+    channel_aware: bool = True
+
+    def __post_init__(self):
+        if self.harvest_window not in ("before_arrival", "all"):
+            raise ValueError(f"Unknown harvest_window: {self.harvest_window}")
+
+
+DEFAULT_OPTIONS = ModelOptions()
+LEGACY_OPTIONS = ModelOptions(harvest_window="all", channel_aware=False)
+
+# Share of a key-exchange asset's exposure that is data in transit (WAN + LAN),
+# by category. ASSUMPTION; the numbers equal the WAN+LAN shares in
+# pqcplan/harm_sim.py CHANNEL_SHARES, so planner and simulator share this
+# assumption. The remainder is data at rest (stored data and backups).
+TRANSIT_SHARE = {
+    "default": 0.60, "ehr_core": 0.40, "patient_portal": 0.70, "pacs_archive": 0.25,
+    "imaging_modality": 0.85, "bedside_device": 0.90, "lab_interface": 0.75,
+    "health_exchange": 0.80, "remote_access_vpn": 0.90, "backup_replica": 0.10,
+    "billing_payments": 0.65,
+}
+
+
+def transit_share(asset):
+    return TRANSIT_SHARE.get(asset.category, TRANSIT_SHARE["default"])
+
+
+@dataclass(frozen=True)
 class Asset:
     asset_id: str
     category: str
@@ -49,6 +93,11 @@ class Action:
     lifetime_factor: float = 1.0   # <1 shrinks the data lifetime
     retroactive: bool = False      # lifetime change also covers past cohorts
     provenance: str = "assumption"
+    # Share of the AT-REST part of an asset's exposure the action removes. None
+    # means the action cannot protect stored data (0.0). Only used when
+    # ModelOptions.channel_aware is True; otherwise `effectiveness` applies to
+    # the whole asset (the original, coarser model).
+    rest_effectiveness: float = None
 
 
 @dataclass(frozen=True)
@@ -89,6 +138,7 @@ class Problem:
     scenarios: tuple
     vendor: VendorPolicy
     horizon: int
+    model_options: ModelOptions = DEFAULT_OPTIONS
 
 
 for _action in (
@@ -98,7 +148,8 @@ for _action in (
     Action("retain_purge", 0.25, 0.0, 2.0, ("kex",), False,
            lifetime_factor=0.5, retroactive=True),
     Action("hybridize", 0.40, 0.9, 2.0, ("kex",), True),
-    Action("migrate", 1.00, 1.0, 4.0, ("kex",), True),
+    # migrate also re-keys and re-wraps stored data (assumed 100% of the at-rest part)
+    Action("migrate", 1.00, 1.0, 4.0, ("kex",), True, rest_effectiveness=1.0),
     Action("compensate_sig", 0.20, 0.3, 1.0, ("sig",), False),
     Action("migrate_sig", 1.00, 1.0, 5.0, ("sig",), True),
 ):
@@ -178,29 +229,48 @@ def action_cost(asset, action):
     return max(1, round(BASE_COST_K * asset.complexity * action.cost_factor))
 
 
-def scenario_exposure(asset, action, arrival_year, horizon=HORIZON_YEARS, delay_extra=0.0):
+def _cohort_total(life0, floor, eff, delay, lf, retro, arrival, horizon, window):
+    """Number of exposed cohort-equivalents for one part of a key-exchange asset."""
+    total = 0.0
+    for cohort in range(horizon):
+        if window == "before_arrival" and cohort >= arrival:
+            continue                        # recorded after arrival: not harvested
+        life = life0
+        if lf < 1.0 and (retro or cohort >= delay):
+            life = min(life, max(floor, life * lf))
+        if cohort + life <= arrival:
+            continue
+        total += (1.0 - eff) if cohort >= delay else 1.0
+    return total
+
+
+def scenario_exposure(asset, action, arrival_year, horizon=HORIZON_YEARS, delay_extra=0.0,
+                      opts=DEFAULT_OPTIONS):
     delay = action.delay_years + delay_extra
     if asset.role == "sig":
         unprotected = delay > arrival_year
         factor = 1.0 if unprotected else 1.0 - action.effectiveness
         return asset.weight * SIG_EQUIVALENT_YEARS * factor
 
-    total = 0.0
-    for cohort in range(horizon):
-        life = asset.data_lifetime_years
-        if action.lifetime_factor < 1.0 and (action.retroactive or cohort >= delay):
-            life = min(life, max(asset.retention_floor_years,
-                                 life * action.lifetime_factor))
-        if cohort + life <= arrival_year:
-            continue
-        total += (1.0 - action.effectiveness) if cohort >= delay else 1.0
-    return asset.weight * total
+    life0, floor = asset.data_lifetime_years, asset.retention_floor_years
+    if not opts.channel_aware:
+        return asset.weight * _cohort_total(
+            life0, floor, action.effectiveness, delay, action.lifetime_factor,
+            action.retroactive, arrival_year, horizon, opts.harvest_window)
+
+    t = transit_share(asset)
+    rest_eff = action.rest_effectiveness or 0.0
+    in_transit = _cohort_total(life0, floor, action.effectiveness, delay, 1.0,
+                               False, arrival_year, horizon, opts.harvest_window)
+    at_rest = _cohort_total(life0, floor, rest_eff, delay, action.lifetime_factor,
+                            action.retroactive, arrival_year, horizon, opts.harvest_window)
+    return asset.weight * (t * in_transit + (1.0 - t) * at_rest)
 
 
 def expected_exposure(asset, action, scenarios=SCENARIOS, horizon=HORIZON_YEARS,
-                      delay_extra=0.0):
+                      delay_extra=0.0, opts=DEFAULT_OPTIONS):
     return sum(
-        s.probability * scenario_exposure(asset, action, s.arrival_year, horizon, delay_extra)
+        s.probability * scenario_exposure(asset, action, s.arrival_year, horizon, delay_extra, opts)
         for s in scenarios
     )
 
@@ -215,7 +285,7 @@ def full_migration_cost(assets):
 
 
 def make_problem(assets, actions=None, scenarios=SCENARIOS, vendor=VendorPolicy(),
-                 horizon=HORIZON_YEARS):
+                 horizon=HORIZON_YEARS, model_options=DEFAULT_OPTIONS):
     actions = tuple(actions) if actions is not None else default_actions()
     assets = tuple(assets)
     options = {}
@@ -224,9 +294,9 @@ def make_problem(assets, actions=None, scenarios=SCENARIOS, vendor=VendorPolicy(
             Option(
                 asset.asset_id, action.name, action_cost(asset, action),
                 expected_exposure(asset, action, scenarios, horizon,
-                                  extra_delay(asset, action, vendor)),
+                                  extra_delay(asset, action, vendor), model_options),
             )
             for action in actions
             if is_available(asset, action, vendor)
         ]
-    return Problem(assets, options, actions, tuple(scenarios), vendor, horizon)
+    return Problem(assets, options, actions, tuple(scenarios), vendor, horizon, model_options)

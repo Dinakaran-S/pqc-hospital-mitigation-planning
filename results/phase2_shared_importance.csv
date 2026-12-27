@@ -1,0 +1,7 @@
+parameter,spearman_with_shared_lead
+gateway_cost,-0.709
+gateway_effectiveness,0.516
+eff_compensate_x,-0.126
+blocked_share,0.1
+fanout,0.097
+budget_fraction,-0.059

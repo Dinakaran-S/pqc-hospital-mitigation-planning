@@ -1,0 +1,9 @@
+subset,draws,lead_median,lead_p10,lead_p90,share_lead_over_0,share_lead_over_0.02,share_lead_over_0.05
+all draws,2000,0.0416,0.0079,0.1163,0.995,0.732,0.431
+vendor blocked,1000,0.0469,0.0106,0.1239,0.997,0.795,0.47
+vendor delayed,1000,0.0366,0.0064,0.1054,0.993,0.669,0.392
+main window (before arrival),1000,0.0497,0.0121,0.1251,0.997,0.806,0.497
+all-years window,1000,0.0343,0.0062,0.1028,0.993,0.658,0.365
+effectiveness of compensate and hybridize both <= 0.5x,150,0.0137,0.0025,0.0559,0.9867,0.38,0.1133
+effectiveness of compensate and hybridize both >= 0.9x,146,0.0804,0.0237,0.1669,1.0,0.9178,0.6507
+replication (different sample),2000,0.0427,0.0079,0.1179,0.9925,0.734,0.4395

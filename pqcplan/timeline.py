@@ -41,11 +41,12 @@ def _options(problem, years):
             base = extra_delay(asset, action, problem.vendor)
             if action.cost_factor == 0:
                 opts.append((action.name, 0, 0, expected_exposure(
-                    asset, action, problem.scenarios, problem.horizon, base)))
+                    asset, action, problem.scenarios, problem.horizon, base, problem.model_options)))
                 continue
             for s in range(years):
                 opts.append((action.name, s, action_cost(asset, action), expected_exposure(
-                    asset, action, problem.scenarios, problem.horizon, base + s)))
+                    asset, action, problem.scenarios, problem.horizon, base + s,
+                    problem.model_options)))
         out[asset.asset_id] = opts
     return out
 

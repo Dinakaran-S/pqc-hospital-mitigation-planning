@@ -24,7 +24,7 @@ from .planners import (Plan, defer_choices, make_plan, restrict, solve_exact,
                        MIGRATE_ACTIONS)
 
 GATEWAY = Action("gateway", 0.0, 0.9, 1.0, ("kex",), False)
-SEGMENT = Action("segment", 0.0, 0.4, 1.0, ("kex",), False)
+SEGMENT = Action("segment", 0.0, 0.4, 1.0, ("kex",), False, rest_effectiveness=0.4)
 GATEWAY_FIXED_COST = 40   # assumption, in k units
 SEGMENT_FIXED_COST = 15   # assumption, in k units
 
@@ -66,7 +66,7 @@ def build_shared_problem(problem, groups, gateway=GATEWAY, segment=SEGMENT,
             action, fixed = specs[kind]
             via = tuple(
                 (aid, expected_exposure(by_id[aid], action, problem.scenarios,
-                                        problem.horizon))
+                                        problem.horizon, 0.0, problem.model_options))
                 for aid in members if by_id[aid].role in action.roles)
             if via:
                 shared.append(SharedAction(f"{gid}:{kind}", kind, fixed, via))

@@ -69,6 +69,8 @@ a{color:var(--accent)}
 <div class="ctl" id="delayCtl"><label for="delay">Extra vendor delay, years <output id="delayO"></output></label><input id="delay" type="range" min="0" max="8" step="1" value="4"></div>
 <div class="ctl"><label for="set">Quantum arrival scenarios</label><select id="set"><option value="central-v1">Central: 8, 15, 25 years</option><option value="short-v1">Short horizon: 5, 7, 9 years</option></select></div>
 <div class="ctl"><label for="shift">Shift all arrival years <output id="shiftO"></output></label><input id="shift" type="range" min="-5" max="10" step="1" value="0"></div>
+<div class="ctl"><label for="win">Which traffic counts</label><select id="win"><option value="before_arrival">Recorded before quantum arrival (main)</option><option value="all">All 30 years (sensitivity)</option></select></div>
+<div class="ctl"><label for="chan">Data in transit and at rest</label><select id="chan"><option value="1">Separated: each action credited only for what it protects (main)</option><option value="0">One effectiveness for the whole asset (sensitivity)</option></select></div>
 <div class="ctl"><label for="eff">Effectiveness of non-migration actions <output id="effO"></output></label><input id="eff" type="range" min="0.25" max="1" step="0.05" value="1"></div>
 <button id="reset" type="button">Reset to defaults</button>
 </div>
@@ -90,9 +92,9 @@ const COL={defer:"var(--c7)",compensate:"var(--c2)",retain:"var(--c3)",retain_pu
 const $=id=>document.getElementById(id);
 const h=(t,a={},k=[])=>{const e=document.createElement(t);for(const x in a)x==="text"?e.textContent=a[x]:e.setAttribute(x,a[x]);k.forEach(c=>e.appendChild(c));return e};
 let mode="blocked";
-const DEFAULTS={seed:0,budget:25,delay:4,set:"central-v1",shift:0,eff:1};
+const DEFAULTS={seed:0,budget:25,delay:4,set:"central-v1",shift:0,eff:1,win:"before_arrival",chan:"1"};
 function setMode(m){mode=m;$("mBlocked").setAttribute("aria-pressed",m==="blocked");$("mDelayed").setAttribute("aria-pressed",m==="delayed");$("delayCtl").style.display=m==="delayed"?"flex":"none"}
-function read(){return{seed:$("seed").value,bf:+$("budget").value/100,p:{setName:$("set").value,shift:+$("shift").value,effScale:+$("eff").value,retention:0.5,mode,delay:+$("delay").value}}}
+function read(){return{seed:$("seed").value,bf:+$("budget").value/100,p:{setName:$("set").value,shift:+$("shift").value,effScale:+$("eff").value,retention:0.5,mode,delay:+$("delay").value,window:$("win").value,channel:$("chan").value==="1"}}}
 function run(){
  const {seed,bf,p}=read();
  $("seedO").textContent="#"+seed;$("budgetO").textContent=Math.round(bf*100)+"%";$("delayO").textContent=p.delay;
@@ -122,7 +124,7 @@ function run(){
   const act=h("td",{},[h("span",{class:"tag",text:o.action})]);
   pt.appendChild(h("tr",{},[h("td",{},[document.createTextNode(a.id+" "),...(a.vendor_blocked?[h("span",{class:"tag v",text:"vendor"})]:[])]),h("td",{text:a.cat.replace(/_/g," ")}),h("td",{class:"n",text:a.life.toFixed(0)+" y"}),act,h("td",{class:"n",text:o.cost}),h("td",{class:"n",text:(100*(1-o.exposure/d)).toFixed(0)+"%"})]))});
 }
-["seed","budget","delay","set","shift","eff"].forEach(i=>$(i).addEventListener("input",run));
+["seed","budget","delay","set","shift","eff","win","chan"].forEach(i=>$(i).addEventListener("input",run));
 $("mBlocked").onclick=()=>{setMode("blocked");run()};
 $("mDelayed").onclick=()=>{setMode("delayed");run()};
 $("reset").onclick=()=>{for(const k in DEFAULTS)$(k).value=DEFAULTS[k];setMode("blocked");run()};

@@ -9,6 +9,11 @@ const SCENARIO_SETS = {
   "central-v1": [["early", 8, 0.25], ["central", 15, 0.5], ["late", 25, 0.25]],
   "short-v1": [["early", 5, 0.25], ["central", 7, 0.5], ["late", 9, 0.25]],
 };
+// Share of an asset's exposure that is data in transit (WAN + LAN), by category.
+// Assumption; equals the WAN+LAN shares in pqcplan/harm_sim.py.
+const TRANSIT_SHARE = {default: 0.60, ehr_core: 0.40, patient_portal: 0.70, pacs_archive: 0.25,
+  imaging_modality: 0.85, bedside_device: 0.90, lab_interface: 0.75, health_exchange: 0.80,
+  remote_access_vpn: 0.90, backup_replica: 0.10, billing_payments: 0.65};
 // name, cost_factor, effectiveness, delay_years, roles, needs_vendor, lifetime_factor, retroactive
 const BASE_ACTIONS = [
   ["defer", 0.0, 0.0, Infinity, ["kex", "sig"], false, 1.0, false],
@@ -16,10 +21,10 @@ const BASE_ACTIONS = [
   ["retain", 0.10, 0.0, 1.0, ["kex"], false, 0.5, false],
   ["retain_purge", 0.25, 0.0, 2.0, ["kex"], false, 0.5, true],
   ["hybridize", 0.40, 0.9, 2.0, ["kex"], true, 1.0, false],
-  ["migrate", 1.00, 1.0, 4.0, ["kex"], true, 1.0, false],
+  ["migrate", 1.00, 1.0, 4.0, ["kex"], true, 1.0, false, 1.0],
   ["compensate_sig", 0.20, 0.3, 1.0, ["sig"], false, 1.0, false],
   ["migrate_sig", 1.00, 1.0, 5.0, ["sig"], true, 1.0, false],
-].map(a => ({name: a[0], cost_factor: a[1], eff: a[2], delay: a[3], roles: a[4], needs_vendor: a[5], lf: a[6], retro: a[7]}));
+].map(a => ({name: a[0], cost_factor: a[1], eff: a[2], delay: a[3], roles: a[4], needs_vendor: a[5], lf: a[6], retro: a[7], rest: a[8] || 0.0}));
 
 function pyRound(x) {            // Python round(): half to even
   const r = Math.round(x);
@@ -48,26 +53,34 @@ function actionCost(asset, action) {
   if (action.cost_factor === 0) return 0;
   return Math.max(1, pyRound(BASE_COST_K * asset.complexity * action.cost_factor));
 }
-function scenarioExposure(asset, action, arrival, delayExtra) {
+function cohortTotal(life0, floor, eff, delay, lf, retro, arrival, window) {
+  let total = 0.0;
+  for (let cohort = 0; cohort < HORIZON; cohort++) {
+    if (window === "before_arrival" && cohort >= arrival) continue;   // recorded after arrival
+    let life = life0;
+    if (lf < 1.0 && (retro || cohort >= delay)) life = Math.min(life, Math.max(floor, life * lf));
+    if (cohort + life <= arrival) continue;
+    total += cohort >= delay ? (1.0 - eff) : 1.0;
+  }
+  return total;
+}
+function scenarioExposure(asset, action, arrival, delayExtra, opts) {
   const delay = action.delay + delayExtra;
   if (asset.role === "sig") {
     const factor = delay > arrival ? 1.0 : 1.0 - action.eff;
     return asset.weight * SIG_EQ * factor;
   }
-  let total = 0.0;
-  for (let cohort = 0; cohort < HORIZON; cohort++) {
-    let life = asset.life;
-    if (action.lf < 1.0 && (action.retro || cohort >= delay)) {
-      life = Math.min(life, Math.max(asset.floor, life * action.lf));
-    }
-    if (cohort + life <= arrival) continue;
-    total += cohort >= delay ? (1.0 - action.eff) : 1.0;
+  if (!opts.channel) {
+    return asset.weight * cohortTotal(asset.life, asset.floor, action.eff, delay, action.lf, action.retro, arrival, opts.window);
   }
-  return asset.weight * total;
+  const t = TRANSIT_SHARE[asset.cat] !== undefined ? TRANSIT_SHARE[asset.cat] : TRANSIT_SHARE.default;
+  const inTransit = cohortTotal(asset.life, asset.floor, action.eff, delay, 1.0, false, arrival, opts.window);
+  const atRest = cohortTotal(asset.life, asset.floor, action.rest, delay, action.lf, action.retro, arrival, opts.window);
+  return asset.weight * (t * inTransit + (1.0 - t) * atRest);
 }
-function expectedExposure(asset, action, scenarios, delayExtra) {
+function expectedExposure(asset, action, scenarios, delayExtra, opts) {
   let s = 0;
-  for (const sc of scenarios) s += sc[2] * scenarioExposure(asset, action, sc[1], delayExtra);
+  for (const sc of scenarios) s += sc[2] * scenarioExposure(asset, action, sc[1], delayExtra, opts);
   return s;
 }
 function fullMigrationCost(assets) {
@@ -83,9 +96,10 @@ function makeProblem(assets, p) {
   const actions = buildActions(p.effScale, p.retention);
   const scenarios = SCENARIO_SETS[p.setName].map(s => [s[0], Math.max(1.0, s[1] + p.shift), s[2]]);
   const vendor = {mode: p.mode, delay: p.delay};
+  const opts = {window: p.window || "before_arrival", channel: p.channel === undefined ? true : p.channel};
   const options = assets.map(a => actions.filter(x => isAvailable(a, x, vendor)).map(x => ({
     id: a.id, action: x.name, cost: actionCost(a, x),
-    exposure: expectedExposure(a, x, scenarios, extraDelay(a, x, vendor)),
+    exposure: expectedExposure(a, x, scenarios, extraDelay(a, x, vendor), opts),
   })));
   return {assets, options, actions, scenarios, vendor};
 }

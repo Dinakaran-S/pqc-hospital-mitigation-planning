@@ -49,16 +49,35 @@ CHANNEL_SHARES = {
 # (wan, at_rest, lan, backup) ; "life" = retention lifetime factor ; "delay" years.
 ACTION_EFFECTS = {
     "defer":          dict(eff=(0, 0, 0, 0), life=1.0, delay=float("inf"), vendor=False),
-    "compensate":     dict(eff=(0.5, 0.1, 0.5, 0.0), life=1.0, delay=1.0, vendor=False),
+    "compensate":     dict(eff=(0.5, 0.0, 0.5, 0.0), life=1.0, delay=1.0, vendor=False),
     "retain":         dict(eff=(0, 0, 0, 0), life=0.5, delay=1.0, vendor=False),
     "retain_purge":   dict(eff=(0, 0, 0, 0), life=0.5, delay=2.0, vendor=False, retro=True),
-    "hybridize":      dict(eff=(0.9, 0.2, 0.9, 0.0), life=1.0, delay=2.0, vendor=True),
+    "hybridize":      dict(eff=(0.9, 0.0, 0.9, 0.0), life=1.0, delay=2.0, vendor=True),
     "migrate":        dict(eff=(1.0, 0.9, 1.0, 0.9), life=1.0, delay=4.0, vendor=True),
     "gateway":        dict(eff=(0.9, 0.0, 0.9, 0.0), life=1.0, delay=1.0, vendor=False),
-    "segment":        dict(eff=(0.3, 0.3, 0.7, 0.0), life=1.0, delay=1.0, vendor=False),
+    "segment":        dict(eff=(0.0, 0.3, 0.7, 0.0), life=1.0, delay=1.0, vendor=False),
     "compensate_sig": dict(eff=(0.3,) * 4, life=1.0, delay=1.0, vendor=False),
     "migrate_sig":    dict(eff=(1.0,) * 4, life=1.0, delay=5.0, vendor=True),
 }
+
+
+# Channels each action is DEFINED to act on (docs/controls.md). Effects on any
+# other channel must be zero; tests/test_controls.py enforces this. Retention
+# acts only on data kept in storage (at_rest, backup): it cannot un-capture
+# traffic that was already recorded in transit.
+ACTION_SCOPE = {
+    "defer": (),
+    "compensate": ("wan", "lan"),
+    "retain": ("at_rest", "backup"),
+    "retain_purge": ("at_rest", "backup"),
+    "hybridize": ("wan", "lan"),
+    "migrate": ("wan", "at_rest", "lan", "backup"),
+    "gateway": ("wan", "lan"),
+    "segment": ("at_rest", "lan"),
+    "compensate_sig": ("wan", "at_rest", "lan", "backup"),
+    "migrate_sig": ("wan", "at_rest", "lan", "backup"),
+}
+REST_CHANNELS = (1, 3)   # indices of at_rest and backup in CHANNELS
 
 
 def _effects(name):
@@ -66,7 +85,8 @@ def _effects(name):
     return ACTION_EFFECTS[key]
 
 
-def draw_world(runs, seed, arrival="continuous", delayed_vendor=True, harvest_prob=None):
+def draw_world(runs, seed, arrival="continuous", delayed_vendor=True, harvest_prob=None,
+               window="before_arrival", cohorts=COHORTS):
     """Common random draws shared by every plan evaluated with the same seed."""
     rng = np.random.default_rng(seed)
     if arrival == "continuous":
@@ -83,6 +103,8 @@ def draw_world(runs, seed, arrival="continuous", delayed_vendor=True, harvest_pr
         "seed": seed,
         "runs": runs,
         "harvest": {**HARVEST_PROB, **(harvest_prob or {})},
+        "window": window,
+        "cohorts": cohorts,
     }
 
 
@@ -103,24 +125,29 @@ def _asset_loss(asset, action, world, index):
         return weight * SIG_EQUIVALENT_YEARS * np.where(unprotected, 1.0, 1.0 - np.minimum(eff, 1.0))
 
     rng = np.random.default_rng([world["seed"], index])
-    harvested = rng.random((runs, COHORTS, len(CHANNELS))) < np.array(
+    n_coh = world["cohorts"]
+    harvested = rng.random((runs, n_coh, len(CHANNELS))) < np.array(
         [world["harvest"][c] for c in CHANNELS])
     shares = np.array(CHANNEL_SHARES.get(asset.category, CHANNEL_SHARES["default"]))
-    cohort = np.arange(COHORTS)[None, :]
+    cohort = np.arange(n_coh)[None, :]
+    if world["window"] == "before_arrival":
+        # only traffic recorded before the quantum computer arrives can be harvested
+        harvested = harvested & (cohort < z[:, None])[:, :, None]
     base_life = float(asset.data_lifetime_years)
     floor = float(getattr(asset, "retention_floor_years", 0.0))
     reduced = min(base_life, max(floor, base_life * fx["life"]))
     active = cohort >= delay[:, None]
+    # Lifetime: retention shortens only stored data (at_rest, backup channels).
+    life = np.full((runs, n_coh, len(CHANNELS)), base_life)
     if fx["life"] < 1.0:
         applies = active | bool(fx.get("retro", False))
-        life = np.where(applies, reduced, base_life)
-    else:
-        life = np.full((runs, COHORTS), base_life)
-    exposed = (cohort + life) > z[:, None]                       # runs x cohorts
+        for ch in REST_CHANNELS:
+            life[:, :, ch] = np.where(applies, reduced, base_life)
+    exposed = (cohort[:, :, None] + life) > z[:, None, None]      # runs x cohorts x channels
     eff = np.array(fx["eff"])[None, None, :] * mult[:, None, None]
     residual = np.where(active[:, :, None], 1.0 - np.minimum(eff, 1.0), 1.0)
-    harm = (harvested * residual * shares[None, None, :]).sum(axis=2)  # runs x cohorts
-    return weight * (harm * exposed).sum(axis=1)
+    harm = (harvested * residual * exposed * shares[None, None, :]).sum(axis=2)  # runs x cohorts
+    return weight * harm.sum(axis=1)
 
 
 def cvar(x, alpha=0.95):
@@ -130,7 +157,8 @@ def cvar(x, alpha=0.95):
 
 
 def evaluate_plans(assets, plans, runs=1000, seed=0, arrival="continuous",
-                   delayed_vendor=True, eps=0.05, harvest_prob=None):
+                   delayed_vendor=True, eps=0.05, harvest_prob=None,
+                   window="before_arrival", cohorts=COHORTS):
     """Evaluate several plans on common random draws.
 
     plans: {name: choices} where choices maps asset_id -> action name.
@@ -138,11 +166,14 @@ def evaluate_plans(assets, plans, runs=1000, seed=0, arrival="continuous",
     robustness checks (e.g. a breach-dominated world).
     A vendor-dependent action on a blocked asset is only valid when
     delayed_vendor is True; otherwise it has no effect (treated as defer).
+    window: "before_arrival" (main) harvests only traffic recorded before the
+    drawn arrival time; "all" counts every cohort (sensitivity).
+    cohorts: number of yearly cohorts (the horizon), default 30.
     Returns {name: {mean, rel, cvar95, stability}} where rel = mean / mean(defer)
     and stability = share of runs where the plan is within eps of the best plan
     in that run.
     """
-    world = draw_world(runs, seed, arrival, delayed_vendor, harvest_prob)
+    world = draw_world(runs, seed, arrival, delayed_vendor, harvest_prob, window, cohorts)
     totals = {n: np.zeros(runs) for n in plans}
     defer = np.zeros(runs)
     for idx, asset in enumerate(assets):

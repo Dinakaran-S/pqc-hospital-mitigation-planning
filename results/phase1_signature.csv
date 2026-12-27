@@ -1,0 +1,9 @@
+sig_equivalent_years,vendor_mode,optimizer,migrate_only_optimal,rank_risk,lead_over_migrate_only
+0.0,blocked,0.4799,0.5955,0.6122,0.1157
+0.0,delayed,0.4782,0.5894,0.6231,0.1111
+1.0,blocked,0.4895,0.603,0.6194,0.1135
+1.0,delayed,0.4879,0.5969,0.6301,0.1091
+5.0,blocked,0.5184,0.6265,0.6452,0.1082
+5.0,delayed,0.5171,0.6214,0.6551,0.1044
+20.0,blocked,0.5083,0.6025,0.6258,0.0942
+20.0,delayed,0.5058,0.5927,0.6381,0.0869

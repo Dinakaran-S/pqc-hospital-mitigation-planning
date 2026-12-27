@@ -17,12 +17,15 @@ CASES = [
     {"seed": 2, "budget_fraction": 0.50, "vendor_mode": "blocked", "arrival_shift": -3.0},
     {"seed": 3, "budget_fraction": 0.25, "vendor_mode": "delayed", "effectiveness_scale": 0.25},
     {"seed": 4, "budget_fraction": 0.15, "vendor_mode": "blocked", "scenario_set": "short-v1"},
+    {"seed": 5, "budget_fraction": 0.25, "vendor_mode": "blocked", "harvest_window": "all", "channel_aware": False},
+    {"seed": 6, "budget_fraction": 0.25, "vendor_mode": "delayed", "harvest_window": "all"},
+    {"seed": 7, "budget_fraction": 0.25, "vendor_mode": "blocked", "channel_aware": False},
 ]
 NAMES = ["defer_all", "rank_risk", "migrate_only_optimal", "optimizer"]
 
 
 def asset_json(assets):
-    return [{"id": a.asset_id, "role": a.role, "life": a.data_lifetime_years, "weight": a.weight,
+    return [{"id": a.asset_id, "cat": a.category, "role": a.role, "life": a.data_lifetime_years, "weight": a.weight,
              "complexity": a.complexity, "vendor_blocked": a.vendor_blocked,
              "floor": a.retention_floor_years} for a in assets]
 
@@ -39,7 +42,9 @@ def test_js_matches_python(tmp_path):
         jobs.append({"assets": asset_json(assets), "bf": c["budget_fraction"],
                      "p": {"setName": c.get("scenario_set", "central-v1"), "shift": c.get("arrival_shift", 0.0),
                            "effScale": c.get("effectiveness_scale", 1.0), "retention": 0.5,
-                           "mode": c["vendor_mode"], "delay": c.get("vendor_delay", 4.0)}})
+                           "mode": c["vendor_mode"], "delay": c.get("vendor_delay", 4.0),
+                           "window": c.get("harvest_window", "before_arrival"),
+                           "channel": c.get("channel_aware", True)}})
     (tmp_path / "jobs.json").write_text(json.dumps(jobs))
     script = (
         "const c=require(process.argv[1]);const jobs=JSON.parse(require('fs').readFileSync(process.argv[2]));"

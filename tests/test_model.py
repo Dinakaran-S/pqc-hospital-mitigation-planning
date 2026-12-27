@@ -5,7 +5,7 @@ import pytest
 
 from pqcplan import ACTION_REGISTRY, Asset, VendorPolicy, generate_inventory, make_problem
 from pqcplan.model import (
-    SCENARIOS, expected_exposure, is_available, scale_effectiveness,
+    LEGACY_OPTIONS, SCENARIOS, expected_exposure, is_available, scale_effectiveness,
     scenario_exposure, shift_scenarios,
 )
 
@@ -79,11 +79,21 @@ def test_faster_action_has_lower_exposure():
     assert expected_exposure(asset, fast) < expected_exposure(asset, slow)
 
 
-def test_later_arrival_never_increases_exposure():
+def test_later_arrival_never_increases_exposure_when_all_years_count():
+    # Sensitivity mode: traffic recorded after arrival also counts.
+    asset = kex_asset()
+    early = expected_exposure(asset, A["defer"], shift_scenarios(SCENARIOS, -5), opts=LEGACY_OPTIONS)
+    late = expected_exposure(asset, A["defer"], shift_scenarios(SCENARIOS, 5), opts=LEGACY_OPTIONS)
+    assert late <= early
+
+
+def test_later_arrival_never_decreases_exposure_when_only_pre_arrival_traffic_counts():
+    # Main mode: more traffic is recorded before a later arrival, so exposure
+    # of an unprotected asset cannot fall (it saturates at the data lifetime).
     asset = kex_asset()
     early = expected_exposure(asset, A["defer"], shift_scenarios(SCENARIOS, -5))
     late = expected_exposure(asset, A["defer"], shift_scenarios(SCENARIOS, 5))
-    assert late <= early
+    assert late >= early
 
 
 def test_retention_reduces_exposure_and_respects_floor():
