@@ -20,3 +20,6 @@
 - Benchmark `pqcplan-bench-v1` with sensitivity sweeps, short-horizon arrival set, seeded inventory generator `pqcplan-inventory-v1.0` (golden hash test) and `python -m pqcplan.reproduce`.
 - Results page and interactive explorer (`docs/index.html`, `docs/explorer.html`), with a JavaScript port tested against Python.
 - Provenance table for every parameter; no parameter is presented as measured unless it is.
+
+## Unreleased
+- Optional Lee head-to-head: `pqcplan/lee_adapter.py`, `docs/lee_head_to_head.md`, `results/lee_head_to_head.csv`. Lee's code is not a dependency; mapping tests run without scipy.
