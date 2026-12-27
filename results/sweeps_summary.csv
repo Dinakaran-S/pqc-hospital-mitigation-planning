@@ -8,6 +8,7 @@ budget_fraction,blocked,0.05,rank_mosca,20,0.92731,0.02334
 budget_fraction,blocked,0.05,europol_style,20,0.89739,0.01892
 budget_fraction,blocked,0.05,europol_scored,20,0.91597,0.01725
 budget_fraction,blocked,0.05,aivd_handbook,20,0.93915,0.0215
+budget_fraction,blocked,0.05,shaw_cod,20,0.87727,0.02502
 budget_fraction,blocked,0.05,cost_of_delay,20,0.87039,0.02328
 budget_fraction,blocked,0.05,random_migrate,20,0.95845,0.01998
 budget_fraction,blocked,0.05,migrate_only_optimal,20,0.8679,0.02356
@@ -23,6 +24,7 @@ budget_fraction,blocked,0.1,rank_mosca,20,0.85371,0.03417
 budget_fraction,blocked,0.1,europol_style,20,0.80242,0.03046
 budget_fraction,blocked,0.1,europol_scored,20,0.84769,0.02174
 budget_fraction,blocked,0.1,aivd_handbook,20,0.87669,0.02683
+budget_fraction,blocked,0.1,shaw_cod,20,0.78098,0.02773
 budget_fraction,blocked,0.1,cost_of_delay,20,0.77729,0.02544
 budget_fraction,blocked,0.1,random_migrate,20,0.91365,0.02294
 budget_fraction,blocked,0.1,migrate_only_optimal,20,0.77184,0.02528
@@ -38,6 +40,7 @@ budget_fraction,blocked,0.15,rank_mosca,20,0.78993,0.04318
 budget_fraction,blocked,0.15,europol_style,20,0.71982,0.03249
 budget_fraction,blocked,0.15,europol_scored,20,0.79001,0.02524
 budget_fraction,blocked,0.15,aivd_handbook,20,0.81676,0.02771
+budget_fraction,blocked,0.15,shaw_cod,20,0.70345,0.02733
 budget_fraction,blocked,0.15,cost_of_delay,20,0.70289,0.02804
 budget_fraction,blocked,0.15,random_migrate,20,0.8674,0.02677
 budget_fraction,blocked,0.15,migrate_only_optimal,20,0.69487,0.02664
@@ -53,6 +56,7 @@ budget_fraction,blocked,0.25,rank_mosca,20,0.65702,0.04281
 budget_fraction,blocked,0.25,europol_style,20,0.58352,0.03289
 budget_fraction,blocked,0.25,europol_scored,20,0.67796,0.03693
 budget_fraction,blocked,0.25,aivd_handbook,20,0.69137,0.03833
+budget_fraction,blocked,0.25,shaw_cod,20,0.58172,0.03421
 budget_fraction,blocked,0.25,cost_of_delay,20,0.58093,0.03513
 budget_fraction,blocked,0.25,random_migrate,20,0.76055,0.03249
 budget_fraction,blocked,0.25,migrate_only_optimal,20,0.56905,0.03058
@@ -68,6 +72,7 @@ budget_fraction,blocked,0.4,rank_mosca,20,0.50607,0.04183
 budget_fraction,blocked,0.4,europol_style,20,0.43739,0.03658
 budget_fraction,blocked,0.4,europol_scored,20,0.4915,0.03606
 budget_fraction,blocked,0.4,aivd_handbook,20,0.50309,0.04367
+budget_fraction,blocked,0.4,shaw_cod,20,0.44899,0.04103
 budget_fraction,blocked,0.4,cost_of_delay,20,0.44631,0.0354
 budget_fraction,blocked,0.4,random_migrate,20,0.61944,0.05811
 budget_fraction,blocked,0.4,migrate_only_optimal,20,0.43218,0.03669
@@ -83,6 +88,7 @@ budget_fraction,blocked,0.6,rank_mosca,20,0.37996,0.04426
 budget_fraction,blocked,0.6,europol_style,20,0.34503,0.04046
 budget_fraction,blocked,0.6,europol_scored,20,0.35152,0.04189
 budget_fraction,blocked,0.6,aivd_handbook,20,0.35399,0.04191
+budget_fraction,blocked,0.6,shaw_cod,20,0.34811,0.04099
 budget_fraction,blocked,0.6,cost_of_delay,20,0.35061,0.04243
 budget_fraction,blocked,0.6,random_migrate,20,0.42377,0.04476
 budget_fraction,blocked,0.6,migrate_only_optimal,20,0.34387,0.04086
@@ -98,6 +104,7 @@ budget_fraction,blocked,0.8,rank_mosca,20,0.32959,0.04171
 budget_fraction,blocked,0.8,europol_style,20,0.32959,0.04171
 budget_fraction,blocked,0.8,europol_scored,20,0.32959,0.04171
 budget_fraction,blocked,0.8,aivd_handbook,20,0.32959,0.04171
+budget_fraction,blocked,0.8,shaw_cod,20,0.32959,0.04171
 budget_fraction,blocked,0.8,cost_of_delay,20,0.32959,0.04171
 budget_fraction,blocked,0.8,random_migrate,20,0.32959,0.04171
 budget_fraction,blocked,0.8,migrate_only_optimal,20,0.32959,0.04171
@@ -113,6 +120,7 @@ budget_fraction,blocked,1.0,rank_mosca,20,0.32959,0.04171
 budget_fraction,blocked,1.0,europol_style,20,0.32959,0.04171
 budget_fraction,blocked,1.0,europol_scored,20,0.32959,0.04171
 budget_fraction,blocked,1.0,aivd_handbook,20,0.32959,0.04171
+budget_fraction,blocked,1.0,shaw_cod,20,0.32959,0.04171
 budget_fraction,blocked,1.0,cost_of_delay,20,0.32959,0.04171
 budget_fraction,blocked,1.0,random_migrate,20,0.32959,0.04171
 budget_fraction,blocked,1.0,migrate_only_optimal,20,0.32959,0.04171
@@ -128,6 +136,7 @@ budget_fraction,delayed,0.05,rank_mosca,20,0.93797,0.01912
 budget_fraction,delayed,0.05,europol_style,20,0.90118,0.02063
 budget_fraction,delayed,0.05,europol_scored,20,0.91597,0.01725
 budget_fraction,delayed,0.05,aivd_handbook,20,0.94553,0.01752
+budget_fraction,delayed,0.05,shaw_cod,20,0.87694,0.02536
 budget_fraction,delayed,0.05,cost_of_delay,20,0.87277,0.02399
 budget_fraction,delayed,0.05,random_migrate,20,0.95705,0.0197
 budget_fraction,delayed,0.05,migrate_only_optimal,20,0.86725,0.02364
@@ -143,6 +152,7 @@ budget_fraction,delayed,0.1,rank_mosca,20,0.87974,0.03385
 budget_fraction,delayed,0.1,europol_style,20,0.8079,0.02794
 budget_fraction,delayed,0.1,europol_scored,20,0.84557,0.02117
 budget_fraction,delayed,0.1,aivd_handbook,20,0.88912,0.01976
+budget_fraction,delayed,0.1,shaw_cod,20,0.77882,0.0293
 budget_fraction,delayed,0.1,cost_of_delay,20,0.77732,0.02823
 budget_fraction,delayed,0.1,random_migrate,20,0.91344,0.02182
 budget_fraction,delayed,0.1,migrate_only_optimal,20,0.76859,0.02578
@@ -158,6 +168,7 @@ budget_fraction,delayed,0.15,rank_mosca,20,0.81705,0.03919
 budget_fraction,delayed,0.15,europol_style,20,0.72359,0.0374
 budget_fraction,delayed,0.15,europol_scored,20,0.78757,0.02596
 budget_fraction,delayed,0.15,aivd_handbook,20,0.82502,0.0301
+budget_fraction,delayed,0.15,shaw_cod,20,0.70027,0.03121
 budget_fraction,delayed,0.15,cost_of_delay,20,0.69828,0.0289
 budget_fraction,delayed,0.15,random_migrate,20,0.8764,0.02892
 budget_fraction,delayed,0.15,migrate_only_optimal,20,0.68755,0.02792
@@ -173,6 +184,7 @@ budget_fraction,delayed,0.25,rank_mosca,20,0.69588,0.0451
 budget_fraction,delayed,0.25,europol_style,20,0.58297,0.03612
 budget_fraction,delayed,0.25,europol_scored,20,0.67312,0.04209
 budget_fraction,delayed,0.25,aivd_handbook,20,0.71861,0.03808
+budget_fraction,delayed,0.25,shaw_cod,20,0.56479,0.03265
 budget_fraction,delayed,0.25,cost_of_delay,20,0.56389,0.03024
 budget_fraction,delayed,0.25,random_migrate,20,0.79225,0.03066
 budget_fraction,delayed,0.25,migrate_only_optimal,20,0.5512,0.0281
@@ -188,6 +200,7 @@ budget_fraction,delayed,0.4,rank_mosca,20,0.52951,0.0452
 budget_fraction,delayed,0.4,europol_style,20,0.41285,0.03048
 budget_fraction,delayed,0.4,europol_scored,20,0.48094,0.04041
 budget_fraction,delayed,0.4,aivd_handbook,20,0.55697,0.03216
+budget_fraction,delayed,0.4,shaw_cod,20,0.41074,0.02658
 budget_fraction,delayed,0.4,cost_of_delay,20,0.41295,0.03065
 budget_fraction,delayed,0.4,random_migrate,20,0.6577,0.04087
 budget_fraction,delayed,0.4,migrate_only_optimal,20,0.39243,0.02621
@@ -203,6 +216,7 @@ budget_fraction,delayed,0.6,rank_mosca,20,0.35525,0.02944
 budget_fraction,delayed,0.6,europol_style,20,0.25325,0.02442
 budget_fraction,delayed,0.6,europol_scored,20,0.2849,0.03079
 budget_fraction,delayed,0.6,aivd_handbook,20,0.32171,0.03747
+budget_fraction,delayed,0.6,shaw_cod,20,0.26512,0.02439
 budget_fraction,delayed,0.6,cost_of_delay,20,0.26409,0.02477
 budget_fraction,delayed,0.6,random_migrate,20,0.48332,0.05095
 budget_fraction,delayed,0.6,migrate_only_optimal,20,0.24656,0.01984
@@ -218,6 +232,7 @@ budget_fraction,delayed,0.8,rank_mosca,20,0.24421,0.01934
 budget_fraction,delayed,0.8,europol_style,20,0.17075,0.01092
 budget_fraction,delayed,0.8,europol_scored,20,0.18757,0.01073
 budget_fraction,delayed,0.8,aivd_handbook,20,0.19077,0.01606
+budget_fraction,delayed,0.8,shaw_cod,20,0.17543,0.01236
 budget_fraction,delayed,0.8,cost_of_delay,20,0.17877,0.01252
 budget_fraction,delayed,0.8,random_migrate,20,0.31377,0.04871
 budget_fraction,delayed,0.8,migrate_only_optimal,20,0.16818,0.01019
@@ -233,6 +248,7 @@ budget_fraction,delayed,1.0,rank_mosca,20,0.13481,0.01075
 budget_fraction,delayed,1.0,europol_style,20,0.13481,0.01075
 budget_fraction,delayed,1.0,europol_scored,20,0.13481,0.01075
 budget_fraction,delayed,1.0,aivd_handbook,20,0.13481,0.01075
+budget_fraction,delayed,1.0,shaw_cod,20,0.13481,0.01075
 budget_fraction,delayed,1.0,cost_of_delay,20,0.13481,0.01075
 budget_fraction,delayed,1.0,random_migrate,20,0.13481,0.01075
 budget_fraction,delayed,1.0,migrate_only_optimal,20,0.13481,0.01075
@@ -248,6 +264,7 @@ blocked_share,blocked,0.0,rank_mosca,20,0.67026,0.04707
 blocked_share,blocked,0.0,europol_style,20,0.57009,0.03604
 blocked_share,blocked,0.0,europol_scored,20,0.66971,0.04853
 blocked_share,blocked,0.0,aivd_handbook,20,0.70816,0.03822
+blocked_share,blocked,0.0,shaw_cod,20,0.55253,0.03262
 blocked_share,blocked,0.0,cost_of_delay,20,0.55011,0.03
 blocked_share,blocked,0.0,random_migrate,20,0.78379,0.03092
 blocked_share,blocked,0.0,migrate_only_optimal,20,0.53834,0.02833
@@ -263,6 +280,7 @@ blocked_share,blocked,0.1,rank_mosca,20,0.66856,0.04349
 blocked_share,blocked,0.1,europol_style,20,0.57269,0.03434
 blocked_share,blocked,0.1,europol_scored,20,0.67015,0.04947
 blocked_share,blocked,0.1,aivd_handbook,20,0.70342,0.03883
+blocked_share,blocked,0.1,shaw_cod,20,0.56044,0.03323
 blocked_share,blocked,0.1,cost_of_delay,20,0.55776,0.02934
 blocked_share,blocked,0.1,random_migrate,20,0.7745,0.03544
 blocked_share,blocked,0.1,migrate_only_optimal,20,0.54596,0.02865
@@ -278,6 +296,7 @@ blocked_share,blocked,0.2,rank_mosca,20,0.66403,0.03962
 blocked_share,blocked,0.2,europol_style,20,0.57491,0.02954
 blocked_share,blocked,0.2,europol_scored,20,0.67561,0.03793
 blocked_share,blocked,0.2,aivd_handbook,20,0.70878,0.03541
+blocked_share,blocked,0.2,shaw_cod,20,0.56978,0.0313
 blocked_share,blocked,0.2,cost_of_delay,20,0.56921,0.02967
 blocked_share,blocked,0.2,random_migrate,20,0.76946,0.03886
 blocked_share,blocked,0.2,migrate_only_optimal,20,0.55768,0.02768
@@ -293,6 +312,7 @@ blocked_share,blocked,0.3,rank_mosca,20,0.65702,0.04281
 blocked_share,blocked,0.3,europol_style,20,0.58352,0.03289
 blocked_share,blocked,0.3,europol_scored,20,0.67796,0.03693
 blocked_share,blocked,0.3,aivd_handbook,20,0.69137,0.03833
+blocked_share,blocked,0.3,shaw_cod,20,0.58172,0.03421
 blocked_share,blocked,0.3,cost_of_delay,20,0.58093,0.03513
 blocked_share,blocked,0.3,random_migrate,20,0.76055,0.03249
 blocked_share,blocked,0.3,migrate_only_optimal,20,0.56905,0.03058
@@ -308,6 +328,7 @@ blocked_share,blocked,0.4,rank_mosca,20,0.65927,0.04392
 blocked_share,blocked,0.4,europol_style,20,0.60363,0.03764
 blocked_share,blocked,0.4,europol_scored,20,0.67798,0.03942
 blocked_share,blocked,0.4,aivd_handbook,20,0.69188,0.04453
+blocked_share,blocked,0.4,shaw_cod,20,0.60507,0.04196
 blocked_share,blocked,0.4,cost_of_delay,20,0.60264,0.03961
 blocked_share,blocked,0.4,random_migrate,20,0.75887,0.0381
 blocked_share,blocked,0.4,migrate_only_optimal,20,0.59048,0.03594
@@ -323,6 +344,7 @@ blocked_share,blocked,0.5,rank_mosca,20,0.65865,0.04153
 blocked_share,blocked,0.5,europol_style,20,0.61628,0.03469
 blocked_share,blocked,0.5,europol_scored,20,0.67301,0.04008
 blocked_share,blocked,0.5,aivd_handbook,20,0.67779,0.04615
+blocked_share,blocked,0.5,shaw_cod,20,0.62339,0.03774
 blocked_share,blocked,0.5,cost_of_delay,20,0.61804,0.03553
 blocked_share,blocked,0.5,random_migrate,20,0.75009,0.04855
 blocked_share,blocked,0.5,migrate_only_optimal,20,0.60853,0.03522
@@ -338,6 +360,7 @@ blocked_share,blocked,0.6,rank_mosca,20,0.68278,0.04511
 blocked_share,blocked,0.6,europol_style,20,0.64789,0.04372
 blocked_share,blocked,0.6,europol_scored,20,0.68469,0.04535
 blocked_share,blocked,0.6,aivd_handbook,20,0.67009,0.04378
+blocked_share,blocked,0.6,shaw_cod,20,0.65955,0.04259
 blocked_share,blocked,0.6,cost_of_delay,20,0.65079,0.04253
 blocked_share,blocked,0.6,random_migrate,20,0.74803,0.05392
 blocked_share,blocked,0.6,migrate_only_optimal,20,0.645,0.04402
@@ -353,6 +376,7 @@ blocked_share,delayed,0.0,rank_mosca,20,0.67026,0.04707
 blocked_share,delayed,0.0,europol_style,20,0.57009,0.03604
 blocked_share,delayed,0.0,europol_scored,20,0.66971,0.04853
 blocked_share,delayed,0.0,aivd_handbook,20,0.70816,0.03822
+blocked_share,delayed,0.0,shaw_cod,20,0.55253,0.03262
 blocked_share,delayed,0.0,cost_of_delay,20,0.55011,0.03
 blocked_share,delayed,0.0,random_migrate,20,0.78379,0.03092
 blocked_share,delayed,0.0,migrate_only_optimal,20,0.53834,0.02833
@@ -368,6 +392,7 @@ blocked_share,delayed,0.1,rank_mosca,20,0.67801,0.04742
 blocked_share,delayed,0.1,europol_style,20,0.57339,0.03581
 blocked_share,delayed,0.1,europol_scored,20,0.66863,0.05009
 blocked_share,delayed,0.1,aivd_handbook,20,0.71059,0.03838
+blocked_share,delayed,0.1,shaw_cod,20,0.55608,0.03302
 blocked_share,delayed,0.1,cost_of_delay,20,0.55355,0.03035
 blocked_share,delayed,0.1,random_migrate,20,0.78566,0.03104
 blocked_share,delayed,0.1,migrate_only_optimal,20,0.54231,0.02886
@@ -383,6 +408,7 @@ blocked_share,delayed,0.2,rank_mosca,20,0.68733,0.04635
 blocked_share,delayed,0.2,europol_style,20,0.57902,0.03577
 blocked_share,delayed,0.2,europol_scored,20,0.67056,0.0423
 blocked_share,delayed,0.2,aivd_handbook,20,0.71449,0.0372
+blocked_share,delayed,0.2,shaw_cod,20,0.55998,0.03261
 blocked_share,delayed,0.2,cost_of_delay,20,0.55829,0.02973
 blocked_share,delayed,0.2,random_migrate,20,0.7887,0.0305
 blocked_share,delayed,0.2,migrate_only_optimal,20,0.54653,0.02837
@@ -398,6 +424,7 @@ blocked_share,delayed,0.3,rank_mosca,20,0.69588,0.0451
 blocked_share,delayed,0.3,europol_style,20,0.58297,0.03612
 blocked_share,delayed,0.3,europol_scored,20,0.67312,0.04209
 blocked_share,delayed,0.3,aivd_handbook,20,0.71861,0.03808
+blocked_share,delayed,0.3,shaw_cod,20,0.56479,0.03265
 blocked_share,delayed,0.3,cost_of_delay,20,0.56389,0.03024
 blocked_share,delayed,0.3,random_migrate,20,0.79225,0.03066
 blocked_share,delayed,0.3,migrate_only_optimal,20,0.5512,0.0281
@@ -413,6 +440,7 @@ blocked_share,delayed,0.4,rank_mosca,20,0.69818,0.05039
 blocked_share,delayed,0.4,europol_style,20,0.58965,0.03468
 blocked_share,delayed,0.4,europol_scored,20,0.67594,0.04243
 blocked_share,delayed,0.4,aivd_handbook,20,0.72232,0.03688
+blocked_share,delayed,0.4,shaw_cod,20,0.56973,0.03158
 blocked_share,delayed,0.4,cost_of_delay,20,0.57084,0.02998
 blocked_share,delayed,0.4,random_migrate,20,0.79514,0.03012
 blocked_share,delayed,0.4,migrate_only_optimal,20,0.55701,0.02807
@@ -428,6 +456,7 @@ blocked_share,delayed,0.5,rank_mosca,20,0.70369,0.04771
 blocked_share,delayed,0.5,europol_style,20,0.59469,0.03531
 blocked_share,delayed,0.5,europol_scored,20,0.67156,0.04126
 blocked_share,delayed,0.5,aivd_handbook,20,0.72638,0.03716
+blocked_share,delayed,0.5,shaw_cod,20,0.57526,0.03177
 blocked_share,delayed,0.5,cost_of_delay,20,0.57566,0.03001
 blocked_share,delayed,0.5,random_migrate,20,0.79816,0.02976
 blocked_share,delayed,0.5,migrate_only_optimal,20,0.56228,0.02849
@@ -443,6 +472,7 @@ blocked_share,delayed,0.6,rank_mosca,20,0.71302,0.0449
 blocked_share,delayed,0.6,europol_style,20,0.60172,0.03431
 blocked_share,delayed,0.6,europol_scored,20,0.67151,0.03561
 blocked_share,delayed,0.6,aivd_handbook,20,0.73093,0.03604
+blocked_share,delayed,0.6,shaw_cod,20,0.58207,0.03237
 blocked_share,delayed,0.6,cost_of_delay,20,0.58231,0.03021
 blocked_share,delayed,0.6,random_migrate,20,0.80146,0.02849
 blocked_share,delayed,0.6,migrate_only_optimal,20,0.56938,0.0289
@@ -458,6 +488,7 @@ arrival_shift,blocked,-5.0,rank_mosca,20,0.67024,0.04084
 arrival_shift,blocked,-5.0,europol_style,20,0.59137,0.03141
 arrival_shift,blocked,-5.0,europol_scored,20,0.68444,0.0356
 arrival_shift,blocked,-5.0,aivd_handbook,20,0.69976,0.03668
+arrival_shift,blocked,-5.0,shaw_cod,20,0.60066,0.03304
 arrival_shift,blocked,-5.0,cost_of_delay,20,0.58017,0.02962
 arrival_shift,blocked,-5.0,random_migrate,20,0.76747,0.03151
 arrival_shift,blocked,-5.0,migrate_only_optimal,20,0.57809,0.02913
@@ -473,6 +504,7 @@ arrival_shift,blocked,-3.0,rank_mosca,20,0.666,0.04144
 arrival_shift,blocked,-3.0,europol_style,20,0.58898,0.03203
 arrival_shift,blocked,-3.0,europol_scored,20,0.67954,0.03577
 arrival_shift,blocked,-3.0,aivd_handbook,20,0.69707,0.03717
+arrival_shift,blocked,-3.0,shaw_cod,20,0.59343,0.03128
 arrival_shift,blocked,-3.0,cost_of_delay,20,0.6453,0.04817
 arrival_shift,blocked,-3.0,random_migrate,20,0.76299,0.03152
 arrival_shift,blocked,-3.0,migrate_only_optimal,20,0.57501,0.02942
@@ -488,6 +520,7 @@ arrival_shift,blocked,0.0,rank_mosca,20,0.65702,0.04281
 arrival_shift,blocked,0.0,europol_style,20,0.58352,0.03289
 arrival_shift,blocked,0.0,europol_scored,20,0.67796,0.03693
 arrival_shift,blocked,0.0,aivd_handbook,20,0.69137,0.03833
+arrival_shift,blocked,0.0,shaw_cod,20,0.58172,0.03421
 arrival_shift,blocked,0.0,cost_of_delay,20,0.58093,0.03513
 arrival_shift,blocked,0.0,random_migrate,20,0.76055,0.03249
 arrival_shift,blocked,0.0,migrate_only_optimal,20,0.56905,0.03058
@@ -503,6 +536,7 @@ arrival_shift,blocked,3.0,rank_mosca,20,0.64519,0.04429
 arrival_shift,blocked,3.0,europol_style,20,0.57571,0.03396
 arrival_shift,blocked,3.0,europol_scored,20,0.67682,0.03798
 arrival_shift,blocked,3.0,aivd_handbook,20,0.68538,0.03949
+arrival_shift,blocked,3.0,shaw_cod,20,0.5794,0.03762
 arrival_shift,blocked,3.0,cost_of_delay,20,0.58305,0.03594
 arrival_shift,blocked,3.0,random_migrate,20,0.75814,0.03339
 arrival_shift,blocked,3.0,migrate_only_optimal,20,0.5621,0.03221
@@ -518,6 +552,7 @@ arrival_shift,blocked,6.0,rank_mosca,20,0.63099,0.04628
 arrival_shift,blocked,6.0,europol_style,20,0.56768,0.03627
 arrival_shift,blocked,6.0,europol_scored,20,0.67641,0.03966
 arrival_shift,blocked,6.0,aivd_handbook,20,0.67907,0.04101
+arrival_shift,blocked,6.0,shaw_cod,20,0.57487,0.04051
 arrival_shift,blocked,6.0,cost_of_delay,20,0.57325,0.03751
 arrival_shift,blocked,6.0,random_migrate,20,0.75547,0.03477
 arrival_shift,blocked,6.0,migrate_only_optimal,20,0.55455,0.03404
@@ -533,6 +568,7 @@ arrival_shift,blocked,10.0,rank_mosca,20,0.60621,0.05073
 arrival_shift,blocked,10.0,europol_style,20,0.55246,0.03979
 arrival_shift,blocked,10.0,europol_scored,20,0.67642,0.04258
 arrival_shift,blocked,10.0,aivd_handbook,20,0.66927,0.04384
+arrival_shift,blocked,10.0,shaw_cod,20,0.56954,0.04859
 arrival_shift,blocked,10.0,cost_of_delay,20,0.56303,0.04361
 arrival_shift,blocked,10.0,random_migrate,20,0.75086,0.03754
 arrival_shift,blocked,10.0,migrate_only_optimal,20,0.53896,0.03814
@@ -548,6 +584,7 @@ arrival_shift,delayed,-5.0,rank_mosca,20,0.70756,0.04374
 arrival_shift,delayed,-5.0,europol_style,20,0.59347,0.03526
 arrival_shift,delayed,-5.0,europol_scored,20,0.67933,0.0406
 arrival_shift,delayed,-5.0,aivd_handbook,20,0.72616,0.03624
+arrival_shift,delayed,-5.0,shaw_cod,20,0.58666,0.03421
 arrival_shift,delayed,-5.0,cost_of_delay,20,0.56583,0.02836
 arrival_shift,delayed,-5.0,random_migrate,20,0.79768,0.02942
 arrival_shift,delayed,-5.0,migrate_only_optimal,20,0.56118,0.0274
@@ -563,6 +600,7 @@ arrival_shift,delayed,-3.0,rank_mosca,20,0.70382,0.04419
 arrival_shift,delayed,-3.0,europol_style,20,0.58987,0.03585
 arrival_shift,delayed,-3.0,europol_scored,20,0.67452,0.04077
 arrival_shift,delayed,-3.0,aivd_handbook,20,0.72373,0.0368
+arrival_shift,delayed,-3.0,shaw_cod,20,0.57828,0.02943
 arrival_shift,delayed,-3.0,cost_of_delay,20,0.62287,0.05118
 arrival_shift,delayed,-3.0,random_migrate,20,0.79414,0.02987
 arrival_shift,delayed,-3.0,migrate_only_optimal,20,0.55778,0.02747
@@ -578,6 +616,7 @@ arrival_shift,delayed,0.0,rank_mosca,20,0.69588,0.0451
 arrival_shift,delayed,0.0,europol_style,20,0.58297,0.03612
 arrival_shift,delayed,0.0,europol_scored,20,0.67312,0.04209
 arrival_shift,delayed,0.0,aivd_handbook,20,0.71861,0.03808
+arrival_shift,delayed,0.0,shaw_cod,20,0.56479,0.03265
 arrival_shift,delayed,0.0,cost_of_delay,20,0.56389,0.03024
 arrival_shift,delayed,0.0,random_migrate,20,0.79225,0.03066
 arrival_shift,delayed,0.0,migrate_only_optimal,20,0.5512,0.0281
@@ -593,6 +632,7 @@ arrival_shift,delayed,3.0,rank_mosca,20,0.68488,0.04628
 arrival_shift,delayed,3.0,europol_style,20,0.57527,0.03785
 arrival_shift,delayed,3.0,europol_scored,20,0.67221,0.04311
 arrival_shift,delayed,3.0,aivd_handbook,20,0.71313,0.03899
+arrival_shift,delayed,3.0,shaw_cod,20,0.55883,0.03169
 arrival_shift,delayed,3.0,cost_of_delay,20,0.56587,0.02998
 arrival_shift,delayed,3.0,random_migrate,20,0.7896,0.03183
 arrival_shift,delayed,3.0,migrate_only_optimal,20,0.5434,0.02866
@@ -608,6 +648,7 @@ arrival_shift,delayed,6.0,rank_mosca,20,0.6704,0.04818
 arrival_shift,delayed,6.0,europol_style,20,0.56497,0.03743
 arrival_shift,delayed,6.0,europol_scored,20,0.67238,0.04443
 arrival_shift,delayed,6.0,aivd_handbook,20,0.70711,0.04035
+arrival_shift,delayed,6.0,shaw_cod,20,0.55544,0.03526
 arrival_shift,delayed,6.0,cost_of_delay,20,0.55847,0.03191
 arrival_shift,delayed,6.0,random_migrate,20,0.78714,0.03374
 arrival_shift,delayed,6.0,migrate_only_optimal,20,0.53432,0.02997
@@ -623,6 +664,7 @@ arrival_shift,delayed,10.0,rank_mosca,20,0.64474,0.05162
 arrival_shift,delayed,10.0,europol_style,20,0.54335,0.03873
 arrival_shift,delayed,10.0,europol_scored,20,0.67352,0.0464
 arrival_shift,delayed,10.0,aivd_handbook,20,0.69842,0.04218
+arrival_shift,delayed,10.0,shaw_cod,20,0.54703,0.04065
 arrival_shift,delayed,10.0,cost_of_delay,20,0.53793,0.03359
 arrival_shift,delayed,10.0,random_migrate,20,0.78306,0.03719
 arrival_shift,delayed,10.0,migrate_only_optimal,20,0.51601,0.03211
@@ -638,6 +680,7 @@ effectiveness_scale,blocked,0.25,rank_mosca,20,0.65702,0.04281
 effectiveness_scale,blocked,0.25,europol_style,20,0.58352,0.03289
 effectiveness_scale,blocked,0.25,europol_scored,20,0.67796,0.03693
 effectiveness_scale,blocked,0.25,aivd_handbook,20,0.69137,0.03833
+effectiveness_scale,blocked,0.25,shaw_cod,20,0.58172,0.03421
 effectiveness_scale,blocked,0.25,cost_of_delay,20,0.58093,0.03513
 effectiveness_scale,blocked,0.25,random_migrate,20,0.76055,0.03249
 effectiveness_scale,blocked,0.25,migrate_only_optimal,20,0.56905,0.03058
@@ -653,6 +696,7 @@ effectiveness_scale,blocked,0.5,rank_mosca,20,0.65702,0.04281
 effectiveness_scale,blocked,0.5,europol_style,20,0.58352,0.03289
 effectiveness_scale,blocked,0.5,europol_scored,20,0.67796,0.03693
 effectiveness_scale,blocked,0.5,aivd_handbook,20,0.69137,0.03833
+effectiveness_scale,blocked,0.5,shaw_cod,20,0.58172,0.03421
 effectiveness_scale,blocked,0.5,cost_of_delay,20,0.58093,0.03513
 effectiveness_scale,blocked,0.5,random_migrate,20,0.76055,0.03249
 effectiveness_scale,blocked,0.5,migrate_only_optimal,20,0.56905,0.03058
@@ -668,6 +712,7 @@ effectiveness_scale,blocked,0.75,rank_mosca,20,0.65702,0.04281
 effectiveness_scale,blocked,0.75,europol_style,20,0.58352,0.03289
 effectiveness_scale,blocked,0.75,europol_scored,20,0.67796,0.03693
 effectiveness_scale,blocked,0.75,aivd_handbook,20,0.69137,0.03833
+effectiveness_scale,blocked,0.75,shaw_cod,20,0.58172,0.03421
 effectiveness_scale,blocked,0.75,cost_of_delay,20,0.58093,0.03513
 effectiveness_scale,blocked,0.75,random_migrate,20,0.76055,0.03249
 effectiveness_scale,blocked,0.75,migrate_only_optimal,20,0.56905,0.03058
@@ -683,6 +728,7 @@ effectiveness_scale,blocked,1.0,rank_mosca,20,0.65702,0.04281
 effectiveness_scale,blocked,1.0,europol_style,20,0.58352,0.03289
 effectiveness_scale,blocked,1.0,europol_scored,20,0.67796,0.03693
 effectiveness_scale,blocked,1.0,aivd_handbook,20,0.69137,0.03833
+effectiveness_scale,blocked,1.0,shaw_cod,20,0.58172,0.03421
 effectiveness_scale,blocked,1.0,cost_of_delay,20,0.58093,0.03513
 effectiveness_scale,blocked,1.0,random_migrate,20,0.76055,0.03249
 effectiveness_scale,blocked,1.0,migrate_only_optimal,20,0.56905,0.03058
@@ -698,6 +744,7 @@ effectiveness_scale,delayed,0.25,rank_mosca,20,0.69588,0.0451
 effectiveness_scale,delayed,0.25,europol_style,20,0.58297,0.03612
 effectiveness_scale,delayed,0.25,europol_scored,20,0.67312,0.04209
 effectiveness_scale,delayed,0.25,aivd_handbook,20,0.71861,0.03808
+effectiveness_scale,delayed,0.25,shaw_cod,20,0.56479,0.03265
 effectiveness_scale,delayed,0.25,cost_of_delay,20,0.56389,0.03024
 effectiveness_scale,delayed,0.25,random_migrate,20,0.79225,0.03066
 effectiveness_scale,delayed,0.25,migrate_only_optimal,20,0.5512,0.0281
@@ -713,6 +760,7 @@ effectiveness_scale,delayed,0.5,rank_mosca,20,0.69588,0.0451
 effectiveness_scale,delayed,0.5,europol_style,20,0.58297,0.03612
 effectiveness_scale,delayed,0.5,europol_scored,20,0.67312,0.04209
 effectiveness_scale,delayed,0.5,aivd_handbook,20,0.71861,0.03808
+effectiveness_scale,delayed,0.5,shaw_cod,20,0.56479,0.03265
 effectiveness_scale,delayed,0.5,cost_of_delay,20,0.56389,0.03024
 effectiveness_scale,delayed,0.5,random_migrate,20,0.79225,0.03066
 effectiveness_scale,delayed,0.5,migrate_only_optimal,20,0.5512,0.0281
@@ -728,6 +776,7 @@ effectiveness_scale,delayed,0.75,rank_mosca,20,0.69588,0.0451
 effectiveness_scale,delayed,0.75,europol_style,20,0.58297,0.03612
 effectiveness_scale,delayed,0.75,europol_scored,20,0.67312,0.04209
 effectiveness_scale,delayed,0.75,aivd_handbook,20,0.71861,0.03808
+effectiveness_scale,delayed,0.75,shaw_cod,20,0.56479,0.03265
 effectiveness_scale,delayed,0.75,cost_of_delay,20,0.56389,0.03024
 effectiveness_scale,delayed,0.75,random_migrate,20,0.79225,0.03066
 effectiveness_scale,delayed,0.75,migrate_only_optimal,20,0.5512,0.0281
@@ -743,6 +792,7 @@ effectiveness_scale,delayed,1.0,rank_mosca,20,0.69588,0.0451
 effectiveness_scale,delayed,1.0,europol_style,20,0.58297,0.03612
 effectiveness_scale,delayed,1.0,europol_scored,20,0.67312,0.04209
 effectiveness_scale,delayed,1.0,aivd_handbook,20,0.71861,0.03808
+effectiveness_scale,delayed,1.0,shaw_cod,20,0.56479,0.03265
 effectiveness_scale,delayed,1.0,cost_of_delay,20,0.56389,0.03024
 effectiveness_scale,delayed,1.0,random_migrate,20,0.79225,0.03066
 effectiveness_scale,delayed,1.0,migrate_only_optimal,20,0.5512,0.0281
@@ -758,6 +808,7 @@ vendor_delay,delayed,0.0,rank_mosca,20,0.67026,0.04707
 vendor_delay,delayed,0.0,europol_style,20,0.57009,0.03604
 vendor_delay,delayed,0.0,europol_scored,20,0.67078,0.04278
 vendor_delay,delayed,0.0,aivd_handbook,20,0.70816,0.03822
+vendor_delay,delayed,0.0,shaw_cod,20,0.55253,0.03262
 vendor_delay,delayed,0.0,cost_of_delay,20,0.55011,0.03
 vendor_delay,delayed,0.0,random_migrate,20,0.78379,0.03092
 vendor_delay,delayed,0.0,migrate_only_optimal,20,0.53834,0.02833
@@ -773,6 +824,7 @@ vendor_delay,delayed,2.0,rank_mosca,20,0.68137,0.04896
 vendor_delay,delayed,2.0,europol_style,20,0.5765,0.03589
 vendor_delay,delayed,2.0,europol_scored,20,0.67181,0.04251
 vendor_delay,delayed,2.0,aivd_handbook,20,0.7133,0.03809
+vendor_delay,delayed,2.0,shaw_cod,20,0.55839,0.03234
 vendor_delay,delayed,2.0,cost_of_delay,20,0.55722,0.02969
 vendor_delay,delayed,2.0,random_migrate,20,0.78772,0.03056
 vendor_delay,delayed,2.0,migrate_only_optimal,20,0.54494,0.02803
@@ -788,6 +840,7 @@ vendor_delay,delayed,4.0,rank_mosca,20,0.69588,0.0451
 vendor_delay,delayed,4.0,europol_style,20,0.58297,0.03612
 vendor_delay,delayed,4.0,europol_scored,20,0.67312,0.04209
 vendor_delay,delayed,4.0,aivd_handbook,20,0.71861,0.03808
+vendor_delay,delayed,4.0,shaw_cod,20,0.56479,0.03265
 vendor_delay,delayed,4.0,cost_of_delay,20,0.56389,0.03024
 vendor_delay,delayed,4.0,random_migrate,20,0.79225,0.03066
 vendor_delay,delayed,4.0,migrate_only_optimal,20,0.5512,0.0281
@@ -803,6 +856,7 @@ vendor_delay,delayed,6.0,rank_mosca,20,0.70954,0.04633
 vendor_delay,delayed,6.0,europol_style,20,0.58948,0.03672
 vendor_delay,delayed,6.0,europol_scored,20,0.67435,0.04183
 vendor_delay,delayed,6.0,aivd_handbook,20,0.72401,0.03815
+vendor_delay,delayed,6.0,shaw_cod,20,0.57116,0.0333
 vendor_delay,delayed,6.0,cost_of_delay,20,0.57071,0.03131
 vendor_delay,delayed,6.0,random_migrate,20,0.79651,0.0306
 vendor_delay,delayed,6.0,migrate_only_optimal,20,0.55648,0.02843
@@ -818,6 +872,7 @@ vendor_delay,delayed,8.0,rank_mosca,20,0.7305,0.05411
 vendor_delay,delayed,8.0,europol_style,20,0.59616,0.03757
 vendor_delay,delayed,8.0,europol_scored,20,0.6758,0.04136
 vendor_delay,delayed,8.0,aivd_handbook,20,0.72945,0.03834
+vendor_delay,delayed,8.0,shaw_cod,20,0.57777,0.0344
 vendor_delay,delayed,8.0,cost_of_delay,20,0.57876,0.03256
 vendor_delay,delayed,8.0,random_migrate,20,0.80094,0.03071
 vendor_delay,delayed,8.0,migrate_only_optimal,20,0.56067,0.02874
@@ -833,6 +888,7 @@ retention_factor,blocked,0.9,rank_mosca,20,0.65702,0.04281
 retention_factor,blocked,0.9,europol_style,20,0.58352,0.03289
 retention_factor,blocked,0.9,europol_scored,20,0.67796,0.03693
 retention_factor,blocked,0.9,aivd_handbook,20,0.69137,0.03833
+retention_factor,blocked,0.9,shaw_cod,20,0.58172,0.03421
 retention_factor,blocked,0.9,cost_of_delay,20,0.58093,0.03513
 retention_factor,blocked,0.9,random_migrate,20,0.76055,0.03249
 retention_factor,blocked,0.9,migrate_only_optimal,20,0.56905,0.03058
@@ -848,6 +904,7 @@ retention_factor,blocked,0.5,rank_mosca,20,0.65702,0.04281
 retention_factor,blocked,0.5,europol_style,20,0.58352,0.03289
 retention_factor,blocked,0.5,europol_scored,20,0.67796,0.03693
 retention_factor,blocked,0.5,aivd_handbook,20,0.69137,0.03833
+retention_factor,blocked,0.5,shaw_cod,20,0.58172,0.03421
 retention_factor,blocked,0.5,cost_of_delay,20,0.58093,0.03513
 retention_factor,blocked,0.5,random_migrate,20,0.76055,0.03249
 retention_factor,blocked,0.5,migrate_only_optimal,20,0.56905,0.03058
@@ -863,6 +920,7 @@ retention_factor,blocked,0.25,rank_mosca,20,0.65702,0.04281
 retention_factor,blocked,0.25,europol_style,20,0.58352,0.03289
 retention_factor,blocked,0.25,europol_scored,20,0.67796,0.03693
 retention_factor,blocked,0.25,aivd_handbook,20,0.69137,0.03833
+retention_factor,blocked,0.25,shaw_cod,20,0.58172,0.03421
 retention_factor,blocked,0.25,cost_of_delay,20,0.58093,0.03513
 retention_factor,blocked,0.25,random_migrate,20,0.76055,0.03249
 retention_factor,blocked,0.25,migrate_only_optimal,20,0.56905,0.03058
@@ -878,6 +936,7 @@ retention_factor,blocked,0.1,rank_mosca,20,0.65702,0.04281
 retention_factor,blocked,0.1,europol_style,20,0.58352,0.03289
 retention_factor,blocked,0.1,europol_scored,20,0.67796,0.03693
 retention_factor,blocked,0.1,aivd_handbook,20,0.69137,0.03833
+retention_factor,blocked,0.1,shaw_cod,20,0.58172,0.03421
 retention_factor,blocked,0.1,cost_of_delay,20,0.58093,0.03513
 retention_factor,blocked,0.1,random_migrate,20,0.76055,0.03249
 retention_factor,blocked,0.1,migrate_only_optimal,20,0.56905,0.03058
@@ -893,6 +952,7 @@ retention_factor,blocked,0.05,rank_mosca,20,0.65702,0.04281
 retention_factor,blocked,0.05,europol_style,20,0.58352,0.03289
 retention_factor,blocked,0.05,europol_scored,20,0.67796,0.03693
 retention_factor,blocked,0.05,aivd_handbook,20,0.69137,0.03833
+retention_factor,blocked,0.05,shaw_cod,20,0.58172,0.03421
 retention_factor,blocked,0.05,cost_of_delay,20,0.58093,0.03513
 retention_factor,blocked,0.05,random_migrate,20,0.76055,0.03249
 retention_factor,blocked,0.05,migrate_only_optimal,20,0.56905,0.03058
@@ -908,6 +968,7 @@ retention_factor,delayed,0.9,rank_mosca,20,0.69588,0.0451
 retention_factor,delayed,0.9,europol_style,20,0.58297,0.03612
 retention_factor,delayed,0.9,europol_scored,20,0.67312,0.04209
 retention_factor,delayed,0.9,aivd_handbook,20,0.71861,0.03808
+retention_factor,delayed,0.9,shaw_cod,20,0.56479,0.03265
 retention_factor,delayed,0.9,cost_of_delay,20,0.56389,0.03024
 retention_factor,delayed,0.9,random_migrate,20,0.79225,0.03066
 retention_factor,delayed,0.9,migrate_only_optimal,20,0.5512,0.0281
@@ -923,6 +984,7 @@ retention_factor,delayed,0.5,rank_mosca,20,0.69588,0.0451
 retention_factor,delayed,0.5,europol_style,20,0.58297,0.03612
 retention_factor,delayed,0.5,europol_scored,20,0.67312,0.04209
 retention_factor,delayed,0.5,aivd_handbook,20,0.71861,0.03808
+retention_factor,delayed,0.5,shaw_cod,20,0.56479,0.03265
 retention_factor,delayed,0.5,cost_of_delay,20,0.56389,0.03024
 retention_factor,delayed,0.5,random_migrate,20,0.79225,0.03066
 retention_factor,delayed,0.5,migrate_only_optimal,20,0.5512,0.0281
@@ -938,6 +1000,7 @@ retention_factor,delayed,0.25,rank_mosca,20,0.69588,0.0451
 retention_factor,delayed,0.25,europol_style,20,0.58297,0.03612
 retention_factor,delayed,0.25,europol_scored,20,0.67312,0.04209
 retention_factor,delayed,0.25,aivd_handbook,20,0.71861,0.03808
+retention_factor,delayed,0.25,shaw_cod,20,0.56479,0.03265
 retention_factor,delayed,0.25,cost_of_delay,20,0.56389,0.03024
 retention_factor,delayed,0.25,random_migrate,20,0.79225,0.03066
 retention_factor,delayed,0.25,migrate_only_optimal,20,0.5512,0.0281
@@ -953,6 +1016,7 @@ retention_factor,delayed,0.1,rank_mosca,20,0.69588,0.0451
 retention_factor,delayed,0.1,europol_style,20,0.58297,0.03612
 retention_factor,delayed,0.1,europol_scored,20,0.67312,0.04209
 retention_factor,delayed,0.1,aivd_handbook,20,0.71861,0.03808
+retention_factor,delayed,0.1,shaw_cod,20,0.56479,0.03265
 retention_factor,delayed,0.1,cost_of_delay,20,0.56389,0.03024
 retention_factor,delayed,0.1,random_migrate,20,0.79225,0.03066
 retention_factor,delayed,0.1,migrate_only_optimal,20,0.5512,0.0281
@@ -968,6 +1032,7 @@ retention_factor,delayed,0.05,rank_mosca,20,0.69588,0.0451
 retention_factor,delayed,0.05,europol_style,20,0.58297,0.03612
 retention_factor,delayed,0.05,europol_scored,20,0.67312,0.04209
 retention_factor,delayed,0.05,aivd_handbook,20,0.71861,0.03808
+retention_factor,delayed,0.05,shaw_cod,20,0.56479,0.03265
 retention_factor,delayed,0.05,cost_of_delay,20,0.56389,0.03024
 retention_factor,delayed,0.05,random_migrate,20,0.79225,0.03066
 retention_factor,delayed,0.05,migrate_only_optimal,20,0.5512,0.0281

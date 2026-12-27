@@ -68,7 +68,7 @@ def test_migrate_only_optimal_beats_all_migrate_only_heuristics():
         budget = int(0.3 * full_migration_cost(assets))
         best = migrate_only_optimal(problem, budget, RNG()).exposure
         for name in ("rank_risk", "rank_lifetime", "rank_weight", "rank_density",
-                     "europol_style", "cost_of_delay", "random_migrate", "rank_mosca", "europol_scored", "aivd_handbook"):
+                     "europol_style", "cost_of_delay", "random_migrate", "rank_mosca", "europol_scored", "aivd_handbook", "shaw_cod"):
             plan = PLANNER_REGISTRY[name](problem, budget, RNG())
             assert set(plan.choices.values()) <= {"defer", "migrate", "migrate_sig"}
             assert best <= plan.exposure + 1e-9, name

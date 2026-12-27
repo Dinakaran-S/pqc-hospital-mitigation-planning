@@ -44,6 +44,8 @@ def main():
                         sd=float(r["sd_relative_exposure"])) for r in read_csv("sweeps_summary.csv")],
         "scen": num(read_csv("scenario_sets.csv"), ["budget_fraction", "mean_relative_exposure"]),
         "usage": num(read_csv("action_usage.csv"), ["budget_fraction", "share_of_assets"]),
+        "ablation": num(read_csv("ablation.csv"), ["mean_relative_exposure"]),
+        "breakeven": num(read_csv("breakeven.csv"), ["effectiveness_scale", "optimizer", "mean_gap_vs_migrate_only"]),
         "params": parameter_rows(),
         "meta": {"version": manifest["pqcplan_version"], "benchmark": manifest["benchmark"],
                  "generator": manifest["generator_version"], "seeds": len(manifest["seeds"]),

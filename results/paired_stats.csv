@@ -1,0 +1,15 @@
+vendor_mode,planner,mean_diff_vs_optimizer,ci95_low,ci95_high,optimizer_wins_share
+blocked,migrate_only_optimal,0.2932,0.2861,0.3005,1.0
+blocked,cost_of_delay,0.3051,0.296,0.3143,1.0
+blocked,shaw_cod,0.3059,0.2971,0.3139,1.0
+blocked,rank_risk,0.3129,0.3034,0.3223,1.0
+blocked,europol_scored,0.4021,0.3853,0.418,1.0
+blocked,aivd_handbook,0.4155,0.4006,0.4296,1.0
+blocked,greedy_action,0.0003,0.0001,0.0004,0.55
+delayed,migrate_only_optimal,0.2988,0.2908,0.3064,1.0
+delayed,cost_of_delay,0.3115,0.3018,0.3204,1.0
+delayed,shaw_cod,0.3124,0.3021,0.3218,1.0
+delayed,rank_risk,0.3339,0.3242,0.3435,1.0
+delayed,europol_scored,0.4207,0.4039,0.4357,1.0
+delayed,aivd_handbook,0.4662,0.4502,0.4817,1.0
+delayed,greedy_action,0.0003,0.0002,0.0005,0.55

@@ -53,15 +53,18 @@
     "19": "df2bf56fa9805bba5e87b796cdf357a209fe2df81eb6279ccd8f0ebabe6454a6"
   },
   "outputs_sha256": {
+    "ablation.csv": "33e40ad327571129b8462bf232a7133331b53242b721e676568cb77f0a8e00c6",
     "action_sets.csv": "e62ac6e61a3f3abe4179b942c614e0b27cfe335e193d316b4958c74a6b536bf6",
     "action_usage.csv": "2383797226d4732f120387215e0d9abf7cc1174dff78e66ad843187d41eaa637",
-    "benchmark_scores.csv": "c35c4b651107adfb8f583e45c8ba11fa228580264bdbce45707e4ab8d26938f8",
+    "benchmark_scores.csv": "a360f87d609155ce05a5d42680978f6e51a4aceb88eeba199e71e6a5b2204b3a",
+    "breakeven.csv": "c73be0410c9b17ff7485292f2f30fed984371f65eef357f86ff105feb9ef58ba",
     "cbom_bench_seed0.json": "fb598ebb969ed7f8cef1d0743c83d009f86c86c0f556b64dc78b80825089b4df",
     "funding_split.csv": "f17ba665030880697f5a331ce79ce7e5b550671de9c12959ec341b9e507a3385",
     "inventory_bench_seed0.csv": "d4bd1b450f297affd8aa57e9690cd171616b36a5040679e24cde3dcfd3587e48",
+    "paired_stats.csv": "c0003c116c11cd6667d9d919c8c9ae648db24a824454e743db44e15aabdba6a9",
     "parameters.md": "9c832edb8ed4c67091565a6c0630ca4f597d3680e4f4abeb3ca426aeb8725a3d",
-    "scenario_sets.csv": "53914badf1411617448555815c0b2682c136956ac5e0e9ef9d4fbc59dee1405b",
-    "sweeps.csv": "63b5423d0b0c042e9d5640078010922c70df8dcbcf4331b228f2cb9202b00155",
-    "sweeps_summary.csv": "e82f3c24c7e5a96e3f2ac6906ee4e2a31001d97952b738e71b931e3e035a7557"
+    "scenario_sets.csv": "ff2678650b2a15ddd3fe84f7d6f74e9395793e97fe923254f80f4111a78d04ec",
+    "sweeps.csv": "dea3296252d0f7a851c1a49458202aa154e2e925d36a1d11c10a1b2eb3de0249",
+    "sweeps_summary.csv": "1f9623cb8f01cc14355c975e02f953658de5d504e716689c175bf353198ba67e"
   }
 }

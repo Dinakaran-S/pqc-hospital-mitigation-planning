@@ -1,0 +1,13 @@
+vendor_mode,action_set,n,mean_relative_exposure
+blocked,all_actions,20,0.2759
+blocked,no_compensate,20,0.3581
+blocked,no_hybridize,20,0.3919
+blocked,no_retention,20,0.2759
+blocked,no_signature_actions,20,0.2784
+blocked,migrate_only,20,0.5691
+delayed,all_actions,20,0.2524
+delayed,no_compensate,20,0.2644
+delayed,no_hybridize,20,0.3904
+delayed,no_retention,20,0.2524
+delayed,no_signature_actions,20,0.2528
+delayed,migrate_only,20,0.5512

@@ -235,6 +235,54 @@ def aivd_handbook(problem, budget, rng):
     return make_plan("aivd_handbook", fill_in_order(problem, order, budget))
 
 
+def _weibull_from_scenarios(scenarios):
+    """Weibull (alpha, beta) through the scenario set's CDF at its first two
+    distinct arrival years. Used only by `shaw_cod`."""
+    import math
+    pts, cum = [], 0.0
+    for sc in sorted(scenarios, key=lambda s: s.arrival_year):
+        cum += sc.probability
+        if cum < 1.0 - 1e-9:
+            pts.append((sc.arrival_year, cum))
+    (t1, f1), (t2, f2) = pts[0], pts[1]
+    h1, h2 = -math.log(1 - f1), -math.log(1 - f2)
+    beta = math.log(h2 / h1) / math.log(t2 / t1)
+    return t1 / h1 ** (1 / beta), beta
+
+
+@register_planner("shaw_cod")
+def shaw_cod(problem, budget, rng):
+    """Cost-of-delay ordering after Shaw (arXiv:2610.09029, abstract and
+    formulas read from the v1 PDF; NOT a reproduction).
+
+    CoD = lambda*V + r*h*I(kappa, L) with I = integral_0^L f(t) exp(-kappa t) dt,
+    f the Weibull density of quantum arrival, r = tau*V, kappa = lambda + rho.
+    Assets are ordered by CoD per unit of work (Smith's rule), work =
+    migration complexity. OUR MAPPING (assumptions): V = harm weight,
+    L = data lifetime, tau = 1/L, h = 1 for key exchange and 0 for
+    signatures, lambda = 0.02, rho = 0.05, Weibull fitted to our scenario set.
+    """
+    import math
+    lam, rho = 0.02, 0.05
+    alpha, beta = _weibull_from_scenarios(problem.scenarios)
+    kappa = lam + rho
+
+    def density(t):
+        return (beta / alpha) * (t / alpha) ** (beta - 1) * math.exp(-(t / alpha) ** beta)
+
+    def integral(L, steps=200):
+        dt = L / steps
+        return sum(density((i + 0.5) * dt) * math.exp(-kappa * (i + 0.5) * dt) for i in range(steps)) * dt
+
+    def cod(a):
+        L = max(a.data_lifetime_years, 1e-6)
+        q = (a.weight / L) * integral(L) if a.role == "kex" else 0.0
+        return lam * a.weight + q
+
+    order = sorted(problem.assets, key=lambda a: cod(a) / a.complexity, reverse=True)
+    return make_plan("shaw_cod", fill_in_order(problem, order, budget))
+
+
 def cost_of_delay(problem, asset):
     """Extra expected exposure caused by finishing migration one year later."""
     mig = migration_option(problem, asset)

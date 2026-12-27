@@ -5,6 +5,7 @@ Writes to results/:
   sweeps.csv, sweeps_summary.csv                     sensitivity sweeps
   benchmark_scores.csv                               pqcplan-bench-v1 scores
   scenario_sets.csv                                  central vs short-horizon arrival sets
+  ablation.csv, breakeven.csv, paired_stats.csv      robustness of the headline result
   funding_split.csv, action_sets.csv                 model v2 experiments (phased budget, combined actions)
   action_usage.csv                                   optimizer action mix by budget
   fig_<experiment>.png                               sweep figures
@@ -28,6 +29,7 @@ from .benchmark import (
     BENCH_ID, N_ASSETS, SEEDS, SWEEPS, action_set_experiment, action_usage, funding_split_experiment, benchmark_inventory_hashes, run_sweeps,
     score_planners, summarise_scores, summarise_sweeps,
 )
+from .analysis import ablation_experiment, breakeven_experiment, paired_stats
 from .cbom import inventory_to_cbom
 from .grounding import hybrid_extra_bytes, load_benchmark, slowdown_table
 from .inventory import GENERATOR_VERSION, generate_inventory, write_inventory_csv
@@ -79,6 +81,9 @@ def main():
     write_csv(RESULTS / "funding_split.csv", funding_split_experiment())
     write_csv(RESULTS / "action_sets.csv", action_set_experiment())
     write_csv(RESULTS / "scenario_sets.csv", scenario_set_experiment())
+    write_csv(RESULTS / "ablation.csv", ablation_experiment())
+    write_csv(RESULTS / "breakeven.csv", breakeven_experiment())
+    write_csv(RESULTS / "paired_stats.csv", paired_stats())
     write_csv(RESULTS / "benchmark_scores.csv", summarise_scores(score_planners()))
 
     try:
