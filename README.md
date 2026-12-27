@@ -6,6 +6,8 @@
 
 The initial endpoint inventory and certificate analysis are complete. A prototype exposure model, ranking baselines and budget-constrained optimizer run on **synthetic** hospital inventories (see `docs/mitigation_model.md`). The model parameters are assumptions, and results are not findings about real hospitals.
 
+**Live pages:** [results](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/) and [interactive explorer](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/explorer.html) (built from `results/` by `python scripts/build_site.py` and `python scripts/build_explorer.py`).
+
 ## 1. Problem Statement
 
 Existing post-quantum cryptography (PQC) prioritization approaches often produce migration rankings or migration-only plans.

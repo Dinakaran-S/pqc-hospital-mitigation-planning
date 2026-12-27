@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitigation planner explorer</title>
+<meta name="claude:search" content="Interactive explorer for a post-quantum cryptography mitigation planner. Sliders for budget, vendor control, quantum arrival and action effectiveness re-run the exact optimizer in the browser on synthetic hospital inventories and show residual exposure and the chosen action for each asset.">
+<style>
+/* layout idea: controls column beside results on wide screens, stacked on phones */
+:root{--bg:#f6f7f4;--surface:#ffffff;--ink:#1c2420;--muted:#5a665f;--line:#d9ded6;--accent:#0b6b5f;--warn:#9a5b00;--warnbg:#fff4de;
+--c1:#0072B2;--c2:#D55E00;--c3:#009E73;--c4:#CC79A7;--c5:#E69F00;--c6:#56B4E9;--c7:#8a8a8a;
+--display:"Fraunces",Georgia,serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131815;--surface:#1b221e;--ink:#e8ede9;--muted:#9aa89f;--line:#2e3832;--accent:#4cc3b0;--warn:#f0b35a;--warnbg:#2b2417}}
+:root[data-theme="dark"]{--bg:#131815;--surface:#1b221e;--ink:#e8ede9;--muted:#9aa89f;--line:#2e3832;--accent:#4cc3b0;--warn:#f0b35a;--warnbg:#2b2417;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.6vw,2.1rem);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 8px}
+p{margin:0;max-width:70ch}
+.note{color:var(--muted);font-size:.9rem}
+.banner{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:9px 13px;font-size:.93rem;max-width:none}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+.ctl{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;white-space:nowrap}
+.bar{display:block;height:9px;border-radius:5px;background:var(--c7)}
+tr.best .bar{background:var(--accent)}
+.results{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mix{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.mix span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scroll{max-height:420px;overflow:auto}
+.tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:.78rem;border:1px solid var(--line)}
+.tag.v{color:var(--warn);border-color:var(--warn)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:8px">
+<p class="note"><a href="index.html">Results page</a> · explorer</p>
+<h1>Mitigation planner explorer</h1>
+<p>Change the budget, vendor control, quantum arrival or how well non-migration actions work. The exact optimizer re-runs in your browser on a synthetic 60-asset hospital inventory.</p>
+<p class="banner"><strong>Synthetic data, assumed parameters.</strong> Results show how the methods behave, not what any real hospital should do. The JavaScript here is a port of the Python package and is tested against it.</p>
+</header>
+
+<div class="layout">
+<div class="card" id="controls">
+<h2>Settings</h2>
+<div class="ctl"><label for="seed">Inventory <output id="seedO"></output></label><input id="seed" type="range" min="0" max="4" step="1" value="0"></div>
+<div class="ctl"><label for="budget">Budget, share of full migration cost <output id="budgetO"></output></label><input id="budget" type="range" min="2" max="100" step="1" value="25"></div>
+<div class="ctl"><span style="font-size:.92rem">Vendor-controlled assets (30% of inventory)</span><div class="seg" role="group" aria-label="Vendor reading"><button id="mBlocked" aria-pressed="true">Blocked</button><button id="mDelayed" aria-pressed="false">Delayed</button></div></div>
+<div class="ctl" id="delayCtl"><label for="delay">Extra vendor delay, years <output id="delayO"></output></label><input id="delay" type="range" min="0" max="8" step="1" value="4"></div>
+<div class="ctl"><label for="set">Quantum arrival scenarios</label><select id="set"><option value="central-v1">Central: 8, 15, 25 years</option><option value="short-v1">Short horizon: 5, 7, 9 years</option></select></div>
+<div class="ctl"><label for="shift">Shift all arrival years <output id="shiftO"></output></label><input id="shift" type="range" min="-5" max="10" step="1" value="0"></div>
+<div class="ctl"><label for="eff">Effectiveness of non-migration actions <output id="effO"></output></label><input id="eff" type="range" min="0.25" max="1" step="0.05" value="1"></div>
+<button id="reset" type="button">Reset to defaults</button>
+</div>
+
+<div class="results">
+<div class="card"><h2>Residual exposure</h2><p class="note" style="margin-bottom:8px">Relative to doing nothing (1.000). Lower is better.</p><table id="cmp"></table></div>
+<div class="card"><h2>What the optimizer does</h2><div class="mix" id="mix" role="img" aria-label="Share of assets by chosen action"></div><div class="legend" id="legend"></div><p class="note" id="mixNote" style="margin-top:8px"></p></div>
+<div class="card"><h2>Optimizer plan by asset</h2><p class="note" style="margin-bottom:8px">Largest expected exposure first. Assets left at "defer" are omitted.</p><div class="scroll"><table id="plan"></table></div></div>
+</div>
+</div>
+</main>
+<script>
+// JavaScript port of the pqcplan exposure model and exact optimizer, for the
+// browser explorer. Mirrors pqcplan/model.py and pqcplan/planners.py; the
+// Python test tests/test_explorer_js.py checks both give the same numbers.
+// Assumed parameters, synthetic inventories: see results/parameters.md.
+const BASE_COST_K = 10, HORIZON = 30, SIG_EQ = 5;
+const SCALED = ["compensate", "compensate_sig", "retain", "retain_purge", "hybridize"];
+const MIGRATE_ACTIONS = ["migrate", "migrate_sig"];
+const SCENARIO_SETS = {
+  "central-v1": [["early", 8, 0.25], ["central", 15, 0.5], ["late", 25, 0.25]],
+  "short-v1": [["early", 5, 0.25], ["central", 7, 0.5], ["late", 9, 0.25]],
+};
+// name, cost_factor, effectiveness, delay_years, roles, needs_vendor, lifetime_factor, retroactive
+const BASE_ACTIONS = [
+  ["defer", 0.0, 0.0, Infinity, ["kex", "sig"], false, 1.0, false],
+  ["compensate", 0.15, 0.5, 1.0, ["kex"], false, 1.0, false],
+  ["retain", 0.10, 0.0, 1.0, ["kex"], false, 0.5, false],
+  ["retain_purge", 0.25, 0.0, 2.0, ["kex"], false, 0.5, true],
+  ["hybridize", 0.40, 0.9, 2.0, ["kex"], true, 1.0, false],
+  ["migrate", 1.00, 1.0, 4.0, ["kex"], true, 1.0, false],
+  ["compensate_sig", 0.20, 0.3, 1.0, ["sig"], false, 1.0, false],
+  ["migrate_sig", 1.00, 1.0, 5.0, ["sig"], true, 1.0, false],
+].map(a => ({name: a[0], cost_factor: a[1], eff: a[2], delay: a[3], roles: a[4], needs_vendor: a[5], lf: a[6], retro: a[7]}));
+
+function pyRound(x) {            // Python round(): half to even
+  const r = Math.round(x);
+  return (Math.abs(x % 1) === 0.5 && r % 2 !== 0) ? r - 1 : r;
+}
+function buildActions(effScale, retentionFactor) {
+  return BASE_ACTIONS.map(a => {
+    let b = Object.assign({}, a);
+    if (SCALED.includes(a.name)) {
+      b.eff = Math.min(1.0, a.eff * effScale);
+      b.lf = Math.min(1.0, Math.max(0.0, 1.0 - (1.0 - a.lf) * effScale));
+    }
+    if (a.name.startsWith("retain")) b.lf = retentionFactor;
+    return b;
+  });
+}
+function isAvailable(asset, action, vendor) {
+  if (!action.roles.includes(asset.role)) return false;
+  if (action.needs_vendor && asset.vendor_blocked && vendor.mode === "blocked") return false;
+  return true;
+}
+function extraDelay(asset, action, vendor) {
+  return (action.needs_vendor && asset.vendor_blocked && vendor.mode === "delayed") ? vendor.delay : 0.0;
+}
+function actionCost(asset, action) {
+  if (action.cost_factor === 0) return 0;
+  return Math.max(1, pyRound(BASE_COST_K * asset.complexity * action.cost_factor));
+}
+function scenarioExposure(asset, action, arrival, delayExtra) {
+  const delay = action.delay + delayExtra;
+  if (asset.role === "sig") {
+    const factor = delay > arrival ? 1.0 : 1.0 - action.eff;
+    return asset.weight * SIG_EQ * factor;
+  }
+  let total = 0.0;
+  for (let cohort = 0; cohort < HORIZON; cohort++) {
+    let life = asset.life;
+    if (action.lf < 1.0 && (action.retro || cohort >= delay)) {
+      life = Math.min(life, Math.max(asset.floor, life * action.lf));
+    }
+    if (cohort + life <= arrival) continue;
+    total += cohort >= delay ? (1.0 - action.eff) : 1.0;
+  }
+  return asset.weight * total;
+}
+function expectedExposure(asset, action, scenarios, delayExtra) {
+  let s = 0;
+  for (const sc of scenarios) s += sc[2] * scenarioExposure(asset, action, sc[1], delayExtra);
+  return s;
+}
+function fullMigrationCost(assets) {
+  let t = 0;
+  for (const a of assets) {
+    const name = a.role === "kex" ? "migrate" : "migrate_sig";
+    t += actionCost(a, BASE_ACTIONS.find(x => x.name === name));
+  }
+  return t;
+}
+// p: {setName, shift, effScale, retention, mode, delay}
+function makeProblem(assets, p) {
+  const actions = buildActions(p.effScale, p.retention);
+  const scenarios = SCENARIO_SETS[p.setName].map(s => [s[0], Math.max(1.0, s[1] + p.shift), s[2]]);
+  const vendor = {mode: p.mode, delay: p.delay};
+  const options = assets.map(a => actions.filter(x => isAvailable(a, x, vendor)).map(x => ({
+    id: a.id, action: x.name, cost: actionCost(a, x),
+    exposure: expectedExposure(a, x, scenarios, extraDelay(a, x, vendor)),
+  })));
+  return {assets, options, actions, scenarios, vendor};
+}
+function solveExact(options, budget) {
+  const B = Math.floor(budget);
+  let dp = new Float64Array(B + 1);
+  const back = [];
+  for (const opts of options) {
+    const nw = new Float64Array(B + 1).fill(Infinity);
+    const pick = new Int32Array(B + 1);
+    opts.forEach((o, j) => {
+      if (o.cost > B) return;
+      for (let c = o.cost; c <= B; c++) {
+        const cand = dp[c - o.cost] + o.exposure;
+        if (cand < nw[c]) { nw[c] = cand; pick[c] = j; }
+      }
+    });
+    dp = nw; back.push(pick);
+  }
+  const picks = new Array(options.length);
+  let c = B;
+  for (let i = options.length - 1; i >= 0; i--) {
+    const o = options[i][back[i][c]];
+    picks[i] = o; c -= o.cost;
+  }
+  return picks;
+}
+const makePlan = (method, picks) => ({
+  method, picks,
+  cost: picks.reduce((s, o) => s + o.cost, 0),
+  exposure: picks.reduce((s, o) => s + o.exposure, 0),
+});
+const deferPicks = pr => pr.options.map(o => o[0]);
+const migrationOption = (pr, i) => pr.options[i].find(o => MIGRATE_ACTIONS.includes(o.action)) || null;
+function fillInOrder(pr, order, budget) {
+  const picks = deferPicks(pr);
+  let spent = 0;
+  for (const i of order) {
+    const m = migrationOption(pr, i);
+    if (m === null || spent + m.cost > budget) continue;
+    picks[i] = m; spent += m.cost;
+  }
+  return picks;
+}
+function planAll(assets, p, budgetFraction) {
+  const pr = makeProblem(assets, p);
+  const budget = Math.floor(budgetFraction * fullMigrationCost(assets));
+  const idx = assets.map((_, i) => i);
+  const dEx = i => pr.options[i][0].exposure;
+  const order = idx.slice().sort((a, b) => dEx(b) - dEx(a));          // stable, high first
+  const restricted = pr.options.map(os => os.filter(o => o.action === "defer" || MIGRATE_ACTIONS.includes(o.action)));
+  return {
+    problem: pr, budget,
+    plans: [
+      makePlan("defer_all", deferPicks(pr)),
+      makePlan("rank_risk", fillInOrder(pr, order, budget)),
+      makePlan("migrate_only_optimal", solveExact(restricted, budget)),
+      makePlan("optimizer", solveExact(pr.options, budget)),
+    ],
+  };
+}
+if (typeof module !== "undefined") module.exports = {planAll, makeProblem, fullMigrationCost, solveExact};
+
+</script>
+<script>
+const INV={"0":[{"id":"A000","cat":"health_exchange","role":"kex","life":28.3,"weight":8.41,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A001","cat":"imaging_modality","role":"kex","life":20.5,"weight":4.78,"complexity":3,"vendor_blocked":true,"floor":10.0},{"id":"A002","cat":"ehr_core","role":"kex","life":22.6,"weight":13.7,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A003","cat":"ehr_core","role":"kex","life":31.4,"weight":14.02,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A004","cat":"billing_payments","role":"kex","life":6.2,"weight":3.09,"complexity":2,"vendor_blocked":false,"floor":6.2},{"id":"A005","cat":"internal_pki","role":"sig","life":11.0,"weight":3.39,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A006","cat":"health_exchange","role":"kex","life":24.6,"weight":5.68,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A007","cat":"backup_replica","role":"kex","life":38.0,"weight":4.41,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A008","cat":"lab_interface","role":"kex","life":18.4,"weight":1.7,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A009","cat":"internal_pki","role":"sig","life":7.6,"weight":6.65,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A010","cat":"billing_payments","role":"kex","life":7.5,"weight":2.39,"complexity":4,"vendor_blocked":true,"floor":7.0},{"id":"A011","cat":"ehr_core","role":"kex","life":37.7,"weight":6.62,"complexity":6,"vendor_blocked":true,"floor":10.0},{"id":"A012","cat":"firmware_signing","role":"sig","life":14.5,"weight":2.64,"complexity":6,"vendor_blocked":true,"floor":0.0},{"id":"A013","cat":"ehr_core","role":"kex","life":38.2,"weight":11.13,"complexity":7,"vendor_blocked":false,"floor":10.0},{"id":"A014","cat":"backup_replica","role":"kex","life":30.0,"weight":6.93,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A015","cat":"pacs_archive","role":"kex","life":23.9,"weight":10.18,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A016","cat":"firmware_signing","role":"sig","life":16.1,"weight":3.98,"complexity":6,"vendor_blocked":true,"floor":0.0},{"id":"A017","cat":"lab_interface","role":"kex","life":25.9,"weight":4.55,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A018","cat":"imaging_modality","role":"kex","life":31.7,"weight":5.26,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A019","cat":"bedside_device","role":"kex","life":7.8,"weight":2.38,"complexity":3,"vendor_blocked":false,"floor":2.0},{"id":"A020","cat":"ehr_core","role":"kex","life":34.6,"weight":3.88,"complexity":7,"vendor_blocked":false,"floor":10.0},{"id":"A021","cat":"patient_portal","role":"kex","life":10.0,"weight":6.54,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A022","cat":"remote_access_vpn","role":"kex","life":15.3,"weight":5.73,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A023","cat":"remote_access_vpn","role":"kex","life":17.6,"weight":5.92,"complexity":3,"vendor_blocked":true,"floor":1.0},{"id":"A024","cat":"health_exchange","role":"kex","life":28.5,"weight":6.96,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A025","cat":"bedside_device","role":"kex","life":9.1,"weight":1.75,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A026","cat":"identity_provider","role":"sig","life":11.3,"weight":5.68,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A027","cat":"identity_provider","role":"sig","life":12.6,"weight":4.33,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A028","cat":"remote_access_vpn","role":"kex","life":11.5,"weight":2.34,"complexity":2,"vendor_blocked":false,"floor":1.0},{"id":"A029","cat":"remote_access_vpn","role":"kex","life":17.1,"weight":4.79,"complexity":3,"vendor_blocked":false,"floor":1.0},{"id":"A030","cat":"remote_access_vpn","role":"kex","life":18.8,"weight":3.63,"complexity":3,"vendor_blocked":false,"floor":1.0},{"id":"A031","cat":"bedside_device","role":"kex","life":10.2,"weight":2.31,"complexity":3,"vendor_blocked":false,"floor":2.0},{"id":"A032","cat":"patient_portal","role":"kex","life":7.1,"weight":3.56,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A033","cat":"backup_replica","role":"kex","life":36.5,"weight":6.2,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A034","cat":"lab_interface","role":"kex","life":25.8,"weight":2.14,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A035","cat":"imaging_modality","role":"kex","life":31.9,"weight":2.45,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A036","cat":"lab_interface","role":"kex","life":15.8,"weight":2.99,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A037","cat":"firmware_signing","role":"sig","life":19.3,"weight":2.21,"complexity":5,"vendor_blocked":true,"floor":0.0},{"id":"A038","cat":"internal_pki","role":"sig","life":12.3,"weight":6.77,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A039","cat":"imaging_modality","role":"kex","life":29.8,"weight":2.88,"complexity":3,"vendor_blocked":true,"floor":10.0},{"id":"A040","cat":"lab_interface","role":"kex","life":19.8,"weight":1.87,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A041","cat":"imaging_modality","role":"kex","life":21.0,"weight":1.15,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A042","cat":"health_exchange","role":"kex","life":35.4,"weight":7.37,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A043","cat":"imaging_modality","role":"kex","life":31.4,"weight":2.66,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A044","cat":"bedside_device","role":"kex","life":6.9,"weight":1.21,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A045","cat":"firmware_signing","role":"sig","life":15.4,"weight":3.64,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A046","cat":"pacs_archive","role":"kex","life":24.1,"weight":12.41,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A047","cat":"health_exchange","role":"kex","life":37.8,"weight":5.88,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A048","cat":"patient_portal","role":"kex","life":7.2,"weight":4.14,"complexity":4,"vendor_blocked":false,"floor":6.0},{"id":"A049","cat":"billing_payments","role":"kex","life":8.0,"weight":1.65,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A050","cat":"billing_payments","role":"kex","life":7.5,"weight":5.8,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A051","cat":"pacs_archive","role":"kex","life":17.9,"weight":8.66,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A052","cat":"firmware_signing","role":"sig","life":17.0,"weight":6.13,"complexity":4,"vendor_blocked":true,"floor":0.0},{"id":"A053","cat":"ehr_core","role":"kex","life":21.3,"weight":10.19,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A054","cat":"imaging_modality","role":"kex","life":28.9,"weight":4.33,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A055","cat":"patient_portal","role":"kex","life":10.1,"weight":4.64,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A056","cat":"bedside_device","role":"kex","life":10.1,"weight":1.92,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A057","cat":"billing_payments","role":"kex","life":5.2,"weight":2.82,"complexity":4,"vendor_blocked":false,"floor":5.2},{"id":"A058","cat":"pacs_archive","role":"kex","life":30.1,"weight":3.33,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A059","cat":"ehr_core","role":"kex","life":22.2,"weight":15.09,"complexity":5,"vendor_blocked":false,"floor":10.0}],"1":[{"id":"A000","cat":"lab_interface","role":"kex","life":17.3,"weight":3.92,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A001","cat":"internal_pki","role":"sig","life":7.0,"weight":11.04,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A002","cat":"patient_portal","role":"kex","life":10.9,"weight":2.17,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A003","cat":"internal_pki","role":"sig","life":11.3,"weight":2.24,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A004","cat":"imaging_modality","role":"kex","life":30.0,"weight":3.84,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A005","cat":"bedside_device","role":"kex","life":7.0,"weight":4.16,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A006","cat":"billing_payments","role":"kex","life":5.8,"weight":2.01,"complexity":4,"vendor_blocked":false,"floor":5.8},{"id":"A007","cat":"bedside_device","role":"kex","life":8.7,"weight":0.91,"complexity":3,"vendor_blocked":false,"floor":2.0},{"id":"A008","cat":"lab_interface","role":"kex","life":23.7,"weight":3.8,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A009","cat":"ehr_core","role":"kex","life":38.3,"weight":7.14,"complexity":7,"vendor_blocked":false,"floor":10.0},{"id":"A010","cat":"backup_replica","role":"kex","life":23.7,"weight":4.9,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A011","cat":"lab_interface","role":"kex","life":19.8,"weight":2.61,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A012","cat":"imaging_modality","role":"kex","life":30.9,"weight":3.71,"complexity":3,"vendor_blocked":true,"floor":10.0},{"id":"A013","cat":"billing_payments","role":"kex","life":6.7,"weight":2.55,"complexity":4,"vendor_blocked":false,"floor":6.7},{"id":"A014","cat":"imaging_modality","role":"kex","life":26.3,"weight":3.35,"complexity":3,"vendor_blocked":true,"floor":10.0},{"id":"A015","cat":"bedside_device","role":"kex","life":5.7,"weight":1.4,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A016","cat":"patient_portal","role":"kex","life":11.0,"weight":2.85,"complexity":2,"vendor_blocked":false,"floor":6.0},{"id":"A017","cat":"bedside_device","role":"kex","life":10.0,"weight":1.32,"complexity":5,"vendor_blocked":true,"floor":2.0},{"id":"A018","cat":"pacs_archive","role":"kex","life":29.9,"weight":4.1,"complexity":6,"vendor_blocked":true,"floor":10.0},{"id":"A019","cat":"imaging_modality","role":"kex","life":30.8,"weight":3.01,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A020","cat":"backup_replica","role":"kex","life":32.9,"weight":3.83,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A021","cat":"imaging_modality","role":"kex","life":21.2,"weight":1.94,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A022","cat":"lab_interface","role":"kex","life":23.2,"weight":5.37,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A023","cat":"identity_provider","role":"sig","life":8.3,"weight":4.89,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A024","cat":"identity_provider","role":"sig","life":12.0,"weight":4.89,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A025","cat":"backup_replica","role":"kex","life":22.1,"weight":7.36,"complexity":2,"vendor_blocked":false,"floor":10.0},{"id":"A026","cat":"lab_interface","role":"kex","life":23.9,"weight":2.54,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A027","cat":"imaging_modality","role":"kex","life":20.0,"weight":2.74,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A028","cat":"pacs_archive","role":"kex","life":23.1,"weight":7.11,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A029","cat":"identity_provider","role":"sig","life":8.9,"weight":5.6,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A030","cat":"lab_interface","role":"kex","life":22.3,"weight":1.89,"complexity":4,"vendor_blocked":true,"floor":7.0},{"id":"A031","cat":"patient_portal","role":"kex","life":8.1,"weight":5.58,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A032","cat":"health_exchange","role":"kex","life":28.1,"weight":4.74,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A033","cat":"backup_replica","role":"kex","life":21.1,"weight":3.93,"complexity":2,"vendor_blocked":false,"floor":10.0},{"id":"A034","cat":"health_exchange","role":"kex","life":25.7,"weight":4.19,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A035","cat":"internal_pki","role":"sig","life":9.5,"weight":5.13,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A036","cat":"ehr_core","role":"kex","life":22.9,"weight":19.17,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A037","cat":"lab_interface","role":"kex","life":21.6,"weight":1.87,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A038","cat":"bedside_device","role":"kex","life":7.4,"weight":1.6,"complexity":3,"vendor_blocked":false,"floor":2.0},{"id":"A039","cat":"ehr_core","role":"kex","life":34.1,"weight":4.25,"complexity":6,"vendor_blocked":true,"floor":10.0},{"id":"A040","cat":"remote_access_vpn","role":"kex","life":16.4,"weight":5.0,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A041","cat":"firmware_signing","role":"sig","life":14.4,"weight":5.73,"complexity":6,"vendor_blocked":false,"floor":0.0},{"id":"A042","cat":"health_exchange","role":"kex","life":36.6,"weight":5.46,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A043","cat":"imaging_modality","role":"kex","life":27.0,"weight":2.33,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A044","cat":"billing_payments","role":"kex","life":8.3,"weight":3.29,"complexity":2,"vendor_blocked":true,"floor":7.0},{"id":"A045","cat":"lab_interface","role":"kex","life":18.1,"weight":3.97,"complexity":4,"vendor_blocked":true,"floor":7.0},{"id":"A046","cat":"lab_interface","role":"kex","life":20.5,"weight":3.91,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A047","cat":"backup_replica","role":"kex","life":24.5,"weight":13.21,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A048","cat":"patient_portal","role":"kex","life":13.0,"weight":4.35,"complexity":2,"vendor_blocked":false,"floor":6.0},{"id":"A049","cat":"billing_payments","role":"kex","life":5.9,"weight":2.37,"complexity":3,"vendor_blocked":false,"floor":5.9},{"id":"A050","cat":"remote_access_vpn","role":"kex","life":12.8,"weight":4.75,"complexity":2,"vendor_blocked":false,"floor":1.0},{"id":"A051","cat":"billing_payments","role":"kex","life":5.2,"weight":2.91,"complexity":2,"vendor_blocked":true,"floor":5.2},{"id":"A052","cat":"pacs_archive","role":"kex","life":21.4,"weight":6.27,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A053","cat":"billing_payments","role":"kex","life":8.1,"weight":2.96,"complexity":4,"vendor_blocked":true,"floor":7.0},{"id":"A054","cat":"pacs_archive","role":"kex","life":28.0,"weight":6.43,"complexity":6,"vendor_blocked":true,"floor":10.0},{"id":"A055","cat":"patient_portal","role":"kex","life":7.8,"weight":2.05,"complexity":2,"vendor_blocked":false,"floor":6.0},{"id":"A056","cat":"firmware_signing","role":"sig","life":13.9,"weight":5.57,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A057","cat":"firmware_signing","role":"sig","life":14.3,"weight":3.18,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A058","cat":"firmware_signing","role":"sig","life":16.5,"weight":2.5,"complexity":6,"vendor_blocked":true,"floor":0.0},{"id":"A059","cat":"bedside_device","role":"kex","life":7.8,"weight":1.94,"complexity":5,"vendor_blocked":true,"floor":2.0}],"2":[{"id":"A000","cat":"imaging_modality","role":"kex","life":20.1,"weight":4.07,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A001","cat":"imaging_modality","role":"kex","life":20.2,"weight":3.06,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A002","cat":"billing_payments","role":"kex","life":7.4,"weight":2.23,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A003","cat":"patient_portal","role":"kex","life":7.7,"weight":3.93,"complexity":2,"vendor_blocked":true,"floor":6.0},{"id":"A004","cat":"health_exchange","role":"kex","life":21.4,"weight":5.62,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A005","cat":"backup_replica","role":"kex","life":36.0,"weight":8.02,"complexity":2,"vendor_blocked":false,"floor":10.0},{"id":"A006","cat":"pacs_archive","role":"kex","life":19.0,"weight":8.26,"complexity":6,"vendor_blocked":true,"floor":10.0},{"id":"A007","cat":"ehr_core","role":"kex","life":29.1,"weight":7.66,"complexity":7,"vendor_blocked":false,"floor":10.0},{"id":"A008","cat":"imaging_modality","role":"kex","life":24.8,"weight":2.41,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A009","cat":"remote_access_vpn","role":"kex","life":16.1,"weight":4.04,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A010","cat":"lab_interface","role":"kex","life":20.0,"weight":1.75,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A011","cat":"patient_portal","role":"kex","life":12.6,"weight":3.16,"complexity":2,"vendor_blocked":false,"floor":6.0},{"id":"A012","cat":"bedside_device","role":"kex","life":9.2,"weight":1.45,"complexity":5,"vendor_blocked":false,"floor":2.0},{"id":"A013","cat":"remote_access_vpn","role":"kex","life":15.7,"weight":6.59,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A014","cat":"bedside_device","role":"kex","life":8.6,"weight":2.54,"complexity":5,"vendor_blocked":false,"floor":2.0},{"id":"A015","cat":"health_exchange","role":"kex","life":30.1,"weight":4.34,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A016","cat":"identity_provider","role":"sig","life":12.8,"weight":6.23,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A017","cat":"remote_access_vpn","role":"kex","life":12.5,"weight":4.19,"complexity":4,"vendor_blocked":true,"floor":1.0},{"id":"A018","cat":"bedside_device","role":"kex","life":8.9,"weight":3.44,"complexity":5,"vendor_blocked":true,"floor":2.0},{"id":"A019","cat":"pacs_archive","role":"kex","life":25.8,"weight":5.88,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A020","cat":"imaging_modality","role":"kex","life":18.1,"weight":3.67,"complexity":3,"vendor_blocked":true,"floor":10.0},{"id":"A021","cat":"lab_interface","role":"kex","life":17.6,"weight":2.06,"complexity":4,"vendor_blocked":true,"floor":7.0},{"id":"A022","cat":"firmware_signing","role":"sig","life":18.8,"weight":2.89,"complexity":4,"vendor_blocked":true,"floor":0.0},{"id":"A023","cat":"backup_replica","role":"kex","life":35.1,"weight":6.5,"complexity":2,"vendor_blocked":false,"floor":10.0},{"id":"A024","cat":"imaging_modality","role":"kex","life":17.7,"weight":2.57,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A025","cat":"internal_pki","role":"sig","life":8.8,"weight":6.91,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A026","cat":"bedside_device","role":"kex","life":5.6,"weight":0.8,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A027","cat":"remote_access_vpn","role":"kex","life":17.9,"weight":6.52,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A028","cat":"patient_portal","role":"kex","life":7.7,"weight":2.79,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A029","cat":"patient_portal","role":"kex","life":7.3,"weight":7.97,"complexity":2,"vendor_blocked":false,"floor":6.0},{"id":"A030","cat":"pacs_archive","role":"kex","life":32.2,"weight":5.35,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A031","cat":"firmware_signing","role":"sig","life":14.5,"weight":6.2,"complexity":6,"vendor_blocked":false,"floor":0.0},{"id":"A032","cat":"remote_access_vpn","role":"kex","life":13.4,"weight":2.86,"complexity":3,"vendor_blocked":false,"floor":1.0},{"id":"A033","cat":"firmware_signing","role":"sig","life":10.9,"weight":4.75,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A034","cat":"remote_access_vpn","role":"kex","life":14.0,"weight":3.51,"complexity":2,"vendor_blocked":false,"floor":1.0},{"id":"A035","cat":"bedside_device","role":"kex","life":7.4,"weight":1.23,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A036","cat":"lab_interface","role":"kex","life":20.3,"weight":3.03,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A037","cat":"health_exchange","role":"kex","life":21.1,"weight":5.29,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A038","cat":"firmware_signing","role":"sig","life":11.8,"weight":4.45,"complexity":6,"vendor_blocked":true,"floor":0.0},{"id":"A039","cat":"bedside_device","role":"kex","life":6.6,"weight":2.02,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A040","cat":"firmware_signing","role":"sig","life":14.5,"weight":5.19,"complexity":6,"vendor_blocked":false,"floor":0.0},{"id":"A041","cat":"health_exchange","role":"kex","life":26.4,"weight":5.79,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A042","cat":"billing_payments","role":"kex","life":7.5,"weight":1.74,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A043","cat":"lab_interface","role":"kex","life":17.4,"weight":2.17,"complexity":3,"vendor_blocked":false,"floor":7.0},{"id":"A044","cat":"remote_access_vpn","role":"kex","life":18.7,"weight":4.62,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A045","cat":"imaging_modality","role":"kex","life":31.9,"weight":1.28,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A046","cat":"lab_interface","role":"kex","life":14.7,"weight":4.05,"complexity":2,"vendor_blocked":true,"floor":7.0},{"id":"A047","cat":"pacs_archive","role":"kex","life":20.6,"weight":5.45,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A048","cat":"patient_portal","role":"kex","life":10.4,"weight":3.62,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A049","cat":"ehr_core","role":"kex","life":34.9,"weight":14.61,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A050","cat":"backup_replica","role":"kex","life":22.2,"weight":7.84,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A051","cat":"bedside_device","role":"kex","life":6.5,"weight":1.64,"complexity":5,"vendor_blocked":true,"floor":2.0},{"id":"A052","cat":"firmware_signing","role":"sig","life":14.6,"weight":2.68,"complexity":5,"vendor_blocked":true,"floor":0.0},{"id":"A053","cat":"billing_payments","role":"kex","life":7.7,"weight":3.4,"complexity":3,"vendor_blocked":true,"floor":7.0},{"id":"A054","cat":"bedside_device","role":"kex","life":9.9,"weight":1.72,"complexity":5,"vendor_blocked":false,"floor":2.0},{"id":"A055","cat":"identity_provider","role":"sig","life":12.2,"weight":3.51,"complexity":2,"vendor_blocked":false,"floor":0.0},{"id":"A056","cat":"health_exchange","role":"kex","life":35.3,"weight":9.11,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A057","cat":"backup_replica","role":"kex","life":21.9,"weight":7.35,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A058","cat":"bedside_device","role":"kex","life":10.3,"weight":0.68,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A059","cat":"pacs_archive","role":"kex","life":26.7,"weight":6.3,"complexity":5,"vendor_blocked":false,"floor":10.0}],"3":[{"id":"A000","cat":"patient_portal","role":"kex","life":8.1,"weight":6.4,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A001","cat":"pacs_archive","role":"kex","life":28.7,"weight":9.19,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A002","cat":"billing_payments","role":"kex","life":8.1,"weight":1.78,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A003","cat":"health_exchange","role":"kex","life":31.2,"weight":4.06,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A004","cat":"patient_portal","role":"kex","life":12.5,"weight":2.9,"complexity":2,"vendor_blocked":false,"floor":6.0},{"id":"A005","cat":"bedside_device","role":"kex","life":6.6,"weight":1.53,"complexity":5,"vendor_blocked":false,"floor":2.0},{"id":"A006","cat":"bedside_device","role":"kex","life":9.7,"weight":1.94,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A007","cat":"patient_portal","role":"kex","life":8.0,"weight":9.07,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A008","cat":"backup_replica","role":"kex","life":38.4,"weight":5.54,"complexity":2,"vendor_blocked":false,"floor":10.0},{"id":"A009","cat":"patient_portal","role":"kex","life":10.7,"weight":5.44,"complexity":4,"vendor_blocked":false,"floor":6.0},{"id":"A010","cat":"bedside_device","role":"kex","life":8.5,"weight":1.6,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A011","cat":"lab_interface","role":"kex","life":25.6,"weight":6.07,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A012","cat":"bedside_device","role":"kex","life":9.4,"weight":2.02,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A013","cat":"health_exchange","role":"kex","life":35.2,"weight":10.37,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A014","cat":"backup_replica","role":"kex","life":22.0,"weight":3.9,"complexity":2,"vendor_blocked":true,"floor":10.0},{"id":"A015","cat":"internal_pki","role":"sig","life":9.2,"weight":5.56,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A016","cat":"imaging_modality","role":"kex","life":18.8,"weight":2.17,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A017","cat":"remote_access_vpn","role":"kex","life":12.2,"weight":9.13,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A018","cat":"remote_access_vpn","role":"kex","life":12.4,"weight":6.5,"complexity":2,"vendor_blocked":false,"floor":1.0},{"id":"A019","cat":"imaging_modality","role":"kex","life":30.4,"weight":2.66,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A020","cat":"ehr_core","role":"kex","life":23.3,"weight":8.34,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A021","cat":"identity_provider","role":"sig","life":8.8,"weight":6.07,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A022","cat":"imaging_modality","role":"kex","life":24.9,"weight":2.27,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A023","cat":"imaging_modality","role":"kex","life":30.2,"weight":2.07,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A024","cat":"firmware_signing","role":"sig","life":19.2,"weight":4.85,"complexity":6,"vendor_blocked":false,"floor":0.0},{"id":"A025","cat":"health_exchange","role":"kex","life":33.7,"weight":16.07,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A026","cat":"bedside_device","role":"kex","life":6.6,"weight":1.36,"complexity":4,"vendor_blocked":false,"floor":2.0},{"id":"A027","cat":"backup_replica","role":"kex","life":30.8,"weight":4.8,"complexity":3,"vendor_blocked":true,"floor":10.0},{"id":"A028","cat":"ehr_core","role":"kex","life":33.7,"weight":6.26,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A029","cat":"backup_replica","role":"kex","life":21.9,"weight":3.52,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A030","cat":"bedside_device","role":"kex","life":8.9,"weight":1.85,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A031","cat":"patient_portal","role":"kex","life":9.2,"weight":5.62,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A032","cat":"remote_access_vpn","role":"kex","life":15.8,"weight":5.02,"complexity":3,"vendor_blocked":false,"floor":1.0},{"id":"A033","cat":"internal_pki","role":"sig","life":11.0,"weight":6.85,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A034","cat":"pacs_archive","role":"kex","life":27.5,"weight":6.28,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A035","cat":"health_exchange","role":"kex","life":30.4,"weight":6.34,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A036","cat":"imaging_modality","role":"kex","life":25.8,"weight":1.63,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A037","cat":"backup_replica","role":"kex","life":24.6,"weight":5.0,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A038","cat":"backup_replica","role":"kex","life":29.9,"weight":6.27,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A039","cat":"pacs_archive","role":"kex","life":19.4,"weight":4.39,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A040","cat":"billing_payments","role":"kex","life":6.9,"weight":2.48,"complexity":3,"vendor_blocked":false,"floor":6.9},{"id":"A041","cat":"remote_access_vpn","role":"kex","life":15.3,"weight":3.6,"complexity":3,"vendor_blocked":false,"floor":1.0},{"id":"A042","cat":"remote_access_vpn","role":"kex","life":17.5,"weight":4.38,"complexity":2,"vendor_blocked":false,"floor":1.0},{"id":"A043","cat":"billing_payments","role":"kex","life":6.6,"weight":4.22,"complexity":2,"vendor_blocked":false,"floor":6.6},{"id":"A044","cat":"bedside_device","role":"kex","life":5.7,"weight":1.27,"complexity":3,"vendor_blocked":false,"floor":2.0},{"id":"A045","cat":"backup_replica","role":"kex","life":30.5,"weight":5.64,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A046","cat":"firmware_signing","role":"sig","life":12.3,"weight":5.54,"complexity":5,"vendor_blocked":true,"floor":0.0},{"id":"A047","cat":"patient_portal","role":"kex","life":11.4,"weight":5.18,"complexity":4,"vendor_blocked":true,"floor":6.0},{"id":"A048","cat":"firmware_signing","role":"sig","life":14.0,"weight":7.88,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A049","cat":"bedside_device","role":"kex","life":7.4,"weight":0.65,"complexity":4,"vendor_blocked":false,"floor":2.0},{"id":"A050","cat":"bedside_device","role":"kex","life":10.0,"weight":2.11,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A051","cat":"patient_portal","role":"kex","life":9.4,"weight":3.3,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A052","cat":"remote_access_vpn","role":"kex","life":13.6,"weight":5.28,"complexity":2,"vendor_blocked":true,"floor":1.0},{"id":"A053","cat":"imaging_modality","role":"kex","life":22.7,"weight":4.19,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A054","cat":"firmware_signing","role":"sig","life":14.8,"weight":6.17,"complexity":4,"vendor_blocked":true,"floor":0.0},{"id":"A055","cat":"imaging_modality","role":"kex","life":18.9,"weight":4.55,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A056","cat":"lab_interface","role":"kex","life":20.6,"weight":3.19,"complexity":2,"vendor_blocked":true,"floor":7.0},{"id":"A057","cat":"bedside_device","role":"kex","life":10.0,"weight":2.86,"complexity":5,"vendor_blocked":false,"floor":2.0},{"id":"A058","cat":"health_exchange","role":"kex","life":31.1,"weight":5.36,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A059","cat":"pacs_archive","role":"kex","life":28.7,"weight":5.67,"complexity":4,"vendor_blocked":false,"floor":10.0}],"4":[{"id":"A000","cat":"internal_pki","role":"sig","life":10.0,"weight":9.66,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A001","cat":"lab_interface","role":"kex","life":25.5,"weight":3.14,"complexity":2,"vendor_blocked":true,"floor":7.0},{"id":"A002","cat":"identity_provider","role":"sig","life":12.4,"weight":3.47,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A003","cat":"patient_portal","role":"kex","life":9.4,"weight":4.77,"complexity":4,"vendor_blocked":false,"floor":6.0},{"id":"A004","cat":"health_exchange","role":"kex","life":26.5,"weight":3.03,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A005","cat":"bedside_device","role":"kex","life":9.5,"weight":2.91,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A006","cat":"billing_payments","role":"kex","life":5.4,"weight":2.8,"complexity":3,"vendor_blocked":false,"floor":5.4},{"id":"A007","cat":"pacs_archive","role":"kex","life":23.4,"weight":6.11,"complexity":6,"vendor_blocked":true,"floor":10.0},{"id":"A008","cat":"firmware_signing","role":"sig","life":18.4,"weight":9.87,"complexity":5,"vendor_blocked":true,"floor":0.0},{"id":"A009","cat":"lab_interface","role":"kex","life":25.0,"weight":7.09,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A010","cat":"internal_pki","role":"sig","life":8.4,"weight":6.28,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A011","cat":"bedside_device","role":"kex","life":6.0,"weight":1.93,"complexity":4,"vendor_blocked":false,"floor":2.0},{"id":"A012","cat":"bedside_device","role":"kex","life":9.4,"weight":2.32,"complexity":5,"vendor_blocked":true,"floor":2.0},{"id":"A013","cat":"billing_payments","role":"kex","life":7.5,"weight":5.88,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A014","cat":"identity_provider","role":"sig","life":8.4,"weight":4.74,"complexity":2,"vendor_blocked":false,"floor":0.0},{"id":"A015","cat":"bedside_device","role":"kex","life":8.0,"weight":1.58,"complexity":3,"vendor_blocked":false,"floor":2.0},{"id":"A016","cat":"identity_provider","role":"sig","life":7.4,"weight":8.16,"complexity":2,"vendor_blocked":false,"floor":0.0},{"id":"A017","cat":"internal_pki","role":"sig","life":11.2,"weight":6.68,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A018","cat":"pacs_archive","role":"kex","life":25.4,"weight":8.11,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A019","cat":"health_exchange","role":"kex","life":33.7,"weight":7.66,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A020","cat":"backup_replica","role":"kex","life":22.6,"weight":3.81,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A021","cat":"internal_pki","role":"sig","life":10.9,"weight":4.26,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A022","cat":"remote_access_vpn","role":"kex","life":13.8,"weight":1.74,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A023","cat":"patient_portal","role":"kex","life":10.0,"weight":3.6,"complexity":3,"vendor_blocked":false,"floor":6.0},{"id":"A024","cat":"lab_interface","role":"kex","life":18.0,"weight":5.13,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A025","cat":"lab_interface","role":"kex","life":21.6,"weight":1.93,"complexity":2,"vendor_blocked":true,"floor":7.0},{"id":"A026","cat":"lab_interface","role":"kex","life":20.8,"weight":4.91,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A027","cat":"internal_pki","role":"sig","life":10.7,"weight":8.95,"complexity":5,"vendor_blocked":false,"floor":0.0},{"id":"A028","cat":"imaging_modality","role":"kex","life":18.5,"weight":2.93,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A029","cat":"pacs_archive","role":"kex","life":20.9,"weight":5.98,"complexity":4,"vendor_blocked":true,"floor":10.0},{"id":"A030","cat":"lab_interface","role":"kex","life":14.9,"weight":3.1,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A031","cat":"remote_access_vpn","role":"kex","life":13.9,"weight":3.54,"complexity":3,"vendor_blocked":false,"floor":1.0},{"id":"A032","cat":"internal_pki","role":"sig","life":9.9,"weight":5.36,"complexity":4,"vendor_blocked":true,"floor":0.0},{"id":"A033","cat":"health_exchange","role":"kex","life":23.0,"weight":5.89,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A034","cat":"imaging_modality","role":"kex","life":27.5,"weight":3.83,"complexity":3,"vendor_blocked":false,"floor":10.0},{"id":"A035","cat":"internal_pki","role":"sig","life":9.9,"weight":8.24,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A036","cat":"lab_interface","role":"kex","life":20.0,"weight":2.23,"complexity":4,"vendor_blocked":true,"floor":7.0},{"id":"A037","cat":"remote_access_vpn","role":"kex","life":15.9,"weight":6.96,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A038","cat":"bedside_device","role":"kex","life":10.1,"weight":1.1,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A039","cat":"pacs_archive","role":"kex","life":26.3,"weight":5.61,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A040","cat":"remote_access_vpn","role":"kex","life":11.3,"weight":5.8,"complexity":4,"vendor_blocked":false,"floor":1.0},{"id":"A041","cat":"backup_replica","role":"kex","life":23.6,"weight":5.95,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A042","cat":"pacs_archive","role":"kex","life":27.9,"weight":5.7,"complexity":6,"vendor_blocked":false,"floor":10.0},{"id":"A043","cat":"bedside_device","role":"kex","life":7.1,"weight":1.67,"complexity":5,"vendor_blocked":true,"floor":2.0},{"id":"A044","cat":"bedside_device","role":"kex","life":9.2,"weight":1.2,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A045","cat":"pacs_archive","role":"kex","life":25.2,"weight":4.62,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A046","cat":"pacs_archive","role":"kex","life":23.2,"weight":5.53,"complexity":5,"vendor_blocked":false,"floor":10.0},{"id":"A047","cat":"identity_provider","role":"sig","life":11.4,"weight":7.34,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A048","cat":"firmware_signing","role":"sig","life":12.1,"weight":3.84,"complexity":6,"vendor_blocked":true,"floor":0.0},{"id":"A049","cat":"bedside_device","role":"kex","life":7.0,"weight":3.21,"complexity":4,"vendor_blocked":true,"floor":2.0},{"id":"A050","cat":"backup_replica","role":"kex","life":26.3,"weight":6.54,"complexity":4,"vendor_blocked":false,"floor":10.0},{"id":"A051","cat":"ehr_core","role":"kex","life":28.5,"weight":3.04,"complexity":7,"vendor_blocked":false,"floor":10.0},{"id":"A052","cat":"internal_pki","role":"sig","life":12.4,"weight":5.03,"complexity":3,"vendor_blocked":false,"floor":0.0},{"id":"A053","cat":"lab_interface","role":"kex","life":23.8,"weight":5.84,"complexity":4,"vendor_blocked":false,"floor":7.0},{"id":"A054","cat":"billing_payments","role":"kex","life":8.4,"weight":3.01,"complexity":2,"vendor_blocked":false,"floor":7.0},{"id":"A055","cat":"imaging_modality","role":"kex","life":27.0,"weight":2.52,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A056","cat":"bedside_device","role":"kex","life":5.6,"weight":1.06,"complexity":3,"vendor_blocked":true,"floor":2.0},{"id":"A057","cat":"imaging_modality","role":"kex","life":21.8,"weight":5.09,"complexity":5,"vendor_blocked":true,"floor":10.0},{"id":"A058","cat":"identity_provider","role":"sig","life":10.0,"weight":7.47,"complexity":4,"vendor_blocked":false,"floor":0.0},{"id":"A059","cat":"bedside_device","role":"kex","life":9.9,"weight":1.96,"complexity":3,"vendor_blocked":false,"floor":2.0}]};
+const LABEL={optimizer:"Action-aware optimizer",migrate_only_optimal:"Migrate-only optimum",rank_risk:"Rank by risk, migrate",defer_all:"Do nothing"};
+const COL={defer:"var(--c7)",compensate:"var(--c2)",retain:"var(--c3)",retain_purge:"var(--c5)",hybridize:"var(--c4)",migrate:"var(--c1)",compensate_sig:"var(--c6)",migrate_sig:"var(--accent)"};
+const $=id=>document.getElementById(id);
+const h=(t,a={},k=[])=>{const e=document.createElement(t);for(const x in a)x==="text"?e.textContent=a[x]:e.setAttribute(x,a[x]);k.forEach(c=>e.appendChild(c));return e};
+let mode="blocked";
+const DEFAULTS={seed:0,budget:25,delay:4,set:"central-v1",shift:0,eff:1};
+function setMode(m){mode=m;$("mBlocked").setAttribute("aria-pressed",m==="blocked");$("mDelayed").setAttribute("aria-pressed",m==="delayed");$("delayCtl").style.display=m==="delayed"?"flex":"none"}
+function read(){return{seed:$("seed").value,bf:+$("budget").value/100,p:{setName:$("set").value,shift:+$("shift").value,effScale:+$("eff").value,retention:0.5,mode,delay:+$("delay").value}}}
+function run(){
+ const {seed,bf,p}=read();
+ $("seedO").textContent="#"+seed;$("budgetO").textContent=Math.round(bf*100)+"%";$("delayO").textContent=p.delay;
+ $("shiftO").textContent=(p.shift>0?"+":"")+p.shift;$("effO").textContent=p.effScale.toFixed(2)+"×";
+ const assets=INV[seed].map(a=>({id:a.id,cat:a.cat,role:a.role,life:a.life,weight:a.weight,complexity:a.complexity,vendor_blocked:a.vendor_blocked,floor:a.floor}));
+ const r=planAll(assets,p,bf);
+ const ref=r.plans.find(x=>x.method==="defer_all").exposure;
+ const best=Math.min(...r.plans.map(x=>x.exposure));
+ const t=$("cmp");t.textContent="";
+ t.appendChild(h("tr",{},["Method","Relative exposure","","Cost used"].map(x=>h("th",{text:x}))));
+ r.plans.slice().sort((a,b)=>a.exposure-b.exposure).forEach(pl=>{
+  const rel=pl.exposure/ref,bar=h("span",{class:"bar"});bar.style.width=Math.max(1,rel*100)+"%";
+  const tr=h("tr",{class:pl.exposure===best?"best":""},[h("td",{text:LABEL[pl.method]}),h("td",{class:"n",text:rel.toFixed(3)}),h("td",{style:"width:34%"},[bar]),h("td",{class:"n",text:pl.cost+" of "+r.budget})]);
+  t.appendChild(tr)});
+ const opt=r.plans.find(x=>x.method==="optimizer");
+ const counts={};opt.picks.forEach(o=>counts[o.action]=(counts[o.action]||0)+1);
+ const mix=$("mix"),lg=$("legend");mix.textContent="";lg.textContent="";
+ Object.keys(COL).filter(k=>counts[k]).forEach(k=>{
+  const s=h("span",{title:k+": "+counts[k]});s.style.width=counts[k]/assets.length*100+"%";s.style.background=COL[k];mix.appendChild(s);
+  const l=h("span",{},[h("i"),document.createTextNode(k+" "+counts[k])]);l.firstChild.style.background=COL[k];lg.appendChild(l)});
+ const blocked=assets.filter(a=>a.vendor_blocked).length;
+ $("mixNote").textContent=`${assets.length} assets, ${blocked} vendor-controlled. Budget ${r.budget}k units; plan spends ${opt.cost}k.`;
+ const rows=assets.map((a,i)=>({a,o:opt.picks[i],d:r.problem.options[i][0].exposure})).filter(x=>x.o.action!=="defer").sort((x,y)=>y.d-x.d);
+ const pt=$("plan");pt.textContent="";
+ pt.appendChild(h("tr",{},["Asset","Category","Lifetime","Action","Cost","Exposure removed"].map(x=>h("th",{text:x}))));
+ rows.forEach(({a,o,d})=>{
+  const act=h("td",{},[h("span",{class:"tag",text:o.action})]);
+  pt.appendChild(h("tr",{},[h("td",{},[document.createTextNode(a.id+" "),...(a.vendor_blocked?[h("span",{class:"tag v",text:"vendor"})]:[])]),h("td",{text:a.cat.replace(/_/g," ")}),h("td",{class:"n",text:a.life.toFixed(0)+" y"}),act,h("td",{class:"n",text:o.cost}),h("td",{class:"n",text:(100*(1-o.exposure/d)).toFixed(0)+"%"})]))});
+}
+["seed","budget","delay","set","shift","eff"].forEach(i=>$(i).addEventListener("input",run));
+$("mBlocked").onclick=()=>{setMode("blocked");run()};
+$("mDelayed").onclick=()=>{setMode("delayed");run()};
+$("reset").onclick=()=>{for(const k in DEFAULTS)$(k).value=DEFAULTS[k];setMode("blocked");run()};
+setMode("blocked");run();
+</script>
+</body>
+</html>
