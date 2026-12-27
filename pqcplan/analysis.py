@@ -74,7 +74,12 @@ def paired_stats(planners=("migrate_only_optimal", "cost_of_delay", "shaw_cod", 
                            "europol_scored", "aivd_handbook", "greedy_action"),
                  seeds=SEEDS, budget_fraction=0.25, n_boot=2000):
     """Per vendor mode: mean of (planner - optimizer) relative exposure over seeds,
-    bootstrap 95% interval over seeds, and the share of seeds where the optimizer wins."""
+    bootstrap 95% interval over seeds.
+
+    This reports the SIZE of the gap. It is not evidence that the method is good:
+    the optimizer is exact on the model it is scored on, so it cannot lose, and a
+    count of "wins" would only restate that. (An earlier version reported the
+    share of seeds won; it was removed.)"""
     rng = np.random.default_rng(12345)
     rows = []
     for mode in VENDOR_MODES:
@@ -91,6 +96,5 @@ def paired_stats(planners=("migrate_only_optimal", "cost_of_delay", "shaw_cod", 
             boots = [rng.choice(d, len(d)).mean() for _ in range(n_boot)]
             lo, hi = np.percentile(boots, [2.5, 97.5])
             rows.append({"vendor_mode": mode, "planner": p, "mean_diff_vs_optimizer": round(float(d.mean()), 4),
-                         "ci95_low": round(float(lo), 4), "ci95_high": round(float(hi), 4),
-                         "optimizer_wins_share": round(float((d > 1e-12).mean()), 3)})
+                         "ci95_low": round(float(lo), 4), "ci95_high": round(float(hi), 4)})
     return rows

@@ -28,6 +28,8 @@ class TimelinePlan:
     choices: dict      # asset_id -> (action name, start year)
     cost: int
     exposure: float
+    status: str = ""          # solver status for MILP plans ("optimal", "time_limit", ...)
+    mip_gap: float = float("nan")   # relative gap reported by the solver
 
 
 def _options(problem, years):
@@ -55,18 +57,24 @@ def _caps(budget, years):
     return [budget * (t + 1) / years for t in range(years)]
 
 
-def _finish(method, opts, picks):
+def _finish(method, opts, picks, status="", gap=float("nan")):
     cost = sum(o[2] for o in picks.values())
     return TimelinePlan(method, {a: (o[0], o[1]) for a, o in picks.items()}, cost,
-                        sum(o[3] for o in picks.values()))
+                        sum(o[3] for o in picks.values()), status, gap)
 
 
-def timeline_milp(problem, budget, years=6, time_limit=60.0, max_starts=None):
+def timeline_milp(problem, budget, years=6, time_limit=60.0, max_starts=None, fixed_actions=None,
+                  method="timeline_milp"):
     import numpy as np
     from scipy.optimize import Bounds, LinearConstraint, milp
     from scipy.sparse import lil_matrix
 
     opts = _options(problem, years)
+    if fixed_actions is not None:
+        # keep only defer and the action the given plan chose for each asset:
+        # this isolates scheduling quality from the choice of action
+        opts = {a: [o for o in lst if o[0] == "defer" or o[0] == fixed_actions.get(a)]
+                for a, lst in opts.items()}
     flat = [(a, o) for a, lst in opts.items() for o in lst]
     n = len(flat)
     rows = len(opts) + years + (years if max_starts else 0)
@@ -92,7 +100,9 @@ def timeline_milp(problem, budget, years=6, time_limit=60.0, max_starts=None):
     if res.x is None:
         raise RuntimeError("timeline_milp found no solution: " + str(res.message))
     picks = {a: o for (a, o), x in zip(flat, res.x) if x > 0.5}
-    return _finish("timeline_milp", opts, picks)
+    status = {0: "optimal", 1: "time_limit", 2: "infeasible", 3: "unbounded"}.get(res.status, str(res.status))
+    gap = getattr(res, "mip_gap", float("nan"))
+    return _finish(method, opts, picks, status, float("nan") if gap is None else float(gap))
 
 
 def schedule_static(problem, choices, budget, years=6, method="schedule_static", max_starts=None):
@@ -145,6 +155,56 @@ def schedule_ranking(problem, budget, years=6, max_starts=None):
     picks = fill_in_order(problem, order, budget)
     return schedule_static(problem, {a: o.action for a, o in picks.items()}, budget, years,
                            method="schedule_ranking", max_starts=max_starts)
+
+
+def timeline_greedy(problem, budget, years=6, max_starts=None, method="timeline_greedy"):
+    """Joint greedy: repeatedly take the best exposure-reduction-per-cost upgrade
+    of any asset to any (action, start year) that the phased budget and the start
+    cap still allow. A stronger heuristic than scheduling a fixed plan."""
+    opts = _options(problem, years)
+    caps = _caps(budget, years)
+    spend = [0.0] * years
+    starts = [0] * years
+    picks = {a: lst[0] for a, lst in opts.items()}      # defer
+
+    def fits(o, cur):
+        trial = list(spend)
+        if cur[2]:
+            trial[cur[1]] -= cur[2]
+        trial[o[1]] += o[2]
+        run = 0.0
+        for t in range(years):
+            run += trial[t]
+            if run > caps[t] + 1e-9:
+                return False
+        if max_starts:
+            n = starts[o[1]] + (0 if (cur[2] and cur[1] == o[1]) else 1)
+            if n > max_starts:
+                return False
+        return True
+
+    while True:
+        best = None
+        for a, lst in opts.items():
+            cur = picks[a]
+            for o in lst:
+                gain = cur[3] - o[3]
+                if o[2] == 0 or gain <= 1e-12 or not fits(o, cur):
+                    continue
+                extra = max(1e-9, o[2] - cur[2])
+                score = gain / extra
+                if best is None or score > best[0]:
+                    best = (score, a, o, cur)
+        if best is None:
+            break
+        _, a, o, cur = best
+        if cur[2]:
+            spend[cur[1]] -= cur[2]
+            starts[cur[1]] -= 1
+        spend[o[1]] += o[2]
+        starts[o[1]] += 1
+        picks[a] = o
+    return _finish(method, opts, picks)
 
 
 def static_exposure(problem, budget):

@@ -67,7 +67,7 @@ Synthetic data, assumed parameters, 25% budget, 20 seeds.
 
 - **Which actions matter (exact optimum with one action removed).** Blocked / delayed: all actions 0.276 / 0.252; without compensate 0.358 / 0.264; without hybridize 0.392 / 0.390; without retention 0.276 / 0.252; migrate only 0.569 / 0.551. Hybridize and compensate carry the result; retention adds nothing at full assumed effectiveness.
 - **How good must those actions be?** The optimizer's advantage over the best migrate-only plan is 0.29 (blocked) at the assumed effectiveness, but only 0.14 at 75% of it, 0.05 at 50%, and under 0.03 at 35% or less. The lead is large only if compensating and hybrid measures work close to as assumed. That is the single most important thing to measure with real or elicited data.
-- **Paired intervals.** Against every ranking baseline and the migrate-only optimum, the optimizer wins in all 20 seeds, with 95% bootstrap intervals of the mean difference well above zero (for example 0.29, 0.29 to 0.30, against migrate-only). Against the greedy action-aware rule the difference is 0.0003 and the optimizer is strictly better in 55% of seeds: exact solving is a certificate, not a gain.
+- **Paired intervals.** The intervals report the size of the gap to the optimizer (for example 0.29, 95% bootstrap 0.29 to 0.30, for migrate-only in the earlier legacy configuration; Phase 1 reduces this to about 0.11). They are not evidence for the method: the optimizer is exact on the model it is scored on, so it cannot lose, and a win count would only restate that. Against the greedy action-aware rule the difference is 0.0003 to 0.0007: exact solving is a certificate, not a gain.
 
 ## How to read the headline (added after independent review)
 

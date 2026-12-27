@@ -18,4 +18,5 @@ def test_paired_stats_interval_contains_mean():
     rows = paired_stats(planners=("rank_risk",), seeds=(0, 1, 2, 3), n_boot=200)
     for r in rows:
         assert r["ci95_low"] <= r["mean_diff_vs_optimizer"] <= r["ci95_high"]
-        assert r["optimizer_wins_share"] == 1.0
+        assert "optimizer_wins_share" not in r          # a win count restates "exact solver cannot lose"
+        assert r["mean_diff_vs_optimizer"] >= -1e-9

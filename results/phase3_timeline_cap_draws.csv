@@ -1,0 +1,193 @@
+seed,max_starts_per_year,plan,rel_exposure,solver_status,mip_gap
+0,none,joint MILP (action and start year),0.5913,optimal,0.0
+0,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5953,optimal,0.0
+0,none,"static optimizer plan, greedy scheduler",0.5996,,
+0,none,joint greedy (action and start year),0.6096,,
+0,none,"risk ranking, optimal scheduler (MILP on start years)",0.7138,optimal,0.0
+0,none,"risk ranking, greedy scheduler",0.714,,
+0,8,joint MILP (action and start year),0.5929,optimal,0.0
+0,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.596,optimal,0.0
+0,8,"static optimizer plan, greedy scheduler",0.6032,,
+0,8,joint greedy (action and start year),0.609,,
+0,8,"risk ranking, optimal scheduler (MILP on start years)",0.7138,optimal,0.0
+0,8,"risk ranking, greedy scheduler",0.714,,
+0,5,joint MILP (action and start year),0.6047,optimal,0.0
+0,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.6168,optimal,0.0
+0,5,"static optimizer plan, greedy scheduler",0.6835,,
+0,5,joint greedy (action and start year),0.6193,,
+0,5,"risk ranking, optimal scheduler (MILP on start years)",0.7138,optimal,0.0
+0,5,"risk ranking, greedy scheduler",0.714,,
+0,3,joint MILP (action and start year),0.6629,optimal,0.0
+0,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.6796,optimal,0.0
+0,3,"static optimizer plan, greedy scheduler",0.8206,,
+0,3,joint greedy (action and start year),0.7497,,
+0,3,"risk ranking, optimal scheduler (MILP on start years)",0.7138,optimal,0.0
+0,3,"risk ranking, greedy scheduler",0.714,,
+1,none,joint MILP (action and start year),0.5429,optimal,0.0
+1,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5482,optimal,0.0
+1,none,"static optimizer plan, greedy scheduler",0.5546,,
+1,none,joint greedy (action and start year),0.5678,,
+1,none,"risk ranking, optimal scheduler (MILP on start years)",0.689,optimal,0.0
+1,none,"risk ranking, greedy scheduler",0.6914,,
+1,8,joint MILP (action and start year),0.5454,optimal,1e-06
+1,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.5503,optimal,0.0
+1,8,"static optimizer plan, greedy scheduler",0.5633,,
+1,8,joint greedy (action and start year),0.5635,,
+1,8,"risk ranking, optimal scheduler (MILP on start years)",0.689,optimal,0.0
+1,8,"risk ranking, greedy scheduler",0.6914,,
+1,5,joint MILP (action and start year),0.5708,optimal,0.0
+1,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.5932,optimal,0.0
+1,5,"static optimizer plan, greedy scheduler",0.6452,,
+1,5,joint greedy (action and start year),0.6188,,
+1,5,"risk ranking, optimal scheduler (MILP on start years)",0.689,optimal,0.0
+1,5,"risk ranking, greedy scheduler",0.6914,,
+1,3,joint MILP (action and start year),0.642,optimal,0.0
+1,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.6699,optimal,0.0
+1,3,"static optimizer plan, greedy scheduler",0.748,,
+1,3,joint greedy (action and start year),0.7108,,
+1,3,"risk ranking, optimal scheduler (MILP on start years)",0.689,optimal,0.0
+1,3,"risk ranking, greedy scheduler",0.6914,,
+2,none,joint MILP (action and start year),0.5391,optimal,0.0
+2,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5447,optimal,0.0
+2,none,"static optimizer plan, greedy scheduler",0.5501,,
+2,none,joint greedy (action and start year),0.5599,,
+2,none,"risk ranking, optimal scheduler (MILP on start years)",0.6771,optimal,0.0
+2,none,"risk ranking, greedy scheduler",0.6808,,
+2,8,joint MILP (action and start year),0.5408,optimal,0.0
+2,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.545,optimal,0.0
+2,8,"static optimizer plan, greedy scheduler",0.5529,,
+2,8,joint greedy (action and start year),0.5621,,
+2,8,"risk ranking, optimal scheduler (MILP on start years)",0.6771,optimal,0.0
+2,8,"risk ranking, greedy scheduler",0.6808,,
+2,5,joint MILP (action and start year),0.5632,optimal,0.0
+2,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.5799,optimal,0.0
+2,5,"static optimizer plan, greedy scheduler",0.6446,,
+2,5,joint greedy (action and start year),0.5996,,
+2,5,"risk ranking, optimal scheduler (MILP on start years)",0.6771,optimal,0.0
+2,5,"risk ranking, greedy scheduler",0.6808,,
+2,3,joint MILP (action and start year),0.6314,optimal,0.0
+2,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.6569,optimal,1e-06
+2,3,"static optimizer plan, greedy scheduler",0.7622,,
+2,3,joint greedy (action and start year),0.7031,,
+2,3,"risk ranking, optimal scheduler (MILP on start years)",0.6771,optimal,0.0
+2,3,"risk ranking, greedy scheduler",0.6808,,
+3,none,joint MILP (action and start year),0.5476,optimal,0.0
+3,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5556,optimal,0.0
+3,none,"static optimizer plan, greedy scheduler",0.5621,,
+3,none,joint greedy (action and start year),0.5625,,
+3,none,"risk ranking, optimal scheduler (MILP on start years)",0.699,optimal,0.0
+3,none,"risk ranking, greedy scheduler",0.7,,
+3,8,joint MILP (action and start year),0.5502,optimal,0.0
+3,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.5563,optimal,0.0
+3,8,"static optimizer plan, greedy scheduler",0.57,,
+3,8,joint greedy (action and start year),0.5621,,
+3,8,"risk ranking, optimal scheduler (MILP on start years)",0.699,optimal,0.0
+3,8,"risk ranking, greedy scheduler",0.7,,
+3,5,joint MILP (action and start year),0.5773,optimal,0.0
+3,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.5944,optimal,0.0
+3,5,"static optimizer plan, greedy scheduler",0.6793,,
+3,5,joint greedy (action and start year),0.617,,
+3,5,"risk ranking, optimal scheduler (MILP on start years)",0.699,optimal,0.0
+3,5,"risk ranking, greedy scheduler",0.7,,
+3,3,joint MILP (action and start year),0.6504,optimal,0.0
+3,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.673,optimal,0.0
+3,3,"static optimizer plan, greedy scheduler",0.7834,,
+3,3,joint greedy (action and start year),0.7307,,
+3,3,"risk ranking, optimal scheduler (MILP on start years)",0.699,optimal,0.0
+3,3,"risk ranking, greedy scheduler",0.7,,
+4,none,joint MILP (action and start year),0.5728,optimal,1e-06
+4,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5805,optimal,0.0
+4,none,"static optimizer plan, greedy scheduler",0.5889,,
+4,none,joint greedy (action and start year),0.5949,,
+4,none,"risk ranking, optimal scheduler (MILP on start years)",0.7434,optimal,0.0
+4,none,"risk ranking, greedy scheduler",0.7459,,
+4,8,joint MILP (action and start year),0.5771,optimal,0.0
+4,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.5863,optimal,0.0
+4,8,"static optimizer plan, greedy scheduler",0.5967,,
+4,8,joint greedy (action and start year),0.5896,,
+4,8,"risk ranking, optimal scheduler (MILP on start years)",0.7434,optimal,0.0
+4,8,"risk ranking, greedy scheduler",0.7459,,
+4,5,joint MILP (action and start year),0.6104,optimal,0.0
+4,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.641,optimal,0.0
+4,5,"static optimizer plan, greedy scheduler",0.7262,,
+4,5,joint greedy (action and start year),0.6317,,
+4,5,"risk ranking, optimal scheduler (MILP on start years)",0.7434,optimal,0.0
+4,5,"risk ranking, greedy scheduler",0.7459,,
+4,3,joint MILP (action and start year),0.6815,optimal,1e-06
+4,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.7109,optimal,0.0
+4,3,"static optimizer plan, greedy scheduler",0.8201,,
+4,3,joint greedy (action and start year),0.7426,,
+4,3,"risk ranking, optimal scheduler (MILP on start years)",0.7434,optimal,0.0
+4,3,"risk ranking, greedy scheduler",0.7459,,
+5,none,joint MILP (action and start year),0.5929,optimal,0.0
+5,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5977,optimal,0.0
+5,none,"static optimizer plan, greedy scheduler",0.6061,,
+5,none,joint greedy (action and start year),0.6104,,
+5,none,"risk ranking, optimal scheduler (MILP on start years)",0.7169,optimal,0.0
+5,none,"risk ranking, greedy scheduler",0.7187,,
+5,8,joint MILP (action and start year),0.5946,optimal,0.0
+5,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.5978,optimal,0.0
+5,8,"static optimizer plan, greedy scheduler",0.6116,,
+5,8,joint greedy (action and start year),0.6101,,
+5,8,"risk ranking, optimal scheduler (MILP on start years)",0.7169,optimal,0.0
+5,8,"risk ranking, greedy scheduler",0.7187,,
+5,5,joint MILP (action and start year),0.6129,optimal,0.0
+5,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.629,optimal,0.0
+5,5,"static optimizer plan, greedy scheduler",0.7231,,
+5,5,joint greedy (action and start year),0.6593,,
+5,5,"risk ranking, optimal scheduler (MILP on start years)",0.7169,optimal,0.0
+5,5,"risk ranking, greedy scheduler",0.7187,,
+5,3,joint MILP (action and start year),0.6601,optimal,0.0
+5,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.6831,optimal,0.0
+5,3,"static optimizer plan, greedy scheduler",0.8331,,
+5,3,joint greedy (action and start year),0.7146,,
+5,3,"risk ranking, optimal scheduler (MILP on start years)",0.7169,optimal,0.0
+5,3,"risk ranking, greedy scheduler",0.7187,,
+6,none,joint MILP (action and start year),0.5704,optimal,0.0
+6,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.5738,optimal,0.0
+6,none,"static optimizer plan, greedy scheduler",0.5784,,
+6,none,joint greedy (action and start year),0.5867,,
+6,none,"risk ranking, optimal scheduler (MILP on start years)",0.6873,optimal,0.0
+6,none,"risk ranking, greedy scheduler",0.6898,,
+6,8,joint MILP (action and start year),0.5713,optimal,0.0
+6,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.5741,optimal,0.0
+6,8,"static optimizer plan, greedy scheduler",0.5816,,
+6,8,joint greedy (action and start year),0.5806,,
+6,8,"risk ranking, optimal scheduler (MILP on start years)",0.6873,optimal,0.0
+6,8,"risk ranking, greedy scheduler",0.6898,,
+6,5,joint MILP (action and start year),0.5858,optimal,0.0
+6,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.598,optimal,0.0
+6,5,"static optimizer plan, greedy scheduler",0.6759,,
+6,5,joint greedy (action and start year),0.613,,
+6,5,"risk ranking, optimal scheduler (MILP on start years)",0.6873,optimal,0.0
+6,5,"risk ranking, greedy scheduler",0.6898,,
+6,3,joint MILP (action and start year),0.6434,optimal,0.0
+6,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.6698,optimal,0.0
+6,3,"static optimizer plan, greedy scheduler",0.7877,,
+6,3,joint greedy (action and start year),0.7626,,
+6,3,"risk ranking, optimal scheduler (MILP on start years)",0.6873,optimal,0.0
+6,3,"risk ranking, greedy scheduler",0.6898,,
+7,none,joint MILP (action and start year),0.6102,optimal,0.0
+7,none,"static optimizer plan, optimal scheduler (MILP on start years)",0.6149,optimal,0.0
+7,none,"static optimizer plan, greedy scheduler",0.6203,,
+7,none,joint greedy (action and start year),0.6265,,
+7,none,"risk ranking, optimal scheduler (MILP on start years)",0.7623,optimal,0.0
+7,none,"risk ranking, greedy scheduler",0.7632,,
+7,8,joint MILP (action and start year),0.6115,optimal,1e-06
+7,8,"static optimizer plan, optimal scheduler (MILP on start years)",0.6174,optimal,0.0
+7,8,"static optimizer plan, greedy scheduler",0.6322,,
+7,8,joint greedy (action and start year),0.623,,
+7,8,"risk ranking, optimal scheduler (MILP on start years)",0.7623,optimal,0.0
+7,8,"risk ranking, greedy scheduler",0.7632,,
+7,5,joint MILP (action and start year),0.6465,optimal,0.0
+7,5,"static optimizer plan, optimal scheduler (MILP on start years)",0.6752,optimal,0.0
+7,5,"static optimizer plan, greedy scheduler",0.7426,,
+7,5,joint greedy (action and start year),0.7061,,
+7,5,"risk ranking, optimal scheduler (MILP on start years)",0.7623,optimal,0.0
+7,5,"risk ranking, greedy scheduler",0.7632,,
+7,3,joint MILP (action and start year),0.7178,optimal,0.0
+7,3,"static optimizer plan, optimal scheduler (MILP on start years)",0.7537,optimal,0.0
+7,3,"static optimizer plan, greedy scheduler",0.8513,,
+7,3,joint greedy (action and start year),0.8013,,
+7,3,"risk ranking, optimal scheduler (MILP on start years)",0.7623,optimal,0.0
+7,3,"risk ranking, greedy scheduler",0.7632,,
