@@ -95,6 +95,19 @@ def parameters_markdown():
     return "\n".join(lines) + "\n"
 
 
+def normalise_line_endings(base=BASE):
+    """Rewrite generated text outputs with LF endings. Python's csv module writes CRLF,
+    and Git on Windows converts to LF on commit, so without this a regenerated file
+    differs from the committed one only by line endings (and so does its SHA-256)."""
+    targets = [p for p in (base / "results").iterdir() if p.suffix in (".csv", ".json", ".md")]
+    targets += [base / "docs" / n for n in ("index.html", "explorer.html")]
+    for p in targets:
+        if p.exists():
+            data = p.read_bytes()
+            if b"\r\n" in data:
+                p.write_bytes(data.replace(b"\r\n", b"\n"))
+
+
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -142,6 +155,7 @@ def main(argv=None):
 
     if not args.core_only:
         run_scripts()
+    normalise_line_endings()
 
     manifest = {
         "pqcplan_version": __version__,

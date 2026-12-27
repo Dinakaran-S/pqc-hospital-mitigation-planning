@@ -39,3 +39,13 @@ def test_shared_exact_solver_is_independent_of_hash_seed():
 
 def test_failure_and_shared_experiments_are_independent_of_hash_seed():
     assert _run(1, FAIL_CODE) == _run(2, FAIL_CODE) == _run(3, FAIL_CODE)
+
+
+def test_normalise_line_endings_rewrites_crlf(tmp_path):
+    from pqcplan.reproduce import normalise_line_endings
+    (tmp_path / "results").mkdir()
+    (tmp_path / "docs").mkdir()
+    f = tmp_path / "results" / "x.csv"
+    f.write_bytes(b"a,b\r\n1,2\r\n")
+    normalise_line_endings(tmp_path)
+    assert f.read_bytes() == b"a,b\n1,2\n"

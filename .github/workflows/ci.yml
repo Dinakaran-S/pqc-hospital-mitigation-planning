@@ -28,5 +28,5 @@ jobs:
       - run: python -m pip install -r requirements-pqcplan.txt
       - run: python -m pip install -e .
       - run: python -m pqcplan.reproduce
-      - name: Results must match the committed ones
-        run: git diff --stat --exit-code -- results docs/index.html docs/explorer.html
+      - name: "Results must match the committed ones (figures excluded, PNG bytes depend on the platform)"
+        run: git diff --stat --exit-code -- results ':(exclude)results/*.png' docs/index.html docs/explorer.html
