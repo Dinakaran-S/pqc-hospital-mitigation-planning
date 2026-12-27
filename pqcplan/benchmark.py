@@ -170,3 +170,51 @@ def action_usage(seeds=SEEDS, fractions=(0.05, 0.10, 0.25, 0.50, 1.00), mode="bl
             rows.append({"vendor_mode": mode, "budget_fraction": frac,
                          "action": action, "share_of_assets": round(n / total, 4)})
     return rows
+
+
+def funding_split_experiment(seeds=SEEDS, budget_fraction=0.25, second_start=2.0,
+                             splits=(1.0, 0.7, 0.5, 0.3), modes=VENDOR_MODES):
+    """Total budget fixed; share `split` is available now, the rest at
+    `second_start` years. Compares joint-optimal and myopic phased plans."""
+    from .extended import myopic_phased_plan, phased_plan
+    rows = []
+    for mode in modes:
+        for split in splits:
+            for seed in seeds:
+                assets = generate_inventory(N_ASSETS, seed, DEFAULT["blocked_share"])
+                vendor = VendorPolicy(mode, DEFAULT["vendor_delay"])
+                total = int(budget_fraction * full_migration_cost(assets))
+                b0 = int(total * split)
+                b1 = total - b0
+                ref = sum(o[0].exposure for o in make_problem(assets, vendor=vendor).options.values())
+                if b1 == 0:
+                    plan, _, _ = phased_plan(assets, (0.0,), (b0,), vendor=vendor)
+                    myo = plan
+                else:
+                    starts = (0.0, second_start)
+                    plan, _, _ = phased_plan(assets, starts, (b0, b1), vendor=vendor)
+                    myo = myopic_phased_plan(assets, starts, (b0, b1), vendor=vendor)
+                for p in (plan, myo):
+                    rows.append({"vendor_mode": mode, "share_now": split, "seed": seed,
+                                 "method": p.method,
+                                 "relative_exposure": round(p.exposure / ref, 5)})
+    return rows
+
+
+def action_set_experiment(seeds=SEEDS, budget_fraction=0.25, modes=VENDOR_MODES):
+    """Exact optimum with the v1 action set versus the extended (combined) set."""
+    from .extended import extended_actions
+    from .planners import optimizer
+    rows = []
+    for mode in modes:
+        for seed in seeds:
+            assets = generate_inventory(N_ASSETS, seed, DEFAULT["blocked_share"])
+            vendor = VendorPolicy(mode, DEFAULT["vendor_delay"])
+            budget = int(budget_fraction * full_migration_cost(assets))
+            for name, actions in (("v1_actions", default_actions()),
+                                  ("extended_actions", extended_actions())):
+                problem = make_problem(assets, actions, vendor=vendor)
+                ref = sum(o[0].exposure for o in problem.options.values())
+                rows.append({"vendor_mode": mode, "seed": seed, "action_set": name,
+                             "relative_exposure": round(optimizer(problem, budget, None).exposure / ref, 5)})
+    return rows

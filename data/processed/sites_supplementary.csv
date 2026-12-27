@@ -1,0 +1,3 @@
+scan_start_utc,site,sector,resolved_ip,tls10,tls11,tls12,tls13,hybrid_kex,hybrid_groups,source_file,reason
+2026-12-08T10:53:55.735021Z,www.aiimsexams.ac.in,Hospital,15.197.189.251,false,false,true,true,false,,20261208_105355Z_aiims.json,earlier AIIMS exam-portal scan; the main AIIMS endpoint in sites.csv is www.aiims.edu
+2026-12-08T11:53:21.309939Z,www.apollohospitals.com,Hospital,4.187.151.192,false,false,false,true,false,,20261208_115321Z_apollo_recheck.json,recheck of the Apollo scan in sites.csv

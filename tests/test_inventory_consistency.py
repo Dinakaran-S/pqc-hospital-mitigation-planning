@@ -38,3 +38,11 @@ def test_hospital_rows_match_raw_scans():
     aiims = rows["www.aiims.edu"]
     assert (apollo["tls12"], apollo["tls13"]) == ("false", "true")
     assert (aiims["tls10"], aiims["tls13"]) == ("true", "false")
+
+
+def test_supplementary_aiims_exam_portal_differs_from_main_site():
+    path = BASE / "data" / "processed" / "sites_supplementary.csv"
+    with open(path, newline="", encoding="utf-8") as file:
+        rows = {r["site"]: r for r in csv.DictReader(file)}
+    portal = rows["www.aiimsexams.ac.in"]
+    assert (portal["tls10"], portal["tls11"], portal["tls13"]) == ("false", "false", "true")

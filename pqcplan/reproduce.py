@@ -4,6 +4,7 @@ Writes to results/:
   inventory_bench_seed0.csv, cbom_bench_seed0.json   one benchmark inventory
   sweeps.csv, sweeps_summary.csv                     sensitivity sweeps
   benchmark_scores.csv                               pqcplan-bench-v1 scores
+  funding_split.csv, action_sets.csv                 model v2 experiments (phased budget, combined actions)
   action_usage.csv                                   optimizer action mix by budget
   fig_<experiment>.png                               sweep figures
   parameters.md                                      parameter provenance
@@ -22,7 +23,7 @@ from pathlib import Path
 
 from . import __version__
 from .benchmark import (
-    BENCH_ID, N_ASSETS, SEEDS, SWEEPS, action_usage, benchmark_inventory_hashes, run_sweeps,
+    BENCH_ID, N_ASSETS, SEEDS, SWEEPS, action_set_experiment, action_usage, funding_split_experiment, benchmark_inventory_hashes, run_sweeps,
     score_planners, summarise_scores, summarise_sweeps,
 )
 from .cbom import inventory_to_cbom
@@ -73,6 +74,8 @@ def main():
     write_csv(RESULTS / "sweeps_summary.csv", summary)
 
     write_csv(RESULTS / "action_usage.csv", action_usage() + action_usage(mode="delayed"))
+    write_csv(RESULTS / "funding_split.csv", funding_split_experiment())
+    write_csv(RESULTS / "action_sets.csv", action_set_experiment())
     write_csv(RESULTS / "benchmark_scores.csv", summarise_scores(score_planners()))
 
     try:

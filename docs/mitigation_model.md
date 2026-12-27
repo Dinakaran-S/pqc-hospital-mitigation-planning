@@ -48,6 +48,11 @@ What this does and does not show:
 - Shifting arrival dates by -5 to +10 years changes relative exposure only a few points, because long-lived records dominate.
 - The optimizer is exact for this model, so it cannot lose to a baseline here. The size of each gap is the result.
 
+## Model v2 extensions (`pqcplan/extended.py`, outside benchmark v1)
+
+- **Combined actions** (`compensate_retain`, `hybridize_retain`, costs additive, assumed) are available through `extended_actions()` and are not registered by default, so v1 scores stay comparable. Effect: about 2% relative reduction in exposure at the default setting.
+- **Phased budgets**: money arrives in tranches (default: part now, rest in 2 years); an action funded later starts later. `solve_phased` is exact; `myopic_phased_plan` plans each tranche without foresight as a comparison. Run by `python -m pqcplan.reproduce` into `results/funding_split.csv`.
+
 ## Limits
 
-Actions are independent per asset; no dependencies, shared vendors, staged rollouts, multi-year budgets or combined actions (e.g. hybridize plus retention). Exposure is a relative index, not money or probability of breach.
+Actions are independent per asset; no dependencies or shared vendors; phased budgets cover two tranches in the experiments. Exposure is a relative index, not money or probability of breach.
