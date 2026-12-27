@@ -12,6 +12,7 @@ One component = one "crypto usage point": a system's key exchange or
 signature use that could be mitigated as a unit.
 
 Command line:  python -m pqcplan.cbom --write-schema
+               python -m pqcplan.cbom --enrich SCANNER_CBOM.json TABLE.csv OUT.json
                python -m pqcplan.cbom FILE.json   (validate and summarise)
 """
 
@@ -237,7 +238,54 @@ def inventory_to_cbom(assets, serial_number=None):
     return doc
 
 
+def enrich_cbom(document, rows):
+    """Add hcbom: properties to components of a CBOM made by any scanner.
+
+    `rows` is a list of dicts: {"bom-ref": ..., "<short property name>": value, ...}
+    (for example read from a CSV filled in by hospital staff). Existing hcbom:
+    properties of the same name are replaced. Returns (new_document, report)
+    where report lists unmatched rows and crypto components that got no row.
+    The input is not modified.
+    """
+    import copy
+    doc = copy.deepcopy(document)
+    by_ref = {r["bom-ref"]: r for r in rows}
+    seen = set()
+    for comp in doc.get("components", []):
+        ref = comp.get("bom-ref")
+        row = by_ref.get(ref)
+        if row is None:
+            continue
+        seen.add(ref)
+        props = [p for p in comp.get("properties", [])
+                 if not (p.get("name", "").startswith(PREFIX)
+                         and p["name"][len(PREFIX):] in row)]
+        for name, value in row.items():
+            if name != "bom-ref" and value not in (None, ""):
+                props.append(_prop(name, value))
+        comp["properties"] = props
+    report = {
+        "unmatched_rows": sorted(set(by_ref) - seen),
+        "crypto_components_without_row": sorted(
+            c.get("bom-ref", c.get("name", "?")) for c in doc.get("components", [])
+            if c.get("type") == "cryptographic-asset" and c.get("bom-ref") not in by_ref),
+    }
+    return doc, report
+
+
 def main(argv):
+    if len(argv) == 4 and argv[0] == "--enrich":
+        import csv
+        with open(argv[1], encoding="utf-8") as f:
+            doc = json.load(f)
+        with open(argv[2], newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        doc, report = enrich_cbom(doc, rows)
+        with open(argv[3], "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=2)
+            f.write("\n")
+        print(json.dumps(report, indent=2))
+        return 0
     if argv[:1] == ["--write-schema"]:
         write_schema()
         print("Wrote", SCHEMA_PATH)

@@ -66,3 +66,38 @@ def test_complexity_range_checked():
     props = properties_dict(load("cbom_hospital_minimal.json")["components"][0])
     props["migration-complexity"] = "11"
     assert any("1-10" in e for e in validate_properties(props))
+
+
+def test_enrich_adds_properties_and_reports_gaps(tmp_path):
+    from pqcplan.cbom import enrich_cbom, main
+    scanner_doc = {  # shaped like output of a CBOM scanner: no hcbom: properties
+        "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
+        "components": [
+            {"type": "cryptographic-asset", "bom-ref": "crypto/protocol/portal",
+             "name": "portal TLS 1.3",
+             "cryptoProperties": {"assetType": "protocol",
+                                  "protocolProperties": {"type": "tls", "version": "1.3"}}},
+            {"type": "cryptographic-asset", "bom-ref": "crypto/protocol/other",
+             "name": "other",
+             "cryptoProperties": {"assetType": "protocol"}},
+        ]}
+    rows = [{"bom-ref": "crypto/protocol/portal", "system-category": "patient_portal",
+             "data-lifetime-years": "10", "harm-weight": "4", "migration-complexity": "3",
+             "vendor-control": "operator"},
+            {"bom-ref": "missing", "system-category": "x"}]
+    doc, report = enrich_cbom(scanner_doc, rows)
+    assert report == {"unmatched_rows": ["missing"],
+                      "crypto_components_without_row": ["crypto/protocol/other"]}
+    assert "properties" not in scanner_doc["components"][0]          # input untouched
+    assets = inventory_from_cbom(doc)
+    assert [a.asset_id for a in assets] == ["crypto/protocol/portal"]
+    assert assets[0].role == "kex"
+    # CLI path
+    src = tmp_path / "in.json"; src.write_text(json.dumps(scanner_doc))
+    table = tmp_path / "t.csv"
+    table.write_text("bom-ref,system-category,data-lifetime-years,harm-weight,"
+                     "migration-complexity,vendor-control\n"
+                     "crypto/protocol/portal,patient_portal,10,4,3,operator\n")
+    out = tmp_path / "out.json"
+    assert main(["--enrich", str(src), str(table), str(out)]) == 0
+    assert len(inventory_from_cbom(json.loads(out.read_text()))) == 1

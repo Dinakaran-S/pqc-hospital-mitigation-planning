@@ -132,6 +132,21 @@ rank_weight = _ranking("rank_weight", lambda p, a: a.weight)
 rank_density = _ranking("rank_density", _density)
 
 
+def mosca_margin(problem, asset):
+    """Mosca-style margin X + Y - Z: data lifetime + migration time - expected
+    arrival. Larger means more urgent (data outlives the safe period)."""
+    mig = migration_option(problem, asset)
+    if mig is None:
+        return float("-inf")
+    action = next(a for a in problem.actions if a.name == mig.action)
+    y = action.delay_years + extra_delay(asset, action, problem.vendor)
+    z = sum(s.probability * s.arrival_year for s in problem.scenarios)
+    return asset.data_lifetime_years + y - z
+
+
+rank_mosca = _ranking("rank_mosca", mosca_margin)
+
+
 def europol_levels(problem, n_levels=5):
     """Ordinal quantum-risk level 1..n_levels from exposure-if-deferred ranks."""
     ordered = sorted(problem.assets, key=lambda a: defer_exposure(problem, a))
@@ -151,6 +166,73 @@ def europol_style(problem, budget, rng):
     level = europol_levels(problem)
     order = sorted(problem.assets, key=lambda a: (-level[a.asset_id], a.complexity))
     return make_plan("europol_style", fill_in_order(problem, order, budget))
+
+
+def _tertile(values):
+    """Return a function mapping a value to 1, 2 or 3 by tertile of `values`."""
+    v = sorted(values)
+    lo, hi = v[len(v) // 3], v[(2 * len(v)) // 3]
+    return lambda x: 1 if x < lo else (2 if x < hi else 3)
+
+
+@register_planner("europol_scored")
+def europol_scored(problem, budget, rng):
+    """Europol (2026) scoring scales, applied to our synthetic assets.
+
+    Quantum Risk Score = round(mean(shelf life, exposure, severity)), each 1-3.
+    Migration Time Score = round(mean(solution availability, execution cost
+    and time, external dependencies)), each 1-3. Shelf-life bands follow the
+    paper (<2y, 2-5y, >5y). The paper's priority matrix is a picture that we
+    could not extract, so we order by risk (high first) then migration time
+    (low first). MAPPINGS FROM OUR FIELDS ARE ASSUMPTIONS: exposure = 3 for
+    key-exchange assets (traffic can be harvested) and 2 for signatures;
+    severity and execution cost use tertiles of weight and complexity;
+    availability and external dependencies are 3 if vendor-blocked, else 1.
+    """
+    sev = _tertile([a.weight for a in problem.assets])
+    exe = _tertile([a.complexity for a in problem.assets])
+
+    def risk(a):
+        shelf = 1 if a.data_lifetime_years < 2 else (2 if a.data_lifetime_years <= 5 else 3)
+        expo = 3 if a.role == "kex" else 2
+        return round((shelf + expo + sev(a.weight)) / 3 + 1e-9)
+
+    def mtime(a):
+        v = 3 if a.vendor_blocked else 1
+        return round((v + exe(a.complexity) + v) / 3 + 1e-9)
+
+    order = sorted(problem.assets, key=lambda a: (-risk(a), mtime(a), a.complexity))
+    return make_plan("europol_scored", fill_in_order(problem, order, budget))
+
+
+# AIVD/CWI/TNO PQC Migration Handbook, 2nd ed. (2024), Figure 2.7:
+# (weakness, impact, effort) -> risk 0..4. Weakness 0 always gives 0.
+_AIVD_RISK = {
+    (1, 1, 1): 1, (1, 1, 2): 1, (1, 1, 3): 1, (1, 2, 1): 1, (1, 2, 2): 1,
+    (1, 2, 3): 1, (1, 3, 1): 1, (1, 3, 2): 2, (1, 3, 3): 2,
+    (2, 1, 1): 1, (2, 1, 2): 1, (2, 1, 3): 2, (2, 2, 1): 2, (2, 2, 2): 2,
+    (2, 2, 3): 3, (2, 3, 1): 3, (2, 3, 2): 4, (2, 3, 3): 4,
+}
+
+
+@register_planner("aivd_handbook")
+def aivd_handbook(problem, budget, rng):
+    """Risk table of the AIVD/CWI/TNO PQC Migration Handbook (Fig. 2.7).
+
+    The table is reproduced from the handbook; the MAPPING of our assets onto
+    its three scores is OUR assumption: weakness 2 for key exchange and 1 for
+    signatures; impact from data lifetime (>10y: 3, >3y: 2, else 1); effort
+    from complexity tertiles (the handbook maps effort to years: up to 2,
+    up to 8, more than 8). Order: handbook risk high first, then effort low.
+    """
+    exe = _tertile([a.complexity for a in problem.assets])
+
+    def parts(a):
+        imp = 3 if a.data_lifetime_years > 10 else (2 if a.data_lifetime_years > 3 else 1)
+        return (2 if a.role == "kex" else 1, imp, exe(a.complexity))
+
+    order = sorted(problem.assets, key=lambda a: (-_AIVD_RISK[parts(a)], parts(a)[2]))
+    return make_plan("aivd_handbook", fill_in_order(problem, order, budget))
 
 
 def cost_of_delay(problem, asset):

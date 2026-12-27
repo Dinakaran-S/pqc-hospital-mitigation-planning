@@ -20,3 +20,5 @@ The `hcbom:` prefix is ours and **not registered** with CycloneDX's property tax
 Files: `schemas/hcbom-properties.schema.json` (JSON Schema for the name-to-value mapping, generated from `pqcplan/cbom.py` and tested to match), `examples/cbom_hospital_minimal.json` (a TLS protocol asset and a signature asset), `examples/cbom_hospital_synthetic.json` (12 synthetic assets). Both examples validate against the official CycloneDX bom-1.6 JSON schema (checked 2026-12-27 against the schema in the CycloneDX specification repository).
 
 Adapter: `pqcplan.cbom.inventory_from_cbom(doc)` returns assets for the planner; `inventory_to_cbom(assets)` exports. `python -m pqcplan.cbom FILE.json` validates a file. One component is one "crypto usage point" that can be mitigated as a unit; the survey's per-endpoint TLS data could be mapped the same way (not done).
+
+Enrichment: scanners such as those listed in `docs/resources.md` produce CBOMs without these properties. `python -m pqcplan.cbom --enrich SCANNER_CBOM.json TABLE.csv OUT.json` adds them from a CSV with a `bom-ref` column plus the short property names above, and prints the rows and components that did not match.
