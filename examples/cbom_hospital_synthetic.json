@@ -1,0 +1,507 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "hcbom:synthetic",
+        "value": "true"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A000",
+      "name": "A000 lab_interface",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "lab_interface"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "18.0"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "1.01"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "vendor-blocked"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "7.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A001",
+      "name": "A001 internal_pki",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "internal_pki"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "sig"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "11.7"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "2.82"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "0.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A002",
+      "name": "A002 patient_portal",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "patient_portal"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "8.8"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "3.73"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "6.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A003",
+      "name": "A003 internal_pki",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "internal_pki"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "sig"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "9.7"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "5.07"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "0.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A004",
+      "name": "A004 imaging_modality",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "imaging_modality"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "19.5"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "3.27"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "10.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A005",
+      "name": "A005 bedside_device",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "bedside_device"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "7.5"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "1.64"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "3"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "vendor-blocked"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "2.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A006",
+      "name": "A006 billing_payments",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "billing_payments"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "5.8"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "7.0"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "3"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "5.8"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A007",
+      "name": "A007 bedside_device",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "bedside_device"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "6.9"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "0.96"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "vendor-blocked"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "2.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A008",
+      "name": "A008 lab_interface",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "lab_interface"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "23.0"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "2.58"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "7.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A009",
+      "name": "A009 ehr_core",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "ehr_core"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "26.0"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "22.64"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "7"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "10.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A010",
+      "name": "A010 backup_replica",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "backup_replica"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "29.7"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "7.77"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "2"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "10.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "A011",
+      "name": "A011 lab_interface",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "lab_interface"
+        },
+        {
+          "name": "hcbom:crypto-role",
+          "value": "kex"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "25.8"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "3.91"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "3"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "vendor-blocked"
+        },
+        {
+          "name": "hcbom:retention-floor-years",
+          "value": "7.0"
+        }
+      ]
+    }
+  ]
+}

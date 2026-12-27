@@ -1,0 +1,13 @@
+method,n,mean_relative_exposure,mean_regret_vs_best
+opt_no_retention,120,0.3221,0.0
+optimizer,120,0.3221,0.0
+greedy_action,120,0.3226,0.0005
+migrate_only_optimal,120,0.5576,0.2354
+rank_density,120,0.559,0.2369
+cost_of_delay,120,0.5685,0.2464
+europol_style,120,0.5792,0.2571
+rank_risk,120,0.5796,0.2575
+rank_weight,120,0.6181,0.296
+rank_lifetime,120,0.6431,0.3209
+random_migrate,120,0.7447,0.4226
+defer_all,120,1.0,0.6779

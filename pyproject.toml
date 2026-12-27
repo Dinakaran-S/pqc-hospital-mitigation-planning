@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqcplan"
+version = "0.2.0"
+description = "Action-aware post-quantum mitigation planning benchmark for hospital cryptographic inventories"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8"]
+dev = ["pytest>=8", "jsonschema>=4"]
+
+[tool.setuptools]
+packages = ["pqcplan"]

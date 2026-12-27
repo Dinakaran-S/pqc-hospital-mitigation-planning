@@ -1,0 +1,124 @@
+import itertools
+
+import numpy as np
+
+import pqcplan
+from pqcplan import PLANNER_REGISTRY, VendorPolicy, generate_inventory, make_problem, register_planner
+from pqcplan.model import full_migration_cost
+from pqcplan.planners import (
+    defer_choices, europol_levels, make_plan, migrate_only_optimal, optimizer,
+    run_planners, solve_exact,
+)
+
+RNG = lambda: np.random.default_rng(0)
+
+
+def brute_force(options, budget):
+    best = float("inf")
+    for combo in itertools.product(*options.values()):
+        if sum(o.cost for o in combo) <= budget:
+            best = min(best, sum(o.exposure for o in combo))
+    return best
+
+
+def test_solver_matches_brute_force_both_vendor_modes():
+    for vendor in (VendorPolicy("blocked"), VendorPolicy("delayed", 3.0)):
+        for seed in range(3):
+            assets = generate_inventory(5, seed=seed, vendor_blocked_share=0.4)
+            problem = make_problem(assets, vendor=vendor)
+            full = full_migration_cost(assets)
+            for frac in (0.0, 0.2, 0.5, 1.0):
+                budget = int(frac * full)
+                picks = solve_exact(problem.options, budget)
+                assert abs(sum(o.exposure for o in picks.values())
+                           - brute_force(problem.options, budget)) < 1e-6
+
+
+def test_zero_budget_means_defer_everything():
+    problem = make_problem(generate_inventory(30, seed=2))
+    plan = optimizer(problem, 0, RNG())
+    assert set(plan.choices.values()) == {"defer"}
+
+
+def test_more_budget_never_hurts():
+    assets = generate_inventory(40, seed=7)
+    problem = make_problem(assets)
+    full = full_migration_cost(assets)
+    values = [optimizer(problem, int(f * full), RNG()).exposure for f in (0.05, 0.1, 0.3, 0.6, 1.0)]
+    assert all(a >= b - 1e-9 for a, b in zip(values, values[1:]))
+
+
+def test_optimizer_dominates_every_planner_and_budgets_hold():
+    for vendor in (VendorPolicy("blocked"), VendorPolicy("delayed")):
+        for seed in range(4):
+            assets = generate_inventory(50, seed=seed)
+            problem = make_problem(assets, vendor=vendor)
+            budget = int(0.2 * full_migration_cost(assets))
+            plans = run_planners(problem, budget, RNG())
+            opt = next(p for p in plans if p.method == "optimizer").exposure
+            for p in plans:
+                assert p.cost <= budget
+                assert opt <= p.exposure + 1e-9, p.method
+
+
+def test_migrate_only_optimal_beats_all_migrate_only_heuristics():
+    for seed in range(4):
+        assets = generate_inventory(50, seed=seed)
+        problem = make_problem(assets)
+        budget = int(0.3 * full_migration_cost(assets))
+        best = migrate_only_optimal(problem, budget, RNG()).exposure
+        for name in ("rank_risk", "rank_lifetime", "rank_weight", "rank_density",
+                     "europol_style", "cost_of_delay", "random_migrate"):
+            plan = PLANNER_REGISTRY[name](problem, budget, RNG())
+            assert set(plan.choices.values()) <= {"defer", "migrate", "migrate_sig"}
+            assert best <= plan.exposure + 1e-9, name
+
+
+def test_blocked_assets_never_get_vendor_actions_in_blocked_mode():
+    assets = generate_inventory(60, seed=4, vendor_blocked_share=0.5)
+    problem = make_problem(assets)
+    budget = int(0.5 * full_migration_cost(assets))
+    blocked = {a.asset_id for a in assets if a.vendor_blocked}
+    for p in run_planners(problem, budget, RNG()):
+        for asset_id in blocked:
+            assert p.choices[asset_id] not in ("migrate", "migrate_sig", "hybridize")
+
+
+def test_europol_levels_span_one_to_five():
+    problem = make_problem(generate_inventory(60, seed=1))
+    levels = set(europol_levels(problem).values())
+    assert levels == {1, 2, 3, 4, 5}
+
+
+def test_delayed_mode_lets_baselines_migrate_blocked_assets():
+    assets = generate_inventory(60, seed=4, vendor_blocked_share=0.5)
+    problem = make_problem(assets, vendor=VendorPolicy("delayed"))
+    blocked = {a.asset_id for a in assets if a.vendor_blocked}
+    plan = PLANNER_REGISTRY["rank_risk"](problem, 10**9, RNG())
+    assert any(plan.choices[b] in ("migrate", "migrate_sig") for b in blocked)
+
+
+def test_plugin_planner_registers_and_runs():
+    name = "test_plugin_defer"
+
+    @register_planner(name)
+    def plugin(problem, budget, rng):
+        return make_plan(name, defer_choices(problem.options))
+
+    try:
+        problem = make_problem(generate_inventory(10, seed=0))
+        plan = run_planners(problem, 100, RNG(), [name])[0]
+        assert plan.cost == 0
+    finally:
+        del PLANNER_REGISTRY[name]
+
+
+def test_plugin_action_changes_optimum():
+    from dataclasses import replace
+    assets = generate_inventory(20, seed=0)
+    base_actions = tuple(pqcplan.ACTION_REGISTRY.values())
+    cheap = replace(pqcplan.ACTION_REGISTRY["compensate"], name="cheap_comp", cost_factor=0.01)
+    budget = int(0.1 * full_migration_cost(assets))
+    before = optimizer(make_problem(assets, base_actions), budget, RNG()).exposure
+    after = optimizer(make_problem(assets, base_actions + (cheap,)), budget, RNG()).exposure
+    assert after < before

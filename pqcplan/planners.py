@@ -1,0 +1,237 @@
+"""Planners: baselines and the action-aware optimizer.
+
+Every planner has the signature planner(problem, budget, rng) -> Plan and is
+registered in PLANNER_REGISTRY.
+
+Baselines that only migrate are "ranking-based". The Europol-style and
+cost-of-delay planners are INSPIRED BY published prioritisation ideas; they
+are not reproductions of any specific tool or report (see docs/baselines.md).
+"""
+
+from dataclasses import dataclass, replace
+
+import numpy as np
+
+from .model import expected_exposure, extra_delay
+from .registry import register_planner
+
+MIGRATE_ACTIONS = ("migrate", "migrate_sig")
+
+
+@dataclass
+class Plan:
+    method: str
+    choices: dict      # asset_id -> action name
+    cost: int
+    exposure: float
+
+
+def make_plan(method, picks):
+    """picks: {asset_id: Option}"""
+    return Plan(
+        method=method,
+        choices={a: o.action for a, o in picks.items()},
+        cost=sum(o.cost for o in picks.values()),
+        exposure=sum(o.exposure for o in picks.values()),
+    )
+
+
+def defer_choices(options):
+    return {a: opts[0] for a, opts in options.items()}
+
+
+def find_option(opts, names):
+    for o in opts:
+        if o.action in names:
+            return o
+    return None
+
+
+def migration_option(problem, asset):
+    return find_option(problem.options[asset.asset_id], MIGRATE_ACTIONS)
+
+
+def restrict(options, allowed):
+    """Keep only options whose action is in `allowed` (defer always kept)."""
+    return {
+        a: [o for o in opts if o.action == "defer" or o.action in allowed]
+        for a, opts in options.items()
+    }
+
+
+def solve_exact(options, budget):
+    """Exact multiple-choice knapsack by DP over integer cost units."""
+    budget = int(budget)
+    ids = list(options)
+    dp = np.zeros(budget + 1)
+    back = []
+    for a in ids:
+        new = np.full(budget + 1, np.inf)
+        pick = np.zeros(budget + 1, dtype=int)
+        for j, o in enumerate(options[a]):
+            if o.cost > budget:
+                continue
+            cand = np.full(budget + 1, np.inf)
+            cand[o.cost:] = dp[:budget + 1 - o.cost] + o.exposure
+            better = cand < new
+            new[better] = cand[better]
+            pick[better] = j
+        dp = new
+        back.append(pick)
+    picks = {}
+    c = budget
+    for a, pick in zip(reversed(ids), reversed(back)):
+        o = options[a][pick[c]]
+        picks[a] = o
+        c -= o.cost
+    return {a: picks[a] for a in ids}
+
+
+def fill_in_order(problem, order, budget):
+    """Migrate assets in the given order while budget allows (skip others)."""
+    picks = defer_choices(problem.options)
+    spent = 0
+    for asset in order:
+        mig = migration_option(problem, asset)
+        if mig is None or spent + mig.cost > budget:
+            continue
+        picks[asset.asset_id] = mig
+        spent += mig.cost
+    return picks
+
+
+def defer_exposure(problem, asset):
+    return problem.options[asset.asset_id][0].exposure
+
+
+@register_planner("defer_all")
+def defer_all(problem, budget, rng):
+    return make_plan("defer_all", defer_choices(problem.options))
+
+
+def _ranking(name, key):
+    def planner(problem, budget, rng):
+        order = sorted(problem.assets, key=lambda a: key(problem, a), reverse=True)
+        return make_plan(name, fill_in_order(problem, order, budget))
+    register_planner(name)(planner)
+    return planner
+
+
+def _density(problem, asset):
+    mig = migration_option(problem, asset)
+    if mig is None:
+        return -1.0
+    return (defer_exposure(problem, asset) - mig.exposure) / mig.cost
+
+
+rank_risk = _ranking("rank_risk", defer_exposure)
+rank_lifetime = _ranking(
+    "rank_lifetime",
+    lambda p, a: a.data_lifetime_years if a.role == "kex" else 0.0)
+rank_weight = _ranking("rank_weight", lambda p, a: a.weight)
+rank_density = _ranking("rank_density", _density)
+
+
+def europol_levels(problem, n_levels=5):
+    """Ordinal quantum-risk level 1..n_levels from exposure-if-deferred ranks."""
+    ordered = sorted(problem.assets, key=lambda a: defer_exposure(problem, a))
+    n = len(ordered)
+    return {a.asset_id: 1 + min(n_levels - 1, int(n_levels * i / n))
+            for i, a in enumerate(ordered)}
+
+
+@register_planner("europol_style")
+def europol_style(problem, budget, rng):
+    """Ordinal risk level (high first) then shortest migration time first.
+
+    Inspired by the idea of prioritising use cases by quantum risk and
+    migration time. The 5-level scale and the use of complexity as migration
+    time are OUR assumptions, not taken from the Europol material.
+    """
+    level = europol_levels(problem)
+    order = sorted(problem.assets, key=lambda a: (-level[a.asset_id], a.complexity))
+    return make_plan("europol_style", fill_in_order(problem, order, budget))
+
+
+def cost_of_delay(problem, asset):
+    """Extra expected exposure caused by finishing migration one year later."""
+    mig = migration_option(problem, asset)
+    if mig is None:
+        return -1.0
+    action = next(a for a in problem.actions if a.name == mig.action)
+    d = extra_delay(asset, action, problem.vendor)
+    now = expected_exposure(asset, action, problem.scenarios, problem.horizon, d)
+    later = expected_exposure(asset, action, problem.scenarios, problem.horizon, d + 1.0)
+    return later - now
+
+
+@register_planner("cost_of_delay")
+def cost_of_delay_smith(problem, budget, rng):
+    """Smith's rule (weighted shortest processing time): order by
+    cost-of-delay rate divided by migration effort (complexity), then fill
+    the budget. Smith's rule is exact for sequencing a single team with
+    linear delay costs; here it is a heuristic ordering."""
+    def key(a):
+        return cost_of_delay(problem, a) / a.complexity
+    order = sorted(problem.assets, key=key, reverse=True)
+    return make_plan("cost_of_delay", fill_in_order(problem, order, budget))
+
+
+@register_planner("random_migrate")
+def random_migrate(problem, budget, rng):
+    order = list(problem.assets)
+    rng.shuffle(order)
+    return make_plan("random_migrate", fill_in_order(problem, order, budget))
+
+
+@register_planner("migrate_only_optimal")
+def migrate_only_optimal(problem, budget, rng):
+    """Best possible plan if migration were the only action (exact)."""
+    options = restrict(problem.options, MIGRATE_ACTIONS)
+    return make_plan("migrate_only_optimal", solve_exact(options, budget))
+
+
+@register_planner("opt_no_retention")
+def opt_no_retention(problem, budget, rng):
+    """Exact optimum without the retention-reduction actions (ablation)."""
+    allowed = {o.action for opts in problem.options.values() for o in opts}
+    allowed -= {"retain", "retain_purge"}
+    return make_plan("opt_no_retention", solve_exact(restrict(problem.options, allowed), budget))
+
+
+@register_planner("greedy_action")
+def greedy_action(problem, budget, rng):
+    """Action-aware greedy: repeatedly take the best exposure-per-cost upgrade."""
+    options = problem.options
+    picks = defer_choices(options)
+    spent = 0
+    while True:
+        best = None
+        for a, opts in options.items():
+            cur = picks[a]
+            for o in opts:
+                extra = o.cost - cur.cost
+                gain = cur.exposure - o.exposure
+                if gain <= 1e-12 or spent + extra > budget:
+                    continue
+                score = gain / extra if extra > 0 else float("inf")
+                if best is None or score > best[0]:
+                    best = (score, a, o, extra)
+        if best is None:
+            break
+        _, a, o, extra = best
+        picks[a] = o
+        spent += extra
+    return make_plan("greedy_action", picks)
+
+
+@register_planner("optimizer")
+def optimizer(problem, budget, rng):
+    """Action-aware exact optimizer (all registered actions)."""
+    return make_plan("optimizer", solve_exact(problem.options, budget))
+
+
+def run_planners(problem, budget, rng, names=None):
+    from .registry import PLANNER_REGISTRY
+    names = list(names) if names else list(PLANNER_REGISTRY)
+    return [PLANNER_REGISTRY[n](problem, budget, rng) for n in names]

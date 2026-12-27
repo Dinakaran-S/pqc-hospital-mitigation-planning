@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/hcbom-properties.schema.json",
+  "title": "Healthcare property set (hcbom:) for CycloneDX CBOM components",
+  "description": "Validates the mapping from short property name (without the 'hcbom:' prefix) to string value, built from a component's `properties` array.",
+  "type": "object",
+  "properties": {
+    "system-category": {
+      "type": "string",
+      "description": "Kind of hospital system, e.g. ehr_core, pacs_archive, imaging_modality."
+    },
+    "crypto-role": {
+      "type": "string",
+      "description": "kex = confidentiality via key exchange; sig = authenticity via signatures. Derived from cryptoProperties when absent.",
+      "enum": [
+        "kex",
+        "sig"
+      ]
+    },
+    "data-lifetime-years": {
+      "type": "string",
+      "description": "Years the data protected by this asset stays sensitive.",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "harm-weight": {
+      "type": "string",
+      "description": "Relative harm if exposed (unitless, > 0); calibrate per organisation.",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "migration-complexity": {
+      "type": "string",
+      "description": "Relative effort to change this asset, integer 1-10.",
+      "pattern": "^[0-9]+$"
+    },
+    "vendor-control": {
+      "type": "string",
+      "description": "Whether the operator can change the cryptography or the vendor controls it.",
+      "enum": [
+        "operator",
+        "vendor-blocked"
+      ]
+    },
+    "vendor-delay-years": {
+      "type": "string",
+      "description": "Extra years before a vendor-controlled change could be available.",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "retention-floor-years": {
+      "type": "string",
+      "description": "Shortest the data lifetime can be reduced to (e.g. legal retention).",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "contains-phi": {
+      "type": "string",
+      "description": "Whether protected health information is involved.",
+      "pattern": "^(true|false)$"
+    },
+    "regulatory-regime": {
+      "type": "string",
+      "description": "Free text, e.g. HIPAA, GDPR."
+    }
+  },
+  "required": [
+    "system-category",
+    "data-lifetime-years",
+    "harm-weight",
+    "migration-complexity",
+    "vendor-control"
+  ],
+  "additionalProperties": false
+}

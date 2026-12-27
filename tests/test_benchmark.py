@@ -1,0 +1,51 @@
+from pqcplan.benchmark import GRID, SEEDS, score_planners, summarise_scores
+from pqcplan.grounding import hybrid_extra_bytes, load_benchmark
+from pqcplan.model import SCENARIO_SETS
+from pqcplan.planners import defer_choices, make_plan
+from pqcplan.score import main as score_main
+
+# Global Risk Institute 2024 executive summary: P(CRQC within 10 years) is
+# about 19% (pessimistic reading) to 34% (optimistic reading).
+GRI_10Y_RANGE = (0.19, 0.34)
+
+
+def test_central_scenarios_consistent_with_gri_ten_year_range():
+    p10 = sum(s.probability for s in SCENARIO_SETS["central-v1"] if s.arrival_year <= 10)
+    assert GRI_10Y_RANGE[0] <= p10 <= GRI_10Y_RANGE[1]
+
+
+def test_benchmark_is_fixed():
+    assert len(SEEDS) == 20 and len(GRID) == 6
+
+
+def test_scores_rank_optimizer_first_and_defer_last():
+    summary = summarise_scores(score_planners())
+    assert summary[0]["method"] in ("optimizer", "opt_no_retention")
+    assert summary[-1]["method"] == "defer_all"
+    by = {r["method"]: r for r in summary}
+    assert by["optimizer"]["mean_regret_vs_best"] == 0.0
+    assert by["migrate_only_optimal"]["mean_relative_exposure"] <= \
+        by["rank_risk"]["mean_relative_exposure"]
+
+
+def test_external_planner_is_scored():
+    def my_planner(problem, budget, rng):
+        return make_plan("x", defer_choices(problem.options))
+
+    rows = score_planners(planner_names=["defer_all"], extra_planners={"mine": my_planner})
+    assert {r["method"] for r in rows} == {"defer_all", "mine"}
+    assert all(r["relative_exposure"] == 1.0 for r in rows)
+
+
+def test_score_cli_runs(tmp_path, capsys):
+    out = tmp_path / "scores.csv"
+    score_main(["--out", str(out)])
+    assert out.exists() and "pqcplan-bench-v1" in capsys.readouterr().out
+
+
+def test_mlkem_grounding_loads():
+    stats = load_benchmark()
+    assert set(stats) == {"ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"}
+    assert stats["ML-KEM-768"]["public_key_bytes"] == 1184
+    assert hybrid_extra_bytes(stats["ML-KEM-768"]) == 1184 + 1088
+    assert stats["ML-KEM-512"]["handshake_us"] < stats["ML-KEM-1024"]["handshake_us"]

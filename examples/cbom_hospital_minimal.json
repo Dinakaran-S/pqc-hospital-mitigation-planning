@@ -1,0 +1,87 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/portal-tls",
+      "name": "Patient portal TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "patient_portal"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "10"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "3"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "operator"
+        },
+        {
+          "name": "hcbom:contains-phi",
+          "value": "true"
+        },
+        {
+          "name": "hcbom:regulatory-regime",
+          "value": "HIPAA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/pacs-rsa-sig",
+      "name": "PACS vendor firmware signature (RSA-3072, example)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "3072"
+        }
+      },
+      "properties": [
+        {
+          "name": "hcbom:system-category",
+          "value": "firmware_signing"
+        },
+        {
+          "name": "hcbom:data-lifetime-years",
+          "value": "15"
+        },
+        {
+          "name": "hcbom:harm-weight",
+          "value": "4"
+        },
+        {
+          "name": "hcbom:migration-complexity",
+          "value": "5"
+        },
+        {
+          "name": "hcbom:vendor-control",
+          "value": "vendor-blocked"
+        },
+        {
+          "name": "hcbom:vendor-delay-years",
+          "value": "5"
+        }
+      ]
+    }
+  ]
+}
