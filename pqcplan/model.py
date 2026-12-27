@@ -114,6 +114,14 @@ SCENARIO_SETS = {
     ),
     # Short-horizon sensitivity set (assumption, not a forecast): quantum
     # arrival in 5 / 7 / 9 years, same probabilities as the central set.
+    # Calibrated to the 2025 Quantum Threat Timeline range for 10 years (28%-49%,
+    # as reported by Baradziej 2026 and Shaw 2026; the primary 2025 report was
+    # not read): P(<=10y) = 0.38, P(<=15y) = 0.65 (Shaw quotes 51%-70%).
+    "gri2025-v1": (
+        Scenario("early", 8.0, 0.38),
+        Scenario("central", 15.0, 0.27),
+        Scenario("late", 25.0, 0.35),
+    ),
     "short-v1": (
         Scenario("early", 5.0, 0.25),
         Scenario("central", 7.0, 0.50),

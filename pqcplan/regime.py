@@ -206,3 +206,29 @@ def gateway_sensitivity(seeds=SEEDS[:10], costs=(20, 40, 80, 160, 320),
                      "gain_from_shared_actions": round(float(np.mean(noshare) - np.mean(opt)), 4),
                      "lead": round(float(np.mean(mig) - np.mean(opt)), 4)})
     return rows
+
+
+HARVEST_WORLDS = {
+    "assumed": None,
+    "breach-heavy": {"wan": 0.20, "at_rest": 0.30, "backup": 0.15},
+    "wan-only": {"at_rest": 0.0, "backup": 0.0, "lan": 0.0},
+}
+
+
+def harvest_sensitivity(seeds=SEEDS[:10], fanout=10, budget_fraction=0.25, blocked_share=0.30,
+                        sim_runs=300):
+    """Independent-simulator score of the shared-action planners when the harvest
+    channel probabilities change. 'breach-heavy' makes stolen at-rest data (which
+    a gateway does not protect) far likelier, as public breach statistics suggest
+    (see docs/evidence_check.md). Rows: mean relative exposure over seeds."""
+    acc = {}
+    for seed in seeds:
+        assets, problem, sp = _build(seed, fanout, blocked_share)
+        budget = int(budget_fraction * full_migration_cost(assets))
+        plans = {n: f(sp, budget).choices for n, f in SHARED_PLANNERS.items()}
+        for world, hp in HARVEST_WORLDS.items():
+            res = evaluate_plans(assets, plans, runs=sim_runs, seed=seed, harvest_prob=hp)
+            for n, r in res.items():
+                acc.setdefault((world, n), []).append(r["rel"])
+    return [{"harvest_world": w, "method": n, "n_seeds": len(v),
+             "sim_rel_exposure": round(float(np.mean(v)), 4)} for (w, n), v in acc.items()]

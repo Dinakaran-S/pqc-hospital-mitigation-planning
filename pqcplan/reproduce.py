@@ -7,7 +7,7 @@ Writes to results/:
   scenario_sets.csv                                  central vs short-horizon arrival sets
   ablation.csv, breakeven.csv, paired_stats.csv      robustness of the headline result
   fanout.csv, fanout_summary.csv                     shared actions: ranking vs shared-aware planners, planner and independent simulator
-  lattice.csv, regime_map.csv, gateway_sensitivity.csv  regret decomposition, where ranking fails, gateway assumptions
+  lattice.csv, regime_map.csv, gateway_sensitivity.csv, harvest_sensitivity.csv  regret decomposition, where ranking fails, gateway and harvest-channel assumptions
   funding_split.csv, action_sets.csv                 model v2 experiments (phased budget, combined actions)
   action_usage.csv                                   optimizer action mix by budget
   fig_<experiment>.png                               sweep figures
@@ -33,8 +33,8 @@ from .benchmark import (
 )
 from .analysis import ablation_experiment, breakeven_experiment, paired_stats
 from .cbom import inventory_to_cbom
-from .regime import (fanout_experiment, gateway_sensitivity, lattice_experiment,
-                     regime_map, summarise_fanout)
+from .regime import (fanout_experiment, gateway_sensitivity, harvest_sensitivity,
+                     lattice_experiment, regime_map, summarise_fanout)
 from .grounding import hybrid_extra_bytes, load_benchmark, slowdown_table
 from .inventory import GENERATOR_VERSION, generate_inventory, write_inventory_csv
 from .provenance import PARAMETERS
@@ -94,6 +94,7 @@ def main():
     write_csv(RESULTS / "lattice.csv", lattice_experiment())
     write_csv(RESULTS / "regime_map.csv", regime_map())
     write_csv(RESULTS / "gateway_sensitivity.csv", gateway_sensitivity())
+    write_csv(RESULTS / "harvest_sensitivity.csv", harvest_sensitivity())
     write_csv(RESULTS / "benchmark_scores.csv", summarise_scores(score_planners()))
 
     try:

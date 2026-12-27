@@ -1,0 +1,16 @@
+harvest_world,method,n_seeds,sim_rel_exposure
+assumed,rank_risk,10,0.6979
+assumed,migrate_only,10,0.6649
+assumed,rank_risk_gateway,10,0.6582
+assumed,group_greedy,10,0.4117
+assumed,shared_optimizer,10,0.2719
+breach-heavy,rank_risk,10,0.689
+breach-heavy,migrate_only,10,0.674
+breach-heavy,rank_risk_gateway,10,0.6768
+breach-heavy,group_greedy,10,0.6132
+breach-heavy,shared_optimizer,10,0.5134
+wan-only,rank_risk,10,0.7088
+wan-only,migrate_only,10,0.6703
+wan-only,rank_risk_gateway,10,0.6629
+wan-only,group_greedy,10,0.3559
+wan-only,shared_optimizer,10,0.179

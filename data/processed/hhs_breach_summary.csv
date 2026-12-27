@@ -1,0 +1,17 @@
+group,breaches,share_of_breaches,individuals,share_of_individuals
+ALL (n breaches),690,1.0,204519513,1.0
+type: Hacking/ITIncident,635,0.92,201436624,0.985
+type: UnauthorizedAccess/Disclosure,48,0.07,3053468,0.015
+type: Theft,5,0.007,12026,0.0
+type: ImproperDisposal,2,0.003,17395,0.0
+location contains: Network Server,531,0.77,202830646,0.992
+location contains: Email,136,0.197,1936069,0.009
+location contains: Electronic Medical Record,21,0.03,185407,0.001
+location contains: Paper/Films,7,0.01,36524,0.0
+location contains: Laptop,7,0.01,354222,0.002
+location contains: Desktop Computer,10,0.014,165850,0.001
+location contains: Other,36,0.052,11484107,0.056
+entity: HealthcareProvider,523,0.758,54130133,0.265
+entity: BusinessAssociate,131,0.19,120992758,0.592
+entity: HealthPlan,36,0.052,29396622,0.144
+business associate involved (flag Yes),151,0.219,121409817,0.594

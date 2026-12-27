@@ -221,7 +221,7 @@ def action_set_experiment(seeds=SEEDS, budget_fraction=0.25, modes=VENDOR_MODES)
 
 
 def scenario_set_experiment(seeds=SEEDS, budget_fractions=(0.10, 0.25, 0.50),
-                            modes=VENDOR_MODES, sets=("central-v1", "short-v1")):
+                            modes=VENDOR_MODES, sets=("central-v1", "gri2025-v1", "short-v1")):
     """Every planner under the central and the short-horizon arrival sets.
 
     Rows: mean relative exposure over seeds, per (scenario set, vendor mode,

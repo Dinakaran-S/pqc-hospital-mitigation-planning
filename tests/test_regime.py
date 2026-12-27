@@ -32,3 +32,13 @@ def test_regime_map_shapes():
     rows = regime_map(seeds=(0,), fanouts=(1, 10), blocked=(0.0, 0.3))
     assert len(rows) == 4
     assert all(r["mean_regret_of_ranking"] >= -1e-9 for r in rows)
+
+
+def test_harvest_sensitivity_shared_aware_advantage_shrinks_when_breaches_dominate():
+    from pqcplan.regime import harvest_sensitivity
+    rows = harvest_sensitivity(seeds=(0, 1), sim_runs=100)
+    v = {(r["harvest_world"], r["method"]): r["sim_rel_exposure"] for r in rows}
+    gap = {w: v[(w, "migrate_only")] - v[(w, "shared_optimizer")]
+           for w in ("assumed", "breach-heavy", "wan-only")}
+    assert all(g > 0 for g in gap.values())            # still ahead in every world
+    assert gap["breach-heavy"] < gap["assumed"] < gap["wan-only"]

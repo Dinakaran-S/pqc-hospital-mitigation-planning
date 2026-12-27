@@ -17,14 +17,22 @@ Param = namedtuple("Param", "name value status ref note")
 
 PARAMETERS = [
     Param("scenario arrival years (8, 15, 25)", "8/15/25 yr", "assumption", "",
-          "Consistency check only: implies P(CRQC within 10 yr) = 0.25, inside the "
-          "19%-34% range in the GRI 2024 executive summary (below)."),
+          "Consistency check only: central-v1 implies P(CRQC within 10 yr) = 0.25, inside "
+          "the 2019 range (12%-27%) and the 2024 range (19%-34%) but BELOW the 2025 range "
+          "(28%-49%). The set gri2025-v1 (0.38/0.27/0.35) is calibrated to the 2025 range."),
     Param("scenario probabilities (0.25/0.5/0.25)", "", "assumption", "", ""),
-    Param("GRI 10-year probability range", "19% to 34%", "source-checked",
-          "Mosca & Piani, Quantum Threat Timeline Report 2024 (Global Risk Institute, "
-          "Dec 2024), executive summary",
-          "Expert opinion (32 experts); optimistic reading ~34%, pessimistic ~19% for a "
-          "'disruptive' threat. 15/20/30-year values not read (chart only)."),
+    Param("Quantum Threat Timeline 2019: P(10 years)", "12% to 27%", "source-checked",
+          "Mosca & Piani, Quantum Threat Timeline Report (Global Risk Institute, 2019 "
+          "edition, 22 experts), Table 1 and appendix",
+          "Computed from Table 1 with the report's own pessimistic and optimistic "
+          "assignments. 15 years: 26.5% to 51.5%; 20 years: 52% to 79%."),
+    Param("Quantum Threat Timeline 2024: P(10 years)", "19% to 34%", "unverified",
+          "Reported by Baradziej, Frontiers in Quantum Science and Technology 2026 "
+          "(frqst.2026.1918786)",
+          "Secondary source; the 2024 report itself was not read here."),
+    Param("Quantum Threat Timeline 2025: P(10 years)", "28% to 49%", "unverified",
+          "Reported by Baradziej 2026 and Shaw arXiv:2610.09029 (which also quotes 51%-70% "
+          "within 15 years)", "Secondary sources; the 2025 report itself was not read here."),
     Param("NIST IR 8547 transition dates", "deprecate after 2030, disallow after 2035",
           "source-checked", "NIST IR 8547, Transition to Post-Quantum Cryptography "
           "Standards (approved 2026-10-21 per NIST page)",

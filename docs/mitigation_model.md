@@ -59,7 +59,7 @@ Actions are independent per asset; no dependencies or shared vendors; phased bud
 
 ## Short-horizon arrival sensitivity (`scenario_sets.csv`)
 
-`short-v1` sets quantum arrival at 5, 7 and 9 years (probabilities .25/.5/.25). It is an assumed stress case, not a forecast; the central set stays `central-v1`. At 25% budget and 30% vendor-affected assets the optimizer's residual exposure moves from 0.276 to 0.284 (blocked) and from 0.252 to 0.266 (delayed). Baseline ranking is unchanged, and `cost_of_delay` loses most (0.581 to 0.644 blocked). Synthetic data, assumed parameters. Full table: `results/scenario_sets.csv`.
+`gri2025-v1` (arrival 8/15/25 years, probabilities 0.38/0.27/0.35) is calibrated to the 28% to 49% ten-year range reported for the 2025 expert survey; the optimizer's 25%-budget, 30%-blocked exposure is 0.2761 against 0.2759 for `central-v1`, so the choice of central set does not drive the result. `short-v1` sets quantum arrival at 5, 7 and 9 years (probabilities .25/.5/.25). It is an assumed stress case, not a forecast; the central set stays `central-v1`. At 25% budget and 30% vendor-affected assets the optimizer's residual exposure moves from 0.276 to 0.284 (blocked) and from 0.252 to 0.266 (delayed). Baseline ranking is unchanged, and `cost_of_delay` loses most (0.581 to 0.644 blocked). Synthetic data, assumed parameters. Full table: `results/scenario_sets.csv`.
 
 ## How robust is the headline result? (`ablation.csv`, `breakeven.csv`, `paired_stats.csv`)
 

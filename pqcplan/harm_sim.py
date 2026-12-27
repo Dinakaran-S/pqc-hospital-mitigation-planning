@@ -66,7 +66,7 @@ def _effects(name):
     return ACTION_EFFECTS[key]
 
 
-def draw_world(runs, seed, arrival="continuous", delayed_vendor=True):
+def draw_world(runs, seed, arrival="continuous", delayed_vendor=True, harvest_prob=None):
     """Common random draws shared by every plan evaluated with the same seed."""
     rng = np.random.default_rng(seed)
     if arrival == "continuous":
@@ -82,6 +82,7 @@ def draw_world(runs, seed, arrival="continuous", delayed_vendor=True):
                  for n in ACTION_EFFECTS},
         "seed": seed,
         "runs": runs,
+        "harvest": {**HARVEST_PROB, **(harvest_prob or {})},
     }
 
 
@@ -103,7 +104,7 @@ def _asset_loss(asset, action, world, index):
 
     rng = np.random.default_rng([world["seed"], index])
     harvested = rng.random((runs, COHORTS, len(CHANNELS))) < np.array(
-        [HARVEST_PROB[c] for c in CHANNELS])
+        [world["harvest"][c] for c in CHANNELS])
     shares = np.array(CHANNEL_SHARES.get(asset.category, CHANNEL_SHARES["default"]))
     cohort = np.arange(COHORTS)[None, :]
     base_life = float(asset.data_lifetime_years)
@@ -129,17 +130,19 @@ def cvar(x, alpha=0.95):
 
 
 def evaluate_plans(assets, plans, runs=1000, seed=0, arrival="continuous",
-                   delayed_vendor=True, eps=0.05):
+                   delayed_vendor=True, eps=0.05, harvest_prob=None):
     """Evaluate several plans on common random draws.
 
     plans: {name: choices} where choices maps asset_id -> action name.
+    harvest_prob: optional {channel: probability} overriding HARVEST_PROB, for
+    robustness checks (e.g. a breach-dominated world).
     A vendor-dependent action on a blocked asset is only valid when
     delayed_vendor is True; otherwise it has no effect (treated as defer).
     Returns {name: {mean, rel, cvar95, stability}} where rel = mean / mean(defer)
     and stability = share of runs where the plan is within eps of the best plan
     in that run.
     """
-    world = draw_world(runs, seed, arrival, delayed_vendor)
+    world = draw_world(runs, seed, arrival, delayed_vendor, harvest_prob)
     totals = {n: np.zeros(runs) for n in plans}
     defer = np.zeros(runs)
     for idx, asset in enumerate(assets):
