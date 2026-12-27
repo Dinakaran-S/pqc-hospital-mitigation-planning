@@ -1,0 +1,7 @@
+{
+  "actions": {
+    "hybridize": {"cost_factor": 0.35, "effectiveness": 0.9, "delay_years": 2.5,
+                  "provenance": "EXAMPLE VALUES ONLY: replace with elicited values"}
+  },
+  "vendor": {"mode": "delayed", "delay_years": 3}
+}

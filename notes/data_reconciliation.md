@@ -2,6 +2,10 @@
 
 **Checked against:** `data/raw/*.json` (parsed directly), `src/clean_inventory.py`, `data/processed/sites.csv`.
 
+## Decision (author, 2026-12-27): report both AIIMS endpoints
+
+`www.aiims.edu` stays the primary hospital endpoint in `sites.csv`; the exam portal `www.aiimsexams.ac.in` is reported as a supplementary row in `data/processed/sites_supplementary.csv` (`src/supplementary_sites.py`). The "stale" wording below means the Day 2 note and `tls_survey.csv` do not say which scan they describe.
+
 ## Verdict
 
 `data/processed/sites.csv`, the README and `notes/inventory_validation.md` agree with the raw scans. `notes/day2_observations.md` and `data/tls_survey.csv` are out of date.

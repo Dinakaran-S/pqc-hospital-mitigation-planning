@@ -129,6 +129,8 @@ python -m pqcplan.reproduce
 python -m pqcplan.score
 ```
 
+Use real values instead of assumptions with `python -m pqcplan.params FILE` (see `docs/parameter_elicitation.md`).
+
 See `docs/mitigation_model.md`, `docs/baselines.md` and `docs/cbom_healthcare_property_set.md`. Parameter provenance is in `results/parameters.md`.
 
 ### Step 6: Run automated tests

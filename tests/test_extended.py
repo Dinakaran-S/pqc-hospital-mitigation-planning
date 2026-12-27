@@ -48,3 +48,28 @@ def test_joint_phased_beats_myopic_and_respects_tranches():
     for k in (0, 1):
         spent = sum(o.cost for a, o in picks.items() if o.cost and phase_of[(a, o.action)] == k)
         assert spent <= b
+
+
+def test_param_overrides_apply_and_validate():
+    import pytest
+    from pqcplan.params import ParamError, apply_overrides
+    actions, scen, vendor = apply_overrides({
+        "actions": {"hybridize": {"cost_factor": 0.2, "provenance": "test"}},
+        "vendor": {"mode": "delayed", "delay_years": 2}})
+    h = next(a for a in actions if a.name == "hybridize")
+    assert (h.cost_factor, h.provenance, vendor.mode) == (0.2, "test", "delayed")
+    assert pqcplan.ACTION_REGISTRY["hybridize"].cost_factor == 0.4   # registry untouched
+    for bad in ({"actions": {"nope": {}}},
+                {"actions": {"hybridize": {"effectiveness": 1.5}}},
+                {"actions": {"hybridize": {"color": 1}}},
+                {"scenarios": [{"name": "a", "arrival_year": 5, "probability": 0.5}]}):
+        with pytest.raises(ParamError):
+            apply_overrides(bad)
+
+
+def test_params_cli_runs(capsys):
+    from pathlib import Path
+    from pqcplan.params import main
+    path = Path(__file__).resolve().parent.parent / "examples" / "parameter_overrides.json"
+    assert main([str(path)]) == 0
+    assert "CUSTOM PARAMETERS" in capsys.readouterr().out
