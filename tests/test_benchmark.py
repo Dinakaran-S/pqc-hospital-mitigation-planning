@@ -56,7 +56,7 @@ def test_external_planner_is_scored():
 def test_score_cli_runs(tmp_path, capsys):
     out = tmp_path / "scores.csv"
     score_main(["--out", str(out)])
-    assert out.exists() and "pqcplan-bench-v1" in capsys.readouterr().out
+    assert out.exists() and "pqcplan-bench-v2" in capsys.readouterr().out
 
 
 def test_mlkem_grounding_loads():

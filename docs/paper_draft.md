@@ -1,5 +1,7 @@
 # Draft: Methods and Experiments (working text, not final)
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 Status: every number comes from `results/` and is on **synthetic** inventories with **assumed** parameters. Citations marked [verify] must be checked against `docs/literature.md` first. Replace assumptions with sourced values before submission.
 
 ## 3. Problem and model

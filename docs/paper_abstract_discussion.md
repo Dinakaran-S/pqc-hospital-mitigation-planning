@@ -1,5 +1,7 @@
 # Draft: Abstract, Discussion and Conclusion (working text, not final)
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 Status: first draft. Numbers come from `results/` (synthetic inventories, assumed parameters, 20 seeds of 60 assets, benchmark `pqcplan-bench-v1`). Items marked **[verify]** need checking against `docs/literature.md`. No novelty claim is made.
 
 ## Abstract (about 200 words)

@@ -1,5 +1,7 @@
 # Draft: Introduction and Related Work (working text, not final)
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 Status: first draft. Every cited work is listed in `docs/literature.md` with its verification status. Items marked **[verify]** were not fully read or have an uncertain date, venue or detail and must be checked before submission. No novelty claim is made beyond the narrow statement in Section 1.3, which the author must test with a fuller literature search. All results referred to are on synthetic inventories with assumed parameters.
 
 ## 1. Introduction

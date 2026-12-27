@@ -82,15 +82,15 @@ independently. The mean is the same under both; the tail is not.
 | q | Plan | Mean exposure | Worst 5% (CVaR95), one event per zone |
 |---|---|---|---|
 | 0 | Shared optimum / menu without shared / migrate-only | 0.398 / 0.523 / 0.635 | same |
-| 0.25 | Shared optimum, ignoring failure | 0.489 | **0.676** |
-| 0.25 | Shared optimum, expecting failure | 0.484 | 0.635 |
+| 0.25 | Shared optimum, ignoring failure | 0.488 | **0.675** |
+| 0.25 | Shared optimum, expecting failure | 0.483 | 0.634 |
 | 0.25 | Menu without shared actions | 0.523 | 0.523 |
 | 0.5 | Shared optimum, ignoring failure | **0.580** | 0.754 |
 | 0.5 | Shared optimum, expecting failure | 0.523 | 0.529 |
 
 **Negative results.** At a 25% chance of failure, the mean lead of the shared
 plan over no-shared falls from 0.125 to 0.034, and its worst-5% outcome is
-**worse** than not buying a gateway (0.676 against 0.523). At 50% the shared
+**worse** than not buying a gateway (0.675 against 0.523). At 50% the shared
 plan ignoring failure is worse than no gateway even on average. A planner that
 expects failure retreats to the no-shared plan. With independent per-asset
 failures the tail is much milder (0.556 at q = 0.25), so the **correlation**

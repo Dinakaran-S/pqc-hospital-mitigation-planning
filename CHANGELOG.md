@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-27)
+
+- Model correction (Phase 1): harvest window "before_arrival" and in-transit/at-rest separation are now the default (`ModelOptions`); `LEGACY_OPTIONS` reproduces the earlier numbers. The optimizer's lead over migrate-only falls from 0.29 to 0.108. Benchmark renamed `pqcplan-bench-v2`; v1 scores are not comparable.
+- Stress tests (Phase 2): global sensitivity, shared-gateway sensitivity, correlated gateway failure, Shapley decomposition (`pqcplan/phase2.py`).
+- Fairness and solvers (Phase 3): menu-equipped ranking baselines labelled as our adaptation (`pqcplan/fairness.py`), MILP status and gap, joint greedy scheduler, brute-force solver tests (`tests/test_solvers.py`). The `optimizer_wins_share` column was removed.
+- Paper (Phase 4): `docs/paper.md`, `docs/assumptions.md`; `docs/manuscript.md` is superseded.
+- Release (Phase 5): LICENSE and CITATION names, pinned `requirements-pqcplan.txt`, CI workflow, `python -m pqcplan.reproduce` now regenerates every table, figure and page, benchmark card `docs/benchmark.md`, planner count and complexity range corrected.
+
 ## 0.3.0 (2026-12-27)
 
 - Shared (group) actions: gateways and segments with a fixed cost (`pqcplan/shared.py`), a group-aware greedy planner, a "ranking plus gateway" baseline and an exact solver for disjoint groups. The master record's two constructed examples are unit tests.

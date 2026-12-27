@@ -1,8 +1,14 @@
-"""Open benchmark "pqcplan-bench-v1" and the sensitivity experiments.
+"""Open benchmark "pqcplan-bench-v2" and the sensitivity experiments.
 
-Benchmark v1 is fully fixed: inventory generator version, 20 seeds, 60
-assets, scenario set "central-v1", the action set registered at import, and
-the config grid below. A planner's score is its mean relative exposure
+Benchmark v2 is fully fixed: inventory generator version, 20 seeds, 60
+assets (key-exchange and signature categories; complexity 2 to 7), scenario
+set "central-v1", the action set registered at import, the model options
+(harvest window "before_arrival", in-transit and at-rest separated), and the
+config grid below: 6 cells = 3 budgets (10%, 25%, 50% of the cost of migrating
+everything) x 2 vendor readings (blocked, delayed), 30% vendor-affected, each
+run on all 20 seeds, so 120 (cell, seed) runs per planner. v1 used the earlier
+model (all 30 cohorts counted, whole-asset effectiveness); its scores are not
+comparable. A planner's score is its mean relative exposure
 (exposure / exposure if nothing is done), averaged over the grid; lower is
 better. Regret is the gap to the exact action-aware optimizer.
 
@@ -24,7 +30,7 @@ from .model import (
 from .registry import default_actions
 from .planners import run_planners
 
-BENCH_ID = "pqcplan-bench-v1"
+BENCH_ID = "pqcplan-bench-v2"
 N_ASSETS = 60
 SEEDS = tuple(range(20))
 SCENARIO_SET = "central-v1"

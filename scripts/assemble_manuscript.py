@@ -38,7 +38,7 @@ def main():
             if l.startswith("| ") and not l.startswith("| Ref") and not l.startswith("|---")][:40]
 
     out = ["# Action-Aware Post-Quantum Mitigation Planning for Hospital Cryptographic Inventories", "",
-           "> **DRAFT, assembled from `docs/paper_*.md` by `scripts/assemble_manuscript.py`. Not for submission.** "
+           "> **SUPERSEDED: the current draft is `docs/paper.md`. This file is assembled from older sections and quotes pre-correction numbers. Do not cite it.** "
            "All results are on synthetic inventories with assumed parameters. Items marked [verify] are unchecked. "
            "Author names, affiliations, venue template and a formatted reference list are still to be added.", "",
            "## Abstract", "", body_of(disc, "## Abstract"), "",

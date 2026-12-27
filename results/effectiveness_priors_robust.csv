@@ -1,10 +1,10 @@
 eval_prior,plan,mean_rel_exposure,worst_decile
-optimistic (0.8-1.2x),migrate_only,0.5857,0.6347
-optimistic (0.8-1.2x),optimizer_assumed,0.2969,0.3817
-optimistic (0.8-1.2x),optimizer_robust,0.3198,0.3832
-pessimistic (0.1-0.8x),migrate_only,0.5857,0.6347
-pessimistic (0.1-0.8x),optimizer_assumed,0.6799,0.8425
-pessimistic (0.1-0.8x),optimizer_robust,0.608,0.7422
-wide (0.3-1.2x),migrate_only,0.5857,0.6347
-wide (0.3-1.2x),optimizer_assumed,0.471,0.6771
-wide (0.3-1.2x),optimizer_robust,0.4507,0.6006
+optimistic (0.8-1.2x),migrate_only,0.6552,0.7172
+optimistic (0.8-1.2x),optimizer_assumed,0.5432,0.5943
+optimistic (0.8-1.2x),optimizer_robust,0.5519,0.6038
+pessimistic (0.1-0.8x),migrate_only,0.6552,0.7172
+pessimistic (0.1-0.8x),optimizer_assumed,0.6819,0.7443
+pessimistic (0.1-0.8x),optimizer_robust,0.6533,0.7129
+wide (0.3-1.2x),migrate_only,0.6552,0.7172
+wide (0.3-1.2x),optimizer_assumed,0.6066,0.6774
+wide (0.3-1.2x),optimizer_robust,0.5978,0.6636

@@ -71,7 +71,7 @@ Mean relative exposure, 25% budget (`results/phase4_main_table.csv`, `results/ph
 | Risk ranking + menu (our adaptation, density) | 0.574 | 0.582 |
 | Best adapted baseline (`rank_density+menu_density`) | 0.553 | 0.554 |
 
-Lead of the optimizer over the best migrate-only plan: 0.097, 0.108, 0.083 at 10%, 25%, 50% budgets (blocked); 0.097, 0.104, 0.069 (delayed). Ranking baselines with migration only are 0.004 to 0.034 worse than the best migrate-only plan at 25%. Giving them the menu closes 20 to 68% of their gap to the migrate-only optimum, but the best adapted baseline stays 0.035 behind the optimizer, and `+menu_best` is often worse than migrate only (a negative result about that adaptation). Exact solving adds 0.0007 over the greedy action-aware rule. In a Shapley decomposition (menu, shared actions, exact solving; total gain 0.25 over the weakest configuration) exact solving contributes 0.043, almost all against one weak author-written heuristic; against reasonable heuristics it adds under 0.002.
+Lead of the optimizer over the best migrate-only plan: 0.097, 0.108, 0.083 at 10%, 25%, 50% budgets (blocked); 0.097, 0.104, 0.069 (delayed). The risk and cost-of-delay rankings (migration only) are 0.009 to 0.034 worse than the best migrate-only plan at 25%; the weakest published-score baselines are worse still (`aivd_handbook` 0.733 blocked). Giving them the menu closes 20 to 68% of their gap to the migrate-only optimum, but the best adapted baseline stays 0.035 behind the optimizer, and `+menu_best` is often worse than migrate only (a negative result about that adaptation). Exact solving adds 0.0007 over the greedy action-aware rule. In a Shapley decomposition (menu, shared actions, exact solving; total gain 0.25 over the weakest configuration) exact solving contributes 0.043, almost all against one weak author-written heuristic; against reasonable heuristics it adds under 0.002.
 
 **Reading.** In this model, most of the lead over ranking baselines comes from the menu. Ordering and exact solving matter much less.
 
@@ -82,7 +82,7 @@ Lead over the best migrate-only plan as the assumed effectiveness of non-migrati
 | Scale | 0.25 | 0.5 | 0.75 | 1.0 |
 |---|---:|---:|---:|---:|
 | Main configuration | 0.016 | 0.028 | 0.056 | 0.108 |
-| Whole-asset credit (earlier model) | 0.082 | 0.092 | 0.154 | 0.302 |
+| Before arrival, whole-asset credit | 0.082 | 0.092 | 0.154 | 0.302 |
 | All 30 years, separated | 0.005 | 0.015 | 0.045 | 0.098 |
 
 When 19 inputs are varied jointly (2,000 Latin-hypercube draws, a new inventory each; ranges are our assumptions, deliberately wide), the lead is at least 0.02 in 73% of draws (a second sample: 73%) and at least 0.05 in 43%. With compensate and hybridize both at 0.5 times assumed effectiveness or less it is at least 0.02 in 38% of draws (median 0.014); with both at 0.9 times or more, in 92%. It is 80% under the blocked reading and 67% under the delayed one. The strongest inputs are the in-transit share (Spearman +0.36, an unmeasured assumption), compensate effectiveness (+0.36), retention factor (-0.23) and action costs (about -0.2). Inventory structure and signature weight matter little (under 0.03).
@@ -91,9 +91,9 @@ When 19 inputs are varied jointly (2,000 Latin-hypercube draws, a new inventory 
 
 ### 5.3 Shared gateway sensitivity
 
-With shared gateway and segment actions (`results/phase2_shared_*.csv`, 400 draws over gateway price, effectiveness, group fan-out and breach-channel mix), the shared optimizer's extra lead over the menu without shared actions has median 0.020; it is at least 0.02 in 50% of draws, at least 0.05 in 36%, and below 0.005 in 43%. It correlates with gateway price at -0.71 and gateway effectiveness at +0.52. In the base setting the shared optimum leaves 0.398, against 0.523 for the menu without shared actions and 0.635 for migrate only.
+With shared gateway and segment actions (`results/phase2_shared_*.csv`, 400 draws over gateway price 10 to 400, gateway effectiveness 0.3 to 1.0, zone size 4 to 20, budget, blocked share and compensate effectiveness), the shared optimizer's extra lead over the menu without shared actions has median 0.020; it is at least 0.02 in 50% of draws, at least 0.05 in 36%, and below 0.005 in 43%. It correlates with gateway price at -0.71 and gateway effectiveness at +0.52. In the base setting the shared optimum leaves 0.398, against 0.523 for the menu without shared actions and 0.635 for migrate only.
 
-**Correlated failure.** If each group's gateway can fail with probability *q* (one event per zone, 10 seeds), the naive shared plan at q = 0.25 has mean 0.489 and CVaR95 0.676, so its tail is worse than having no gateway (0.523). At q = 0.5 it is worse than none even on average (0.580). A failure-aware plan reaches 0.484 and 0.635 at q = 0.25 and retreats to the menu plan at q = 0.5. Independent per-asset failures give milder tails (CVaR 0.556 at q = 0.25).
+**Correlated failure.** If each group's gateway can fail with probability *q* (one event per zone, 10 seeds), the naive shared plan at q = 0.25 has mean 0.488 and CVaR95 0.675, so its tail is worse than having no gateway (0.523). At q = 0.5 it is worse than none even on average (0.580). A failure-aware plan reaches 0.483 and 0.634 at q = 0.25 and retreats to the menu plan at q = 0.5. Independent per-asset failures give milder tails (CVaR 0.556 at q = 0.25).
 
 **Reading.** The modelled gain of shared controls is decided by prices and effectiveness we have not measured, and the gain can reverse if the shared control is a single point of failure.
 
@@ -122,7 +122,7 @@ Retention reduction was a design hypothesis; it is chosen rarely and changes res
 
 ## 8. Conclusion
 
-In a synthetic, assumption-driven model, allowing mitigation actions beyond migration lowers modelled exposure, but the advantage over a migrate-only plan is modest at the assumed effectiveness (0.108), roughly halves at half that effectiveness, is material in about three joint draws in four, and depends on unmeasured effectiveness and in-transit shares. Most of the lead over ranking baselines comes from the menu, not from ordering or exact solving. Shared controls add a conditional gain that can reverse under correlated failure. The next steps that would most strengthen the work need real evidence: elicited or measured control effectiveness, a real CBOM from a healthcare setting, and real prices and failure rates for shared controls.
+In a synthetic, assumption-driven model, allowing mitigation actions beyond migration lowers modelled exposure, but the advantage over a migrate-only plan is modest at the assumed effectiveness (0.108), falls to 0.028 at half that effectiveness, is material in about three joint draws in four, and depends on unmeasured effectiveness and in-transit shares. Most of the lead over ranking baselines comes from the menu, not from ordering or exact solving. Shared controls add a conditional gain that can reverse under correlated failure. The next steps that would most strengthen the work need real evidence: elicited or measured control effectiveness, a real CBOM from a healthcare setting, and real prices and failure rates for shared controls.
 
 ## Appendix A. Time-indexed planning and the Lee comparison (secondary)
 

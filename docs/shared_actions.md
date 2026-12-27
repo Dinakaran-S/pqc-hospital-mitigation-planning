@@ -1,5 +1,7 @@
 # Shared actions, the independent simulator and where ranking fails
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 This page covers the part of the master record's design that the first build lacked: gateways and segments that one purchase makes available to a whole group of assets, an evaluator that does not share code with the optimizer, and the experiments that ask when per-asset ranking stops being good enough. **Everything runs on synthetic inventories with assumed parameters.**
 
 ## Shared actions (`pqcplan/shared.py`)

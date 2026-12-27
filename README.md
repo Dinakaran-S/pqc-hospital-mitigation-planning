@@ -2,7 +2,7 @@
 
 **The primary purpose of this project is the action-aware planning system.** Most post-quantum prioritization methods rank assets and migrate them in order. A hospital cannot always do that: some assets are controlled by vendors and cannot migrate in time, and some of the cheapest protection comes from steps that are not migration at all (a gateway in front of a whole network zone, a compensating control, shorter data retention). This project treats mitigation as **choosing an action for every asset under a budget and vendor constraints**, solves that choice exactly, and evaluates it against ranking-based plans on a reproducible, open benchmark.
 
-**Live pages:** [results](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/) · [interactive explorer](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/explorer.html) · [manuscript draft](docs/manuscript.md)
+**Live pages:** [results](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/) · [interactive explorer](https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/explorer.html) · [paper draft](docs/paper.md)
 
 > **Read this first.** The planner and benchmark run on **synthetic** hospital inventories with **assumed** parameters. Every result is conditional on those assumptions and says nothing about any real hospital. The TLS survey further down is real but small (10 public endpoints, two of them hospitals). The paper is a working draft; no claim of novelty is made. See [`docs/literature.md`](docs/literature.md) for related work and verification status.
 
@@ -15,26 +15,28 @@ For each asset the planner picks one action: do nothing, compensate, reduce rete
 | What can be chosen? | Eight per-asset actions plus gateway and segment shared actions (`pqcplan/model.py`, `pqcplan/shared.py`) |
 | How is exposure measured? | Expected exposure over quantum-arrival scenarios (planner), and independently by a Monte Carlo harm simulator with harvest channels and CVaR95 (`pqcplan/harm_sim.py`) |
 | How is the best plan found? | Exact multiple-choice knapsack, extended to fixed-charge shared actions for disjoint groups (`pqcplan/planners.py`, `pqcplan/shared.py`) |
-| What is it compared with? | 17 single-action planners including QARS, Europol 2026 and AIVD handbook scoring, a cost-of-delay planner, a migrate-only optimum, plus group-aware greedy and a "ranking plus gateway" rule |
+| What is it compared with? | 17 registered planners: 3 action-aware (exact optimizer, greedy rule, optimizer without retention), the migrate-only optimum, 11 migrate-only rankings (including our mappings of QARS, Europol 2026, AIVD handbook and Shaw cost-of-delay), a do-nothing and a random reference; plus group-aware greedy and a "ranking plus gateway" rule for shared actions. Menu-equipped versions of the rankings are our adaptations (`pqcplan/fairness.py`) |
 | Where does ranking fail? | Fan-out sweep, regret decomposition, regime map, gateway sensitivity (`docs/shared_actions.md`) |
 | Can I plug in my own? | Yes: `@register_planner`, `register_action`, parameter overrides, a seeded benchmark and `python -m pqcplan.score` |
 
-## Headline results (synthetic data, assumed parameters)
+## Headline results (synthetic data, assumed parameters, conditional on them)
 
-* At a 25% budget with 30% of assets vendor-affected, the action-aware optimizer leaves about 0.28 of the do-nothing exposure, against 0.57 to 0.69 for ranking and migrate-only plans. The gain comes mainly from allowing actions other than migration, not from better ordering or exact solving, and it shrinks if those actions are much less effective than assumed ([`docs/mitigation_model.md`](docs/mitigation_model.md)).
-* With shared gateways (zones of 10 assets), the shared-aware optimum leaves about 0.12, group-aware greedy 0.26, and ranking 0.59. On the independent simulator the same plans score 0.27, 0.41 and 0.70: the planner is optimistic because the simulator knows a gateway does not protect stolen at-rest data, but the ordering of methods is unchanged.
-* **This depends on assumed gateway cost and effectiveness.** If the gateway costs 8 times the assumed price, or protects only 30%, shared actions add nothing in these runs. Real quotes and expert-elicited values are the main missing input. Details and caveats: [`docs/shared_actions.md`](docs/shared_actions.md).
-* **Timing does not undo the lead.** With the budget arriving over six yearly tranches the optimizer's exposure rises from 0.28 to 0.31 but stays far below ranked migrate-only plans (0.61); choosing start years jointly with actions adds only a few percent ([`docs/timeline.md`](docs/timeline.md)).
-* **Head-to-head with Lee's time-indexed planner** (run on his own synthetic inventories): his plans are the only ones that respect staffing, window, RTO and precedence limits, so ours are not deployable schedules under his model. On our simulator and on his metric the two answer different questions, so this is not a claim to beat his planner ([`docs/lee_head_to_head.md`](docs/lee_head_to_head.md)).
-* **How to read these.** The ranking baselines can only migrate, so the headline gap is mostly a difference in menu, not in solver. The exact optimizer is scored on its own model, so its wins are expected. The independent simulator reuses the planner's action parameters. After an independent review these limits are written out in [`docs/mitigation_model.md`](docs/mitigation_model.md), [`docs/shared_actions.md`](docs/shared_actions.md) and [`docs/lee_head_to_head.md`](docs/lee_head_to_head.md).
-* **The lead depends on how well the non-migration actions really work.** With effectiveness drawn from priors, the optimizer's plan keeps a large lead when those actions work as assumed or somewhat worse, but loses to migrate-only at roughly half the assumed effectiveness; planning under the prior softens the loss ([`docs/effectiveness_priors.md`](docs/effectiveness_priors.md)).
+Main configuration (traffic recorded before quantum arrival only; in-transit and at-rest exposure separated), 25% budget, 30% of assets vendor-affected, 20 inventories of 60 assets. Details and intervals: [`docs/paper.md`](docs/paper.md), [`docs/assumptions.md`](docs/assumptions.md).
+
+* **Base comparison.** The action-aware optimizer leaves 0.52 of the do-nothing exposure, against 0.63 for the best migrate-only plan and 0.64 to 0.73 for the published-score rankings (blocked reading; delayed is similar). The lead over migrate-only is 0.108 (95% bootstrap over inventories 0.101 to 0.116). An earlier version of the model credited whole-asset effectiveness and post-arrival traffic and reported a lead of 0.29; that was an error and is corrected ([`docs/phase1_results.md`](docs/phase1_results.md)).
+* **Most of the lead over rankings is the menu, not the solver.** Rankings given the same menu (our adaptation, not the published methods) close 20 to 68% of their gap; the best remaining gap to the optimizer is 0.035. Exact solving adds 0.0007 over a greedy action-aware rule ([`docs/phase3_results.md`](docs/phase3_results.md)). Win counts against baselines are not used as evidence: an exact solver cannot lose on its own model.
+* **The lead depends on how well non-migration actions work.** It falls to 0.028 at half the assumed effectiveness and 0.016 at a quarter. With 19 inputs varied together (2,000 draws) it is at least 0.02 in 73% of draws, and in 38% when compensate and hybridize both work at half the assumed level or less. It declines gradually; there is no sharp threshold. The in-transit share, which we assumed, matters as much as any action parameter ([`docs/phase2_results.md`](docs/phase2_results.md)).
+* **Shared gateways are a conditional benefit.** With zones of 10 assets the shared-aware optimum leaves 0.38, group-aware greedy 0.45, ranking 0.65 (independent simulator: 0.40, 0.54, 0.76). Over 400 draws the gateway's extra lead is at least 0.02 in 50% of draws and below 0.005 in 43%, and it is decided by the gateway's price and effectiveness, which are unmeasured. If a gateway can fail, a naive shared plan can be worse than no gateway ([`docs/phase2_results.md`](docs/phase2_results.md), [`docs/shared_actions.md`](docs/shared_actions.md)).
+* **Timing (secondary).** With a yearly cap on starts, optimize-then-schedule loses to ranking only if the scheduler is greedy; with an optimal scheduler it does not, and choosing action and start year jointly still helps ([`docs/phase3_results.md`](docs/phase3_results.md)).
+* **Lee's time-indexed planner.** His plans are the only executable schedules in that comparison, the comparison is not like-for-like, and it was run before the model correction. It is not a claim to beat his planner ([`docs/lee_head_to_head.md`](docs/lee_head_to_head.md)).
+* **Limits.** The independent simulator shares action delays, effectiveness values and the transit-share assumption with the planner. All parameters are assumptions and none has been measured or elicited; the main missing inputs are control effectiveness, the in-transit share, and gateway prices and failure rates.
 
 ## What is here
 
 | Part | What it gives you |
 |---|---|
 | `pqcplan/` | **The action-aware system:** exposure model, action and planner registries, exact optimizer, shared actions, independent harm simulator, experiments, phased budgets, vendor readings |
-| Benchmark `pqcplan-bench-v1` | Seeded synthetic inventory generator (golden-hash test), sensitivity sweeps, short-horizon arrival set, one command to reproduce everything |
+| Benchmark `pqcplan-bench-v2` ([`docs/benchmark.md`](docs/benchmark.md)) | Seeded synthetic inventory generator (golden-hash test), sensitivity sweeps, short-horizon arrival set, one command to reproduce everything |
 | CBOM adapter | A healthcare property set (`hcbom:`) for CycloneDX CBOM, a JSON Schema, and `python -m pqcplan.cbom --enrich` |
 | Pages | Static results page and an in-browser explorer (JavaScript port, tested against Python) |
 | `elicitation/` | Questionnaire, invitation draft and a script that turns expert answers into parameter overrides |
@@ -44,12 +46,12 @@ For each asset the planner picks one action: do nothing, compensate, reduce rete
 ## Quick start
 
 ```powershell
-pip install -r requirements-pqcplan.txt
+pip install -r requirements-pqcplan.txt   # pinned versions
+pip install -e .
 python -m pytest -q                 # all tests
 python -m pqcplan.score             # compare planners on the benchmark
-python -m pqcplan.reproduce         # regenerate results/ (CSVs, figures, manifest)
-python scripts/build_site.py        # rebuild docs/index.html
-python scripts/build_explorer.py    # rebuild docs/explorer.html
+python -m pqcplan.reproduce         # ONE command: every CSV, figure, the explorer and results page (about 12 min)
+python -m pqcplan.reproduce --core-only   # benchmark tables and figures only
 ```
 
 ## Add your own planner or action
@@ -74,6 +76,8 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 
 ## Documentation
 
+- [`docs/paper.md`](docs/paper.md): the current paper draft; [`docs/assumptions.md`](docs/assumptions.md): every assumption in one table; [`docs/benchmark.md`](docs/benchmark.md): benchmark card
+- [`docs/phase1_results.md`](docs/phase1_results.md), [`phase2`](docs/phase2_results.md), [`phase3`](docs/phase3_results.md): model correction, stress tests, fairness and solver checks
 - [`docs/mitigation_model.md`](docs/mitigation_model.md): the model, actions and results
 - [`docs/shared_actions.md`](docs/shared_actions.md): gateways and segments, the independent simulator, where ranking fails
 - [`docs/timeline.md`](docs/timeline.md): phased budgets and start years
@@ -82,7 +86,7 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 - [`docs/cbom_healthcare_property_set.md`](docs/cbom_healthcare_property_set.md): the CBOM property set
 - [`docs/literature.md`](docs/literature.md), [`docs/prior_art.csv`](docs/prior_art.csv), [`docs/resources.md`](docs/resources.md): sources, with verification status
 - [`docs/review_protocol.md`](docs/review_protocol.md): scoping-review protocol (draft)
-- [`docs/manuscript.md`](docs/manuscript.md): assembled paper draft
+- `docs/manuscript.md`: superseded earlier draft, kept for history (quotes the pre-correction numbers)
 
 ## Repository structure
 
@@ -96,6 +100,7 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 ├── docs/           # documentation, results page, explorer, manuscript drafts
 ├── scripts/        # page and manuscript builders
 ├── tests/
+├── .github/        # CI (tests on Linux and Windows; reproduce check)
 ├── src/            # original survey and ML-KEM benchmark scripts
 ├── data/           # raw SSLyze JSON and processed CSVs
 └── notes/          # research and data-reconciliation notes
@@ -111,14 +116,14 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 
 - Replace assumed parameters with expert-elicited or measured values (kit in `elicitation/`).
 - Validate on at least one real CBOM from a healthcare setting.
-- Build a time-indexed model (bridge with a gateway until the vendor patch arrives) and a faithful PQC Planner reimplementation.
-- Compare with timing-based planners (for example Lee's `open_pqc_transition_planner`) on a shared benchmark.
+- A faithful PQC Planner and QARS reimplementation (our baselines are mappings, not reproductions).
+- Re-run the Lee comparison in the corrected model and on a shared benchmark.
 - Register the `hcbom:` property prefix with the CycloneDX community.
 - Complete the literature search and format the manuscript for a venue.
 
 ## Technology
 
-Python 3.14, NumPy, optional matplotlib, pytest; SSLyze 7.0.1 and Cryptography 51.0.1 for the survey; liboqs for the ML-KEM benchmark.
+Python 3.12 or newer (results produced on 3.13), NumPy; SciPy for the time-indexed MILP and the phase 2 and 3 analyses; optional matplotlib; pytest; SSLyze 7.0.1 and Cryptography 51.0.1 for the survey; liboqs for the ML-KEM benchmark.
 
 ## Supporting evidence: exploratory TLS and certificate survey
 

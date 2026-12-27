@@ -1,5 +1,7 @@
 # Head-to-head with Lee's open_pqc_transition_planner
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 Run on 2026-12-27 with the user's permission. Lee's repository (MIT) is not a
 dependency; `pqcplan/lee_adapter.py` needs a local checkout plus numpy, scipy,
 pandas and jsonschema. Results: `results/lee_head_to_head.csv`.

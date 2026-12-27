@@ -1,5 +1,7 @@
 # Does the lead survive uncertain action parameters?
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 `pqcplan/priors.py`, reproduced by `scripts/run_priors.py` and
 `scripts/run_priors_robust.py`. Results: `results/effectiveness_priors_summary.csv`
 and `results/effectiveness_priors_robust.csv`.

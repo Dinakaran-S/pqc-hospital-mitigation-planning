@@ -123,7 +123,9 @@ def solve_shared_exact(sp, budget):
             raise ValueError("solve_shared_exact needs disjoint groups")
         seen |= ids
         members[gid] = ids
-    parts = [(gid, {a: sp.options[a] for a in ids}) for gid, ids in members.items()]
+    # sorted: set order depends on PYTHONHASHSEED and would change which of several
+    # equal-cost optima the dynamic programme returns
+    parts = [(gid, {a: sp.options[a] for a in sorted(ids)}) for gid, ids in members.items()]
     rest = {a: o for a, o in sp.options.items() if a not in seen}
     if rest:
         parts.append((None, rest))

@@ -254,7 +254,7 @@ def shared_sensitivity(n=300, seed=0, n_assets=60):
         mig = sum(o.exposure for o in solve_exact(restrict(problem.options, MIGRATE_ACTIONS), budget).values())
         rows.append({**{k: round(v, 4) if isinstance(v, float) else v for k, v in p.items()},
                      "migrate_only": round(mig / defer, 4), "menu_no_shared": round(menu / defer, 4),
-                     "with_shared": round(shared / defer, 4), "shared_lead": round((menu - shared) / defer, 4)})
+                     "with_shared": round(shared / defer, 4), "shared_lead": round((menu - shared) / defer, 4) + 0.0})   # + 0.0 turns -0.0 into 0.0
     return rows
 
 
@@ -275,7 +275,7 @@ def _plan_failure_stats(sp, plan, q, correlated, rng, draws=2000):
     fails on its own. Same mean either way; the tails differ."""
     defer = {a: o[0].exposure for a, o in sp.options.items()}
     total_defer = sum(defer.values())
-    via_assets = {a: act.split(":")[1] if ":" in act else None for a, act in plan.choices.items()
+    via_assets = {a: act.split(":")[1] if ":" in act else None for a, act in sorted(plan.choices.items())
                   if act.startswith("via:")}
     base = 0.0
     per_asset = {}

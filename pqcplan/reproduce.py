@@ -3,7 +3,7 @@
 Writes to results/:
   inventory_bench_seed0.csv, cbom_bench_seed0.json   one benchmark inventory
   sweeps.csv, sweeps_summary.csv                     sensitivity sweeps
-  benchmark_scores.csv                               pqcplan-bench-v1 scores
+  benchmark_scores.csv                               pqcplan-bench-v2 scores
   scenario_sets.csv                                  central vs short-horizon arrival sets
   ablation.csv, breakeven.csv, paired_stats.csv      robustness of the headline result
   fanout.csv, fanout_summary.csv                     shared actions: ranking vs shared-aware planners, planner and independent simulator
@@ -14,12 +14,23 @@ Writes to results/:
   parameters.md                                      parameter provenance
   manifest.json                                      versions, seeds, SHA-256 of outputs
 
+Then runs the experiment scripts in scripts/ (phase 1 to 4 analyses, time-indexed
+planning, effectiveness priors), rebuilds docs/explorer.html and docs/index.html,
+and records SHA-256 of every output in results/manifest.json. Use --core-only to
+skip those steps. The Lee head-to-head needs an external checkout of his repository
+and is NOT regenerated; its CSV is an archived result from the earlier model.
+
 Everything is seeded; reruns with the pinned versions in
 requirements-pqcplan.txt give identical CSVs.
+
+    python -m pqcplan.reproduce [--core-only]
 """
 
+import argparse
 import hashlib
 import json
+import subprocess
+import os
 import platform
 import sys
 from importlib import metadata
@@ -42,6 +53,26 @@ from .score import write_csv
 
 BASE = Path(__file__).resolve().parent.parent
 RESULTS = BASE / "results"
+
+# (script, needs scipy)
+STEPS = [
+    ("run_phase1.py", False), ("run_phase2.py", True), ("run_phase3.py", True),
+    ("run_phase4.py", False), ("run_timeline.py", True), ("run_timeline_cap.py", True),
+    ("run_priors.py", False), ("run_priors_robust.py", False),
+    ("build_explorer.py", False), ("build_site.py", False),
+]
+
+
+def run_scripts():
+    """Run the experiment and page-building scripts; fail loudly on any error."""
+    has_scipy = _installed("scipy")
+    env = dict(os.environ, PYTHONPATH=str(BASE))
+    for name, needs_scipy in STEPS:
+        if needs_scipy and not has_scipy:
+            raise SystemExit(f"{name} needs scipy: pip install -r requirements-pqcplan.txt "
+                             "(or run with --core-only)")
+        print("running", name, flush=True)
+        subprocess.run([sys.executable, str(BASE / "scripts" / name)], cwd=BASE, env=env, check=True)
 
 
 def parameters_markdown():
@@ -68,7 +99,10 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Regenerate every table, figure and page.")
+    ap.add_argument("--core-only", action="store_true", help="skip the phase, timeline and page scripts")
+    args = ap.parse_args(argv)
     RESULTS.mkdir(exist_ok=True)
     inv = generate_inventory(N_ASSETS, seed=0, vendor_blocked_share=0.30)
     write_inventory_csv(inv, RESULTS / "inventory_bench_seed0.csv")
@@ -106,14 +140,17 @@ def main():
 
     (RESULTS / "parameters.md").write_text(parameters_markdown(), encoding="utf-8")
 
+    if not args.core_only:
+        run_scripts()
+
     manifest = {
         "pqcplan_version": __version__,
         "benchmark": BENCH_ID,
         "generator_version": GENERATOR_VERSION,
         "seeds": list(SEEDS),
         "n_assets": N_ASSETS,
-        "python": platform.python_version(),
-        "packages": {n: metadata.version(n) for n in ("numpy", "matplotlib")
+        "python": ".".join(platform.python_version_tuple()[:2]),
+        "packages": {n: metadata.version(n) for n in ("numpy", "scipy", "matplotlib")
                      if _installed(n)},
         "inventory_sha256": benchmark_inventory_hashes(),
         "outputs_sha256": {p.name: sha256(p) for p in sorted(RESULTS.iterdir())

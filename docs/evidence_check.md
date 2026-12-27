@@ -1,5 +1,7 @@
 # Evidence check against the supplied papers and data (27 Dec 2026)
 
+> **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
+
 The project author supplied six files. This page records what each gave, what it changed, and what it did not support. Nothing here is peer-reviewed validation of the model; the planner still runs on synthetic inventories with assumed parameters.
 
 | File | What it is | Used for |
