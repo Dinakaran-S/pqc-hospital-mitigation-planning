@@ -61,6 +61,8 @@ def restrict(options, allowed):
 
 def solve_exact(options, budget):
     """Exact multiple-choice knapsack by DP over integer cost units."""
+    if budget < 0:
+        raise ValueError("budget must be non-negative")
     budget = int(budget)
     ids = list(options)
     dp = np.zeros(budget + 1)
@@ -215,6 +217,8 @@ def europol_style(problem, budget, rng):
 def _tertile(values):
     """Return a function mapping a value to 1, 2 or 3 by tertile of `values`."""
     v = sorted(values)
+    if not v:
+        return lambda x: 1
     lo, hi = v[len(v) // 3], v[(2 * len(v)) // 3]
     return lambda x: 1 if x < lo else (2 if x < hi else 3)
 

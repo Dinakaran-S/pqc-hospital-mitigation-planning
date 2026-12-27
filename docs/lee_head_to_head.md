@@ -47,8 +47,11 @@ Scale 2.0: optimizer 0.15, migrate-only 0.16, Lee MILP 0.36 (Lee's RHEY 0.24).
    at equal spend).** Our simulator applies each action with a fixed delay
    (migrate 4 years). His plan finishes some assets early and many late, and
    the simulator does not reward early or penalise late completion beyond that
-   fixed delay. This is a mismatch of time models, not evidence that his
-   scheduling is poor.
+   fixed delay. One explanation is a mismatch of time models, but **this is
+   untested**: his real finish dates were not fed into the simulator. At equal
+   spend his plan scores worse than migrate-only in 5 of 6 inventories at scale
+   1.0 (mean difference 0.056, bootstrap 95% interval 0.014 to 0.101), so the
+   data does not support calling his plan good or bad on our simulator.
 3. **On his own metric the two are close at scale 1.0** (0.45 for his plan,
    0.42-0.45 for ours), even though ours ignore his constraints. His plan is
    clearly better at scale 2.0 (0.24 against 0.41), where ours leave the time
@@ -75,3 +78,23 @@ Assumptions in the mapping: role from `w_sig > w_conf`; weight `10 * (w_conf + w
 complexity from the quintile of `cost_direct_ncu`; vendor-blocked when
 `vendor_readiness_lag_q >= 4`; all assets use the default channel shares. A
 different mapping could move the numbers.
+
+## Review corrections (2026-12-27)
+
+An independent review of this comparison found three weaknesses.
+
+- **Budgets are not matched in the "same budget" rows.** Lee's plan spent 22-43%
+  of full migration cost at scale 1.0, while our planners got his nominal budget
+  share (42-89%). At scale 2.0 that share exceeds 100% of the cost of migrating
+  everything. Only the rows at "Lee's actual spend" are a fair spend match, and
+  the headline should be read from those.
+- **Our plans scored on his metrics use invented timing** (migrate ends in
+  quarter 16). Their RHEY, violation and deadline figures describe how far a
+  static plan is from an executable schedule, not how good it would be if
+  scheduled well.
+- **Small sample.** Six inventories, no held-out generator. Paired bootstrap
+  intervals at Lee's spend, simulator exposure, his plan minus ours: against
+  migrate-only 0.056 (0.014 to 0.101) at scale 1.0 and 0.100 (0.064 to 0.132) at
+  scale 2.0; against the optimizer 0.195 (0.147 to 0.240) and 0.173 (0.127 to
+  0.215). These show our plans score lower exposure than his on our simulator;
+  they do not show they are better schedules.

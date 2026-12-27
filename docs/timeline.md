@@ -63,3 +63,9 @@ starts. Choosing actions and start years jointly stays best. So the earlier
 finding that joint choice adds little holds only while capacity is loose.
 This is a count cap, not Lee's staffing model: effort per action is not
 distinguished. Reproduce with `python scripts/run_timeline_cap.py`.
+
+## Uncertainty and caveats (added after independent review)
+
+Paired difference, scheduled optimizer plan minus joint MILP, over seeds and both vendor readings (16 pairs), with bootstrap 95% intervals: 0.0016 (0.0013 to 0.0018) at three tranches, 0.003 (0.0025 to 0.0035) at six tranches with a 25% budget, and 0.0105 (0.0097 to 0.0112) at six tranches with a 50% budget. In relative terms the joint gain is under 1% at a 25% budget and about 4% at a 50% budget. The intervals reflect inventory draws only, not uncertainty in the assumed parameters.
+
+The capacity result compares against a simple greedy scheduler that drops actions it cannot fit, so part of the gap may come from the scheduler rather than from the plan. The joint MILP ran with a time limit and its solver status was not recorded.
