@@ -219,6 +219,12 @@ def _tertile(values):
     return lambda x: 1 if x < lo else (2 if x < hi else 3)
 
 
+def europol_score(f1, f2, f3):
+    """Europol (2026) score = round(sum of three 1-3 factors / 3). Used for both
+    the Quantum Risk Score and the Migration Time Score."""
+    return round((f1 + f2 + f3) / 3 + 1e-9)
+
+
 @register_planner("europol_scored")
 def europol_scored(problem, budget, rng):
     """Europol (2026) scoring scales, applied to our synthetic assets.
@@ -239,11 +245,11 @@ def europol_scored(problem, budget, rng):
     def risk(a):
         shelf = 1 if a.data_lifetime_years < 2 else (2 if a.data_lifetime_years <= 5 else 3)
         expo = 3 if a.role == "kex" else 2
-        return round((shelf + expo + sev(a.weight)) / 3 + 1e-9)
+        return europol_score(shelf, expo, sev(a.weight))
 
     def mtime(a):
         v = 3 if a.vendor_blocked else 1
-        return round((v + exe(a.complexity) + v) / 3 + 1e-9)
+        return europol_score(v, exe(a.complexity), v)
 
     order = sorted(problem.assets, key=lambda a: (-risk(a), mtime(a), a.complexity))
     return make_plan("europol_scored", fill_in_order(problem, order, budget))

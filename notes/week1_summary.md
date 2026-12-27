@@ -17,6 +17,6 @@ Status against the Week 1 tasks in the master record (section 7.2), checked on 2
 | W1-11 | notes/mosca.csv | Done (values are assumptions; check them with your lesson answers) |
 | W1-12 | Lesson 1 and Module 1 answers | **Needs you** |
 | W1-13 | notes/sizes.csv | Done (standard sizes; spot-check against FIPS 203/204, RFC 7748/8032) |
-| W1-14 | notes/qars.md and notes/europol.md | QARS done (formulas, worked example, test); Europol done except the worked-example test, which needs the PDF's example |
+| W1-14 | notes/qars.md and notes/europol.md | Done: formulas, worked examples and unit tests for both |
 | W1-15 | Zotero library, docs/prior_art.csv | Skeleton done (`docs/prior_art.csv`); Zotero is yours |
 | W1-16 | Tag `week1-complete` and push | **Needs you** (`git tag week1-complete`, `git push --tags`) |

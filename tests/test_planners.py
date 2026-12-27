@@ -133,3 +133,16 @@ def test_qars_matches_paper_table2_formula():
     assert round(score(1, 2, 12, 0.1, 0.8), 3) == 0.383
     # Z = 8 sensitivity example from the paper: T_B = 0.375
     assert round(min(1.0, 3 / 8), 3) == 0.375
+
+
+def test_europol_scores_reproduce_the_papers_use_cases():
+    """Europol/QSFF 2026, 'Prioritising PQC migration activities in financial
+    services', example use cases. Points of Sale: risk factors (3, 3, 1) -> 2 (Medium),
+    migration time (3, 3, 3) -> 3 (High). Public websites: risk (3, 2, 2) -> 2 (Medium),
+    migration time (1, 1, 1) -> 1 (Low)."""
+    from pqcplan.planners import europol_score
+    assert europol_score(3, 3, 1) == 2
+    assert europol_score(3, 3, 3) == 3
+    assert europol_score(3, 2, 2) == 2
+    assert europol_score(1, 1, 1) == 1
+    assert europol_score(1, 1, 2) == 1 and europol_score(1, 2, 2) == 2
