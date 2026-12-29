@@ -29,4 +29,6 @@ jobs:
       - run: python -m pip install -e .
       - run: python -m hospmit.reproduce
       - name: "Results must match the committed ones (figures excluded, PNG bytes depend on the platform)"
-        run: git diff --stat --exit-code -- results ':(exclude)results/*.png' docs/index.html docs/explorer.html
+        run: |
+          git --no-pager diff -- results/manifest.json || true
+          git diff --stat --exit-code -- results ':(exclude)results/*.png' docs/index.html docs/explorer.html
