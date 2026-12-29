@@ -27,7 +27,7 @@
   "n_assets": 60,
   "python": "3.14",
   "packages": {
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "matplotlib": "3.11.2"
   },
@@ -72,7 +72,7 @@
     "lee_head_to_head.csv": "2ffff4fd4f0e400fbcdbe6f96975a275e1ba4c6eaa8e7c0ce41c929fcfedcc7b",
     "paired_stats.csv": "d01f3fa92b28b3f10f4003fe8a3640d8ea00e3e543d1c4dbfe411ec9251a7d75",
     "parameters.md": "d57a7c3e099574b3621be17ea738b3998b02e838712ad41b2f0e9265f2ef7f2f",
-    "phase1_breakeven_by_config.csv": "ec65d58bfe811b310b59a47ddade7a2a90d26169f43dc23100e0e0cf9015ba88",
+    "phase1_breakeven_by_config.csv": "d2cb013a5988f2a49abf40889b9a69b2bd60b26b9bb897af1826049e37577b40",
     "phase1_cost_rounding.csv": "8c607a3d10a99edaae13b9bbadffa2587aa4e982a615499a7b1bd2e212583a01",
     "phase1_credit_audit.csv": "bddeb27261620d2c784082f883547b7c391602fecaafdf58db9044b086fa29ce",
     "phase1_horizon.csv": "566b23705008fe967a07fed633520b1e68146dcd85c82dc15a33d34885d445f1",
