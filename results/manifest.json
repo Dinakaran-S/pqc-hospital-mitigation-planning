@@ -25,12 +25,6 @@
     19
   ],
   "n_assets": 60,
-  "python": "3.14",
-  "packages": {
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
-    "matplotlib": "3.11.2"
-  },
   "inventory_sha256": {
     "0": "717124f2d2dc2aef3a47a87fd0e7e16f903b9f20f230f95c324468cf37d2b256",
     "1": "d878abe447874077d13339e93e98ddf7865b8949abab96cd9aa796edf4a7a8d1",

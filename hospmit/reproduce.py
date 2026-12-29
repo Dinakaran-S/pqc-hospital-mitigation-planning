@@ -163,15 +163,22 @@ def main(argv=None):
         "generator_version": GENERATOR_VERSION,
         "seeds": list(SEEDS),
         "n_assets": N_ASSETS,
-        "python": ".".join(platform.python_version_tuple()[:2]),
-        "packages": {n: metadata.version(n) for n in ("numpy", "scipy", "matplotlib")
-                     if _installed(n)},
         "inventory_sha256": benchmark_inventory_hashes(),
         "outputs_sha256": {p.name: sha256(p) for p in sorted(RESULTS.iterdir())
-                           if p.suffix in (".csv", ".json", ".md") and p.name != "manifest.json"},
+                           if p.suffix in (".csv", ".json", ".md")
+                           and p.name not in ("manifest.json", "environment.json")},
     }
-    with open(RESULTS / "manifest.json", "w", encoding="utf-8") as f:
+    environment = {
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "packages": {n: metadata.version(n) for n in ("numpy", "scipy", "matplotlib")
+                     if _installed(n)},
+    }
+    with open(RESULTS / "manifest.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2)
+        f.write("\n")
+    with open(RESULTS / "environment.json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(environment, f, indent=2)
         f.write("\n")
     print("Reproduction complete. Files in", RESULTS)
 
