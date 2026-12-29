@@ -1,7 +1,7 @@
 """Reproduce results/phase3_*.csv (needs scipy for the timeline checks)."""
 import collections, csv, os, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from pqcplan import phase3 as P
+from hospmit import phase3 as P
 
 
 def write(name, rows):

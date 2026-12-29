@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from pqcplan.elicit import aggregate, load, main
-from pqcplan.params import ParamError, apply_overrides
+from hospmit.elicit import aggregate, load, main
+from hospmit.params import ParamError, apply_overrides
 
 
 def write(path, rows):

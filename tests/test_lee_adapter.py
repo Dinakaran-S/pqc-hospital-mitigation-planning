@@ -1,5 +1,5 @@
 """Tests for the optional Lee adapter. Mapping tests need no scipy or checkout."""
-from pqcplan.lee_adapter import choices_to_naive_schedule, lee_to_assets, lee_plan_to_choices
+from hospmit.lee_adapter import choices_to_naive_schedule, lee_to_assets, lee_plan_to_choices
 
 
 def _rec(i, cost, lag, w_conf=0.2, w_sig=0.0, tr=True):

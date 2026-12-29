@@ -1,7 +1,7 @@
 # Phase 2: stress-testing the central claim (synthetic, conditional)
 
 Reproduce with `python scripts/run_phase2.py` (about a minute). Files:
-`results/phase2_*.csv`. Code: `pqcplan/phase2.py`. All parameter ranges below are
+`results/phase2_*.csv`. Code: `hospmit/phase2.py`. All parameter ranges below are
 our assumptions, deliberately wide, and not elicited. Nothing was tuned after
 seeing results.
 

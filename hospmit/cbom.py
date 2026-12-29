@@ -11,9 +11,9 @@ taxonomy; registering it is an open item.
 One component = one "crypto usage point": a system's key exchange or
 signature use that could be mitigated as a unit.
 
-Command line:  python -m pqcplan.cbom --write-schema
-               python -m pqcplan.cbom --enrich SCANNER_CBOM.json TABLE.csv OUT.json
-               python -m pqcplan.cbom FILE.json   (validate and summarise)
+Command line:  python -m hospmit.cbom --write-schema
+               python -m hospmit.cbom --enrich SCANNER_CBOM.json TABLE.csv OUT.json
+               python -m hospmit.cbom FILE.json   (validate and summarise)
 """
 
 import json

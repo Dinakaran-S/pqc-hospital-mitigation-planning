@@ -3,11 +3,11 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import Option, make_problem
-from pqcplan.planners import solve_exact
-from pqcplan.registry import PLANNER_REGISTRY
-from pqcplan.shared import (SharedAction, SharedProblem, build_shared_problem,
+from hospmit.inventory import generate_inventory
+from hospmit.model import Option, make_problem
+from hospmit.planners import solve_exact
+from hospmit.registry import PLANNER_REGISTRY
+from hospmit.shared import (SharedAction, SharedProblem, build_shared_problem,
                             make_groups, solve_migrate_only_shared,
                             solve_ranked_gateway, solve_ranking_shared,
                             solve_shared_exact, solve_shared_greedy)

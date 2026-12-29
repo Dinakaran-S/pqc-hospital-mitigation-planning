@@ -5,13 +5,13 @@ import itertools
 import numpy as np
 import pytest
 
-from pqcplan import generate_inventory, make_problem
-from pqcplan.harm_sim import evaluate_plans
-from pqcplan.inventory import inventory_hash
-from pqcplan.model import (SCENARIO_SETS, VendorPolicy, full_migration_cost)
-from pqcplan.planners import run_planners, solve_exact
-from pqcplan.registry import PLANNER_REGISTRY
-from pqcplan.shared import (SHARED_PLANNERS, build_shared_problem, make_groups,
+from hospmit import generate_inventory, make_problem
+from hospmit.harm_sim import evaluate_plans
+from hospmit.inventory import inventory_hash
+from hospmit.model import (SCENARIO_SETS, VendorPolicy, full_migration_cost)
+from hospmit.planners import run_planners, solve_exact
+from hospmit.registry import PLANNER_REGISTRY
+from hospmit.shared import (SHARED_PLANNERS, build_shared_problem, make_groups,
                             solve_shared_exact)
 
 
@@ -149,7 +149,7 @@ def test_simulator_exposure_falls_as_more_assets_are_protected():
 def test_ranking_of_methods_survives_a_breach_dominated_world():
     """The shared-aware plan should still beat migrate-only when at-rest breach
     harvesting is three times likelier than assumed."""
-    from pqcplan.regime import _build
+    from hospmit.regime import _build
     assets, problem, sp = _build(0, 10, 0.3)
     budget = int(0.25 * full_migration_cost(assets))
     plans = {n: SHARED_PLANNERS[n](sp, budget).choices

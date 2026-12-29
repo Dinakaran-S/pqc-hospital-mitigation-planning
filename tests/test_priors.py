@@ -1,8 +1,8 @@
 import numpy as np
 
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import VendorPolicy, default_actions, full_migration_cost, make_problem
-from pqcplan.priors import draw_actions, prior_experiment, robust_plan, summarise
+from hospmit.inventory import generate_inventory
+from hospmit.model import VendorPolicy, default_actions, full_migration_cost, make_problem
+from hospmit.priors import draw_actions, prior_experiment, robust_plan, summarise
 
 
 def test_draw_keeps_migration_effectiveness_and_caps_others():

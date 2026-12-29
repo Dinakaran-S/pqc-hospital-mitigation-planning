@@ -1,17 +1,17 @@
 import numpy as np
 
-from pqcplan import generate_inventory, make_problem
-from pqcplan.extended import (
+from hospmit import generate_inventory, make_problem
+from hospmit.extended import (
     extended_actions, make_phased_options, myopic_phased_plan, phased_plan,
     solve_phased,
 )
-from pqcplan.model import full_migration_cost
-from pqcplan.planners import optimizer
-import pqcplan
+from hospmit.model import full_migration_cost
+from hospmit.planners import optimizer
+import hospmit
 
 
 def test_combined_actions_not_registered_by_default():
-    assert "hybridize_retain" not in pqcplan.ACTION_REGISTRY
+    assert "hybridize_retain" not in hospmit.ACTION_REGISTRY
     assert "hybridize_retain" in {a.name for a in extended_actions()}
 
 
@@ -52,13 +52,13 @@ def test_joint_phased_beats_myopic_and_respects_tranches():
 
 def test_param_overrides_apply_and_validate():
     import pytest
-    from pqcplan.params import ParamError, apply_overrides
+    from hospmit.params import ParamError, apply_overrides
     actions, scen, vendor = apply_overrides({
         "actions": {"hybridize": {"cost_factor": 0.2, "provenance": "test"}},
         "vendor": {"mode": "delayed", "delay_years": 2}})
     h = next(a for a in actions if a.name == "hybridize")
     assert (h.cost_factor, h.provenance, vendor.mode) == (0.2, "test", "delayed")
-    assert pqcplan.ACTION_REGISTRY["hybridize"].cost_factor == 0.4   # registry untouched
+    assert hospmit.ACTION_REGISTRY["hybridize"].cost_factor == 0.4   # registry untouched
     for bad in ({"actions": {"nope": {}}},
                 {"actions": {"hybridize": {"effectiveness": 1.5}}},
                 {"actions": {"hybridize": {"color": 1}}},
@@ -69,7 +69,7 @@ def test_param_overrides_apply_and_validate():
 
 def test_params_cli_runs(capsys):
     from pathlib import Path
-    from pqcplan.params import main
+    from hospmit.params import main
     path = Path(__file__).resolve().parent.parent / "examples" / "parameter_overrides.json"
     assert main([str(path)]) == 0
     assert "CUSTOM PARAMETERS" in capsys.readouterr().out

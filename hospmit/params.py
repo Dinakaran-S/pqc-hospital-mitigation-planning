@@ -1,6 +1,6 @@
 """Override model parameters from a JSON file (for real or elicited values).
 
-    python -m pqcplan.params examples/parameter_overrides.json
+    python -m hospmit.params examples/parameter_overrides.json
 
 Results are labelled "custom parameters" and are NOT benchmark-v1 scores:
 benchmark v1 fixes the assumed defaults so scores stay comparable.
@@ -79,7 +79,7 @@ def main(argv):
         ref = sum(o[0].exposure for o in problem.options.values())
         for p in run_planners(problem, budget, np.random.default_rng(1000 + seed)):
             totals.setdefault(p.method, []).append(p.exposure / ref)
-    print(f"CUSTOM PARAMETERS (not pqcplan-bench-v2), vendor={vendor.mode}, "
+    print(f"CUSTOM PARAMETERS (not hospmit-bench-v2), vendor={vendor.mode}, "
           f"synthetic inventories, budget 25%")
     for name, vals in sorted(totals.items(), key=lambda kv: np.mean(kv[1])):
         print(f"{name:24s}{np.mean(vals):8.4f}")

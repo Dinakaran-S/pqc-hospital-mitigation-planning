@@ -1,6 +1,6 @@
 """Build docs/index.html, a self-contained results page, from results/*.csv.
 
-Run after `python -m pqcplan.reproduce`:  python scripts/build_site.py
+Run after `python -m hospmit.reproduce`:  python scripts/build_site.py
 The page embeds the data it shows, so it works offline and on GitHub Pages
 (set Pages to serve the /docs folder of the main branch).
 """
@@ -80,7 +80,7 @@ def main():
         "breakeven": num(read_csv("breakeven.csv"), ["effectiveness_scale", "optimizer", "mean_gap_vs_migrate_only"]),
         "beyond": beyond(),
         "params": parameter_rows(),
-        "meta": {"version": manifest["pqcplan_version"], "benchmark": manifest["benchmark"],
+        "meta": {"version": manifest["hospmit_version"], "benchmark": manifest["benchmark"],
                  "generator": manifest["generator_version"], "seeds": len(manifest["seeds"]),
                  "n_assets": manifest["n_assets"]},
     }

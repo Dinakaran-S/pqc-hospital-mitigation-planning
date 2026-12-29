@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pqcplan.benchmark import run_cell
-from pqcplan.inventory import generate_inventory
+from hospmit.benchmark import run_cell
+from hospmit.inventory import generate_inventory
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = [

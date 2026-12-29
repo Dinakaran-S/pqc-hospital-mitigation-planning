@@ -728,8 +728,8 @@ effectiveness_scale,blocked,0.25,cost_of_delay,20,0.63532,0.03208
 effectiveness_scale,blocked,0.25,random_migrate,20,0.78414,0.02893
 effectiveness_scale,blocked,0.25,migrate_only_optimal,20,0.62654,0.02992
 effectiveness_scale,blocked,0.25,opt_no_retention,20,0.62443,0.0293
-effectiveness_scale,blocked,0.25,greedy_action,20,0.61097,0.02501
-effectiveness_scale,blocked,0.25,optimizer,20,0.61049,0.02511
+effectiveness_scale,blocked,0.25,greedy_action,20,0.625,0.02911
+effectiveness_scale,blocked,0.25,optimizer,20,0.62438,0.02934
 effectiveness_scale,blocked,0.5,defer_all,20,1.0,0.0
 effectiveness_scale,blocked,0.5,rank_risk,20,0.64516,0.03178
 effectiveness_scale,blocked,0.5,rank_lifetime,20,0.6963,0.03955
@@ -745,8 +745,8 @@ effectiveness_scale,blocked,0.5,cost_of_delay,20,0.63532,0.03208
 effectiveness_scale,blocked,0.5,random_migrate,20,0.78414,0.02893
 effectiveness_scale,blocked,0.5,migrate_only_optimal,20,0.62654,0.02992
 effectiveness_scale,blocked,0.5,opt_no_retention,20,0.61171,0.02727
-effectiveness_scale,blocked,0.5,greedy_action,20,0.59951,0.02364
-effectiveness_scale,blocked,0.5,optimizer,20,0.59907,0.02349
+effectiveness_scale,blocked,0.5,greedy_action,20,0.61184,0.02741
+effectiveness_scale,blocked,0.5,optimizer,20,0.61127,0.02715
 effectiveness_scale,blocked,0.75,defer_all,20,1.0,0.0
 effectiveness_scale,blocked,0.75,rank_risk,20,0.64516,0.03178
 effectiveness_scale,blocked,0.75,rank_lifetime,20,0.6963,0.03955
@@ -762,8 +762,8 @@ effectiveness_scale,blocked,0.75,cost_of_delay,20,0.63532,0.03208
 effectiveness_scale,blocked,0.75,random_migrate,20,0.78414,0.02893
 effectiveness_scale,blocked,0.75,migrate_only_optimal,20,0.62654,0.02992
 effectiveness_scale,blocked,0.75,opt_no_retention,20,0.58068,0.02694
-effectiveness_scale,blocked,0.75,greedy_action,20,0.57081,0.02402
-effectiveness_scale,blocked,0.75,optimizer,20,0.57039,0.02397
+effectiveness_scale,blocked,0.75,greedy_action,20,0.5788,0.02649
+effectiveness_scale,blocked,0.75,optimizer,20,0.57832,0.02647
 effectiveness_scale,blocked,1.0,defer_all,20,1.0,0.0
 effectiveness_scale,blocked,1.0,rank_risk,20,0.64516,0.03178
 effectiveness_scale,blocked,1.0,rank_lifetime,20,0.6963,0.03955
@@ -796,8 +796,8 @@ effectiveness_scale,delayed,0.25,cost_of_delay,20,0.63094,0.0291
 effectiveness_scale,delayed,0.25,random_migrate,20,0.82341,0.02793
 effectiveness_scale,delayed,0.25,migrate_only_optimal,20,0.62145,0.02776
 effectiveness_scale,delayed,0.25,opt_no_retention,20,0.62001,0.02764
-effectiveness_scale,delayed,0.25,greedy_action,20,0.60806,0.0242
-effectiveness_scale,delayed,0.25,optimizer,20,0.60756,0.02428
+effectiveness_scale,delayed,0.25,greedy_action,20,0.62031,0.02764
+effectiveness_scale,delayed,0.25,optimizer,20,0.61996,0.02769
 effectiveness_scale,delayed,0.5,defer_all,20,1.0,0.0
 effectiveness_scale,delayed,0.5,rank_risk,20,0.65515,0.03091
 effectiveness_scale,delayed,0.5,rank_lifetime,20,0.73089,0.04584
@@ -813,8 +813,8 @@ effectiveness_scale,delayed,0.5,cost_of_delay,20,0.63094,0.0291
 effectiveness_scale,delayed,0.5,random_migrate,20,0.82341,0.02793
 effectiveness_scale,delayed,0.5,migrate_only_optimal,20,0.62145,0.02776
 effectiveness_scale,delayed,0.5,opt_no_retention,20,0.60881,0.02645
-effectiveness_scale,delayed,0.5,greedy_action,20,0.59762,0.0229
-effectiveness_scale,delayed,0.5,optimizer,20,0.59724,0.02285
+effectiveness_scale,delayed,0.5,greedy_action,20,0.60922,0.02661
+effectiveness_scale,delayed,0.5,optimizer,20,0.60861,0.02641
 effectiveness_scale,delayed,0.75,defer_all,20,1.0,0.0
 effectiveness_scale,delayed,0.75,rank_risk,20,0.65515,0.03091
 effectiveness_scale,delayed,0.75,rank_lifetime,20,0.73089,0.04584
@@ -830,8 +830,8 @@ effectiveness_scale,delayed,0.75,cost_of_delay,20,0.63094,0.0291
 effectiveness_scale,delayed,0.75,random_migrate,20,0.82341,0.02793
 effectiveness_scale,delayed,0.75,migrate_only_optimal,20,0.62145,0.02776
 effectiveness_scale,delayed,0.75,opt_no_retention,20,0.57872,0.02651
-effectiveness_scale,delayed,0.75,greedy_action,20,0.56921,0.02361
-effectiveness_scale,delayed,0.75,optimizer,20,0.5689,0.02361
+effectiveness_scale,delayed,0.75,greedy_action,20,0.57701,0.02638
+effectiveness_scale,delayed,0.75,optimizer,20,0.57656,0.02632
 effectiveness_scale,delayed,1.0,defer_all,20,1.0,0.0
 effectiveness_scale,delayed,1.0,rank_risk,20,0.65515,0.03091
 effectiveness_scale,delayed,1.0,rank_lifetime,20,0.73089,0.04584

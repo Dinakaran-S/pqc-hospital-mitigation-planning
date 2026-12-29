@@ -20,7 +20,7 @@ The repository had claimed that the central scenario set (25% within 10 years) w
 * **2019 report (read in full, Table 1 and appendix).** Using the report's own pessimistic and optimistic assignments, P(CRQC within 10 years) is **12% to 27%**; within 15 years 26.5% to 51.5%; within 20 years 52% to 79%. The central set (25%) is inside the 10-year range.
 * **2024 and 2025 reports (not read).** Baradziej (2026) states the surveyed 10-year probability moved from a 19% to 34% range in 2024 to **28% to 49% in 2025**, "the highest in the survey's 7-year history". Shaw (arXiv:2610.09029) quotes 28% to 49% within 10 years and 51% to 70% within 15 years for 2025. These are secondary reports.
 * **Consequence.** `central-v1` (25%) sits inside the 2019 and 2024 ranges but **below the 2025 range**. A new set, `gri2025-v1` (arrival 8/15/25 years with probabilities 0.38/0.27/0.35, giving 38% within 10 years and 65% within 15), is calibrated to the 2025 figures. Result: the optimizer's 25%-budget, 30%-blocked exposure is 0.2761 against 0.2759 for `central-v1`, and baselines move by under 0.001, so the headline result does not depend on this choice (`results/scenario_sets.csv`).
-* `pqcplan/provenance.py` and `tests/test_benchmark.py` now state these ranges and their status (2019 source-checked; 2024 and 2025 unverified secondary).
+* `hospmit/provenance.py` and `tests/test_benchmark.py` now state these ranges and their status (2019 source-checked; 2024 and 2025 unverified secondary).
 
 ## 2. Breach statistics (HHS portal listing)
 

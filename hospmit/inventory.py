@@ -16,7 +16,7 @@ import numpy as np
 
 from .model import Asset
 
-GENERATOR_VERSION = "pqcplan-inventory-v1.0"
+GENERATOR_VERSION = "hospmit-inventory-v1.0"
 
 # category: (role, share, lifetime_yr, weight, complexity, vendor_propensity, retention_floor_yr)
 # All values are assumptions. Floors approximate "records must be kept for

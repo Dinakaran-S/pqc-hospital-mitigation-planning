@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from pqcplan import generate_inventory
-from pqcplan.cbom import (
+from hospmit import generate_inventory
+from hospmit.cbom import (
     CBOMError, SCHEMA_PATH, build_schema, inventory_from_cbom, inventory_to_cbom,
     properties_dict, validate_properties,
 )
@@ -69,7 +69,7 @@ def test_complexity_range_checked():
 
 
 def test_enrich_adds_properties_and_reports_gaps(tmp_path):
-    from pqcplan.cbom import enrich_cbom, main
+    from hospmit.cbom import enrich_cbom, main
     scanner_doc = {  # shaped like output of a CBOM scanner: no hcbom: properties
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "components": [

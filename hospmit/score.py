@@ -1,11 +1,11 @@
 """One-command benchmark scoring.
 
-    python -m pqcplan.score                       # score all registered planners
-    python -m pqcplan.score --planner pkg.mod:fn  # also score your planner
-    python -m pqcplan.score --out results/scores.csv
+    python -m hospmit.score                       # score all registered planners
+    python -m hospmit.score --planner pkg.mod:fn  # also score your planner
+    python -m hospmit.score --out results/scores.csv
 
 `--planner` takes module:attribute, where the attribute is a function
-(problem, budget, rng) -> Plan (see pqcplan.registry for the contract).
+(problem, budget, rng) -> Plan (see hospmit.registry for the contract).
 Planners passed this way are scored under the attribute's name and are not
 added to the registry.
 """

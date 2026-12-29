@@ -83,8 +83,8 @@ a{color:var(--accent)}
 </div>
 </main>
 <script>
-// JavaScript port of the pqcplan exposure model and exact optimizer, for the
-// browser explorer. Mirrors pqcplan/model.py and pqcplan/planners.py; the
+// JavaScript port of the hospmit exposure model and exact optimizer, for the
+// browser explorer. Mirrors hospmit/model.py and hospmit/planners.py; the
 // Python test tests/test_explorer_js.py checks both give the same numbers.
 // Assumed parameters, synthetic inventories: see results/parameters.md.
 const BASE_COST_K = 10, HORIZON = 30, SIG_EQ = 5;
@@ -95,7 +95,7 @@ const SCENARIO_SETS = {
   "short-v1": [["early", 5, 0.25], ["central", 7, 0.5], ["late", 9, 0.25]],
 };
 // Share of an asset's exposure that is data in transit (WAN + LAN), by category.
-// Assumption; equals the WAN+LAN shares in pqcplan/harm_sim.py.
+// Assumption; equals the WAN+LAN shares in hospmit/harm_sim.py.
 const TRANSIT_SHARE = {default: 0.60, ehr_core: 0.40, patient_portal: 0.70, pacs_archive: 0.25,
   imaging_modality: 0.85, bedside_device: 0.90, lab_interface: 0.75, health_exchange: 0.80,
   remote_access_vpn: 0.90, backup_replica: 0.10, billing_payments: 0.65};
@@ -118,11 +118,11 @@ function pyRound(x) {            // Python round(): half to even
 function buildActions(effScale, retentionFactor) {
   return BASE_ACTIONS.map(a => {
     let b = Object.assign({}, a);
+    if (a.name.startsWith("retain")) b.lf = retentionFactor;
     if (SCALED.includes(a.name)) {
       b.eff = Math.min(1.0, a.eff * effScale);
-      b.lf = Math.min(1.0, Math.max(0.0, 1.0 - (1.0 - a.lf) * effScale));
+      b.lf = Math.min(1.0, Math.max(0.0, 1.0 - (1.0 - b.lf) * effScale));
     }
-    if (a.name.startsWith("retain")) b.lf = retentionFactor;
     return b;
   });
 }

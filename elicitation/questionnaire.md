@@ -35,7 +35,7 @@
 ## After the responses arrive
 
 ```
-python -m pqcplan.elicit elicitation/responses.csv elicitation/out
-python -m pqcplan.params elicitation/out/overrides_likely.json
+python -m hospmit.elicit elicitation/responses.csv elicitation/out
+python -m hospmit.params elicitation/out/overrides_likely.json
 ```
 Run all three of `overrides_low.json`, `overrides_likely.json` and `overrides_high.json`. Report the three results together. For effectiveness, "low" means less effective, so low and high runs are not worst and best case for every parameter.

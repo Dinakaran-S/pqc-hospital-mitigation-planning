@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark, please cite it using these metadata."
-title: "pqcplan: action-aware post-quantum mitigation planning for hospital cryptographic inventories"
+title: "hospmit: action-aware post-quantum mitigation planning for hospital cryptographic inventories"
 version: 0.4.0
 date-released: 2026-12-27
 repository-code: "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning"
 url: "https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/"
 license: MIT
 abstract: >-
-  An open Python package and benchmark (pqcplan-bench-v2) for choosing post-quantum
+  An open Python package and benchmark (hospmit-bench-v2) for choosing post-quantum
   mitigation actions (compensate, retain, hybridize, migrate) per cryptographic asset
   under a budget, with vendor-controlled assets blocked or delayed. Results are conditional on assumed parameters. Includes a
   healthcare property set for CycloneDX CBOM. All inventories are synthetic and all

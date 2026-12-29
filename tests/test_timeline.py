@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import VendorPolicy, full_migration_cost, make_problem
-from pqcplan.planners import migrate_only_optimal, optimizer
-from pqcplan.timeline import schedule_ranking, schedule_static, static_exposure
+from hospmit.inventory import generate_inventory
+from hospmit.model import VendorPolicy, full_migration_cost, make_problem
+from hospmit.planners import migrate_only_optimal, optimizer
+from hospmit.timeline import schedule_ranking, schedule_static, static_exposure
 
 
 def _setup(seed=0, mode="blocked", frac=0.3):
@@ -50,7 +50,7 @@ def test_action_menu_still_beats_migrate_only_when_phased():
 
 def test_joint_milp_matches_static_at_one_year_and_never_loses_to_scheduling():
     pytest.importorskip("scipy")
-    from pqcplan.timeline import timeline_milp
+    from hospmit.timeline import timeline_milp
     pr, B = _setup(seed=3)
     stat = optimizer(pr, B, np.random.default_rng(0))
     assert timeline_milp(pr, B, 1, time_limit=20).exposure == pytest.approx(stat.exposure, rel=1e-4)

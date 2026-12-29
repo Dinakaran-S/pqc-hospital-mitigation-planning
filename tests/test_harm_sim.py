@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pqcplan.harm_sim import cvar, evaluate_plans
-from pqcplan.inventory import generate_inventory
+from hospmit.harm_sim import cvar, evaluate_plans
+from hospmit.inventory import generate_inventory
 
-ROOT = Path(__file__).resolve().parent.parent / "pqcplan"
+ROOT = Path(__file__).resolve().parent.parent / "hospmit"
 
 
 def test_simulator_is_independent_of_planning_code():
@@ -18,7 +18,7 @@ def test_simulator_is_independent_of_planning_code():
             imported.add((node.module or "") if node.level == 0 else "." + (node.module or ""))
         elif isinstance(node, ast.Import):
             imported.update(n.name for n in node.names)
-    assert not any(m.startswith(".") or m.startswith("pqcplan") for m in imported), imported
+    assert not any(m.startswith(".") or m.startswith("hospmit") for m in imported), imported
 
 
 def _plans(assets):

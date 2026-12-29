@@ -1,12 +1,12 @@
-from pqcplan import GENERATOR_VERSION, generate_inventory
-from pqcplan.inventory import inventory_hash
+from hospmit import GENERATOR_VERSION, generate_inventory
+from hospmit.inventory import inventory_hash
 
 # If this fails you changed the generator: bump GENERATOR_VERSION and update.
 GOLDEN_V1_0_SEED0 = "717124f2d2dc2aef3a47a87fd0e7e16f903b9f20f230f95c324468cf37d2b256"
 
 
 def test_golden_hash_pins_generator_version():
-    assert GENERATOR_VERSION == "pqcplan-inventory-v1.0"
+    assert GENERATOR_VERSION == "hospmit-inventory-v1.0"
     assert inventory_hash(generate_inventory(60, 0, 0.3)) == GOLDEN_V1_0_SEED0
 
 

@@ -1,7 +1,7 @@
 {
-  "pqcplan_version": "0.4.0",
-  "benchmark": "pqcplan-bench-v2",
-  "generator_version": "pqcplan-inventory-v1.0",
+  "hospmit_version": "0.4.0",
+  "benchmark": "hospmit-bench-v2",
+  "generator_version": "hospmit-inventory-v1.0",
   "seeds": [
     0,
     1,
@@ -25,9 +25,9 @@
     19
   ],
   "n_assets": 60,
-  "python": "3.13",
+  "python": "3.14",
   "packages": {
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "matplotlib": "3.11.2"
   },
@@ -58,7 +58,7 @@
     "action_sets.csv": "9ce166ccfda24ef947a6d38bb44f19ace4fc4bb523abc14214e2faebf02f1a90",
     "action_usage.csv": "659d0497f86f765d4e91f04e20ed68be347d4684c0bfd0bfa82e42f5cdb30124",
     "benchmark_scores.csv": "1d44b1f4b5d999bf7a29dd45024f151b223bd85ab300a2ac4143a04e8a945700",
-    "breakeven.csv": "c5f7a4dc132c41ddc08324aa1764aa8cc879869ec1738e84e8a2a8274943fc6d",
+    "breakeven.csv": "9f4cde109a753478dbdc0970556f89b789bb09f5f50fbfbe0012bb955c078426",
     "cbom_bench_seed0.json": "f8242d57755d885dd676a6e75810b651ff0c5f1138c68117cb3dc4eb3d58632b",
     "effectiveness_priors_robust.csv": "4f8470b06add0808c3d1a6ba8fcb290d019d74f7682538f97864ef8761116e00",
     "effectiveness_priors_summary.csv": "e66387512fd6ae7c7ac241bd647e29043bee8fbb09772f35c79ed241d571b846",
@@ -67,11 +67,11 @@
     "funding_split.csv": "09cf48e8008e9fc8d382d7f5d51fa62e2019f310e51cb4455f9e8ae21ccaf84d",
     "gateway_sensitivity.csv": "e0f3562c64066261853effadad11fb01557faea93bd5f37b0c9cbf879fd1179d",
     "harvest_sensitivity.csv": "3ba24bcb559e8990ddbce9491a309c2d474242fddc3b77618e932e4ea80384c5",
-    "inventory_bench_seed0.csv": "615c679ad20c4bfdd523359e3d40d067cdcb3d649f1b260f1c9c30ace130498b",
+    "inventory_bench_seed0.csv": "0a4f9b216285534f4a08230447a6aff382b08f96ebee38b6c39c53ab1b1260c3",
     "lattice.csv": "5dfdb89f54655e6d932224156441d56f2efb74c8bd9779c92471137d2e40f61e",
     "lee_head_to_head.csv": "2ffff4fd4f0e400fbcdbe6f96975a275e1ba4c6eaa8e7c0ce41c929fcfedcc7b",
     "paired_stats.csv": "d01f3fa92b28b3f10f4003fe8a3640d8ea00e3e543d1c4dbfe411ec9251a7d75",
-    "parameters.md": "4da2b962a14bed208357efef641c858fd468e3e70a2bf1abca7edb378151d55b",
+    "parameters.md": "d57a7c3e099574b3621be17ea738b3998b02e838712ad41b2f0e9265f2ef7f2f",
     "phase1_breakeven_by_config.csv": "ec65d58bfe811b310b59a47ddade7a2a90d26169f43dc23100e0e0cf9015ba88",
     "phase1_cost_rounding.csv": "8c607a3d10a99edaae13b9bbadffa2587aa4e982a615499a7b1bd2e212583a01",
     "phase1_credit_audit.csv": "bddeb27261620d2c784082f883547b7c391602fecaafdf58db9044b086fa29ce",
@@ -93,8 +93,8 @@
     "phase4_main_table.csv": "6df95c295f33dcb51effa37025cecefe34762f76f03b3c7681925f1700a201d3",
     "regime_map.csv": "fb94b38230d83721b9429587ffa0cc50e6c7155dfc079fb6fa2ee0d297a0ca51",
     "scenario_sets.csv": "e443cc2d1c7812c7207d3a59b6050d6a7f77109efcae2dd62d215aed40d89cfd",
-    "sweeps.csv": "342110f514ddfaa9005c2f26bd163023b285d0ba84ab73a367a1866fe7d3adac",
-    "sweeps_summary.csv": "dacae71b43f2d54decb8f24613397a13e47a80b5d74bca2303f4e2d962c690d0",
+    "sweeps.csv": "45711d4890f248f377ce7d144b620909671b3263fac9f1566f5b6fa2e3c2fadf",
+    "sweeps_summary.csv": "689de3e054aec6059d21b0681e6c2d8f64a9113423b0b89773c822f821c4db30",
     "timeline.csv": "92d8d380f929bf5f3d64d17ed24b5bc5fbfe3e0f02d0f2a932a62908f6cfe9b1",
     "timeline_cap.csv": "e597f1a0a2cd2fcb3469f942603f9159ed58480185ce6f21fb32f7570488934b"
   }

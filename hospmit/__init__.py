@@ -1,4 +1,4 @@
-"""pqcplan: action-aware post-quantum mitigation planning benchmark.
+"""hospmit: action-aware post-quantum mitigation planning benchmark.
 
 Importing the package registers the built-in actions and planners.
 Extend it with `register_action(...)` and `@register_planner("name")`.

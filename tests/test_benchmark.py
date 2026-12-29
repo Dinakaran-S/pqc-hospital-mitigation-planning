@@ -1,8 +1,8 @@
-from pqcplan.benchmark import GRID, SEEDS, score_planners, summarise_scores
-from pqcplan.grounding import hybrid_extra_bytes, load_benchmark
-from pqcplan.model import SCENARIO_SETS
-from pqcplan.planners import defer_choices, make_plan
-from pqcplan.score import main as score_main
+from hospmit.benchmark import GRID, SEEDS, score_planners, summarise_scores
+from hospmit.grounding import hybrid_extra_bytes, load_benchmark
+from hospmit.model import SCENARIO_SETS
+from hospmit.planners import defer_choices, make_plan
+from hospmit.score import main as score_main
 
 # P(CRQC within 10 years) ranges from the Global Risk Institute's Quantum Threat
 # Timeline reports. 2019: computed from Table 1 of the report supplied by the
@@ -56,7 +56,7 @@ def test_external_planner_is_scored():
 def test_score_cli_runs(tmp_path, capsys):
     out = tmp_path / "scores.csv"
     score_main(["--out", str(out)])
-    assert out.exists() and "pqcplan-bench-v2" in capsys.readouterr().out
+    assert out.exists() and "hospmit-bench-v2" in capsys.readouterr().out
 
 
 def test_mlkem_grounding_loads():
@@ -68,8 +68,8 @@ def test_mlkem_grounding_loads():
 
 
 def test_short_horizon_set_registered_and_runs():
-    from pqcplan.benchmark import scenario_set_experiment
-    from pqcplan.model import SCENARIO_SETS
+    from hospmit.benchmark import scenario_set_experiment
+    from hospmit.model import SCENARIO_SETS
     assert [s.arrival_year for s in SCENARIO_SETS["short-v1"]] == [5.0, 7.0, 9.0]
     rows = scenario_set_experiment(seeds=(0,), budget_fractions=(0.25,), modes=("blocked",))
     sets = {r["scenario_set"] for r in rows}

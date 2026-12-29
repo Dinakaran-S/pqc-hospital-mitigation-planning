@@ -2,10 +2,10 @@ import itertools
 
 import numpy as np
 
-import pqcplan
-from pqcplan import PLANNER_REGISTRY, VendorPolicy, generate_inventory, make_problem, register_planner
-from pqcplan.model import full_migration_cost
-from pqcplan.planners import (
+import hospmit
+from hospmit import PLANNER_REGISTRY, VendorPolicy, generate_inventory, make_problem, register_planner
+from hospmit.model import full_migration_cost
+from hospmit.planners import (
     defer_choices, europol_levels, make_plan, migrate_only_optimal, optimizer,
     run_planners, solve_exact,
 )
@@ -116,8 +116,8 @@ def test_plugin_planner_registers_and_runs():
 def test_plugin_action_changes_optimum():
     from dataclasses import replace
     assets = generate_inventory(20, seed=0)
-    base_actions = tuple(pqcplan.ACTION_REGISTRY.values())
-    cheap = replace(pqcplan.ACTION_REGISTRY["compensate"], name="cheap_comp", cost_factor=0.01)
+    base_actions = tuple(hospmit.ACTION_REGISTRY.values())
+    cheap = replace(hospmit.ACTION_REGISTRY["compensate"], name="cheap_comp", cost_factor=0.01)
     budget = int(0.1 * full_migration_cost(assets))
     before = optimizer(make_problem(assets, base_actions), budget, RNG()).exposure
     after = optimizer(make_problem(assets, base_actions + (cheap,)), budget, RNG()).exposure
@@ -140,7 +140,7 @@ def test_europol_scores_reproduce_the_papers_use_cases():
     services', example use cases. Points of Sale: risk factors (3, 3, 1) -> 2 (Medium),
     migration time (3, 3, 3) -> 3 (High). Public websites: risk (3, 2, 2) -> 2 (Medium),
     migration time (1, 1, 1) -> 1 (Low)."""
-    from pqcplan.planners import europol_score
+    from hospmit.planners import europol_score
     assert europol_score(3, 3, 1) == 2
     assert europol_score(3, 3, 3) == 3
     assert europol_score(3, 2, 2) == 2

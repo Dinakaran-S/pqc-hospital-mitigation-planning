@@ -81,7 +81,7 @@ Lead over the best migrate-only plan as the assumed effectiveness of non-migrati
 
 | Scale | 0.25 | 0.5 | 0.75 | 1.0 |
 |---|---:|---:|---:|---:|
-| Main configuration | 0.016 | 0.028 | 0.056 | 0.108 |
+| Main configuration | 0.002 | 0.015 | 0.048 | 0.108 |
 | Before arrival, whole-asset credit | 0.082 | 0.092 | 0.154 | 0.302 |
 | All 30 years, separated | 0.005 | 0.015 | 0.045 | 0.098 |
 
@@ -122,11 +122,11 @@ Retention reduction was a design hypothesis; it is chosen rarely and changes res
 
 ## 8. Conclusion
 
-In a synthetic, assumption-driven model, allowing mitigation actions beyond migration lowers modelled exposure, but the advantage over a migrate-only plan is modest at the assumed effectiveness (0.108), falls to 0.028 at half that effectiveness, is material in about three joint draws in four, and depends on unmeasured effectiveness and in-transit shares. Most of the lead over ranking baselines comes from the menu, not from ordering or exact solving. Shared controls add a conditional gain that can reverse under correlated failure. The next steps that would most strengthen the work need real evidence: elicited or measured control effectiveness, a real CBOM from a healthcare setting, and real prices and failure rates for shared controls.
+In a synthetic, assumption-driven model, allowing mitigation actions beyond migration lowers modelled exposure, but the advantage over a migrate-only plan is modest at the assumed effectiveness (0.108), falls to 0.015 at half that effectiveness, is material in about three joint draws in four, and depends on unmeasured effectiveness and in-transit shares. Most of the lead over ranking baselines comes from the menu, not from ordering or exact solving. Shared controls add a conditional gain that can reverse under correlated failure. The next steps that would most strengthen the work need real evidence: elicited or measured control effectiveness, a real CBOM from a healthcare setting, and real prices and failure rates for shared controls.
 
 ## Appendix A. Time-indexed planning and the Lee comparison (secondary)
 
-*Timeline.* With yearly budget tranches and a cap on starts per year (`pqcplan/timeline.py`, 6 years, 8 seeds, main configuration), mean relative exposure at caps none/8/5/3 is: joint MILP over action and start year 0.571/0.573/0.596/0.661; static optimizer plan with an optimal MILP scheduler 0.576/0.578/0.616/0.687; same plan with a greedy scheduler 0.583/0.589/0.690/0.801; joint greedy 0.590/0.588/0.633/0.739; risk ranking 0.711 throughout. At a cap of 3, the static plan with a greedy scheduler loses to ranking, but with an optimal scheduler it beats ranking; choosing action and year jointly still beats optimize-then-schedule. All 192 MILP runs were optimal (gap at most 1e-6). Earlier statements that optimize-then-schedule loses to ranking were scheduler-dependent. (`docs/phase3_results.md`.)
+*Timeline.* With yearly budget tranches and a cap on starts per year (`hospmit/timeline.py`, 6 years, 8 seeds, main configuration), mean relative exposure at caps none/8/5/3 is: joint MILP over action and start year 0.571/0.573/0.596/0.661; static optimizer plan with an optimal MILP scheduler 0.576/0.578/0.616/0.687; same plan with a greedy scheduler 0.583/0.589/0.690/0.801; joint greedy 0.590/0.588/0.633/0.739; risk ranking 0.711 throughout. At a cap of 3, the static plan with a greedy scheduler loses to ranking, but with an optimal scheduler it beats ranking; choosing action and year jointly still beats optimize-then-schedule. All 192 MILP runs were optimal (gap at most 1e-6). Earlier statements that optimize-then-schedule loses to ranking were scheduler-dependent. (`docs/phase3_results.md`.)
 
 *Lee.* We ran Lee's planner on his own synthetic CBOMs (80-record archetypes, 6 inventories, 12 scaled instances, 60 s limit; all stopped at the limit with gaps 0-13%) through an adapter whose mapping is our assumption, and scored all plans on our independent simulator. His plans are the only executable ones (ours carry no timing), and the comparison is not like-for-like. The run was made in the pre-Phase-1 configuration. It does not support "better than Lee"; it shows only that extra actions matter under our model (`docs/lee_head_to_head.md`).
 

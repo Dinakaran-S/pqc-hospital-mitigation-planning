@@ -18,7 +18,7 @@ Ranking baselines migrate assets in order of a score (risk, lifetime, weight, be
 
 ## 5. Experiments
 
-Benchmark `pqcplan-bench-v1`: 20 synthetic inventories of 60 assets (generator `pqcplan-inventory-v1.0`), budgets of 10%, 25% and 50% of the cost of migrating everything, both vendor semantics. Metric: residual exposure as a share of doing nothing (lower is better).
+Benchmark `hospmit-bench-v1`: 20 synthetic inventories of 60 assets (generator `hospmit-inventory-v1.0`), budgets of 10%, 25% and 50% of the cost of migrating everything, both vendor semantics. Metric: residual exposure as a share of doing nothing (lower is better).
 
 **Main comparison (25% budget, 30% of assets vendor-affected).**
 
@@ -38,7 +38,7 @@ Benchmark `pqcplan-bench-v1`: 20 synthetic inventories of 60 assets (generator `
 5. Funding cadence: with the same total budget, receiving 50% two years later raises residual exposure from 0.276 to 0.285 under the joint optimum but to 0.361 if each tranche is planned without foresight (blocked reading).
 6. Arrival-date shifts of -5 to +10 years move results by only a few points, because long-lived records dominate.
 
-Figures: `results/fig_*.png`. Reproduce everything with `python -m pqcplan.reproduce`.
+Figures: `results/fig_*.png`. Reproduce everything with `python -m hospmit.reproduce`.
 
 ## 6. Survey grounding
 

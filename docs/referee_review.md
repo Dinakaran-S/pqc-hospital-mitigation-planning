@@ -4,7 +4,7 @@ Written after Phases 1 to 5, against `docs/paper.md` and the repository at commi
 
 ## Recommendation a referee would give
 
-**Reject for a security or healthcare-informatics journal as an empirical or decision-support result. Possible acceptance at a workshop as a conditional sensitivity study with an open benchmark, after the writing fixes in section A.** The paper's own numbers say the headline lead is small (0.108 of do-nothing exposure at assumed effectiveness), falls to 0.028 at half the assumed effectiveness, and is material in 73% of draws from ranges we chose ourselves.
+**Reject for a security or healthcare-informatics journal as an empirical or decision-support result. Possible acceptance at a workshop as a conditional sensitivity study with an open benchmark, after the writing fixes in section A.** The paper's own numbers say the headline lead is small (0.108 of do-nothing exposure at assumed effectiveness), falls to 0.015 at half the assumed effectiveness, and is material in 73% of draws from ranges we chose ourselves.
 
 ## 1. The central claim is close to a tautology
 
@@ -46,14 +46,14 @@ The optimizer's menu contains migration, so its exposure can never exceed the be
 
 - **C1. The independent simulator is not very independent.** It shares action delays, retention factor, effectiveness values and the transit-share assumption with the planner. Fix: let the simulator draw its own perturbed values from separate ranges and report how often the planner's plan stays best.
 - **C2. Baselines are mappings, not reproductions.** `qars` is QARS-inspired and its formulas were not copied; `shaw_cod`, `europol_scored`, `aivd_handbook` use our field mappings. A referee will say the baselines are strawmen. Fix: implement QARS and Shaw faithfully from the full papers (needs the full text of each), and test several alternative field mappings for the Europol and AIVD schemes to show the ranking is not mapping-driven.
-- **C3. The residual lead at zero effectiveness (0.015) is unexplained.** My best guess is retention, whose effect is a lifetime factor and is not scaled by the effectiveness scale. Fix: scale retention too, or trace it, and report.
+- **C3. (Fixed in 0.4.1.)** The residual lead at zero effectiveness (0.015) was caused by the retention factor being applied after effectiveness scaling, which undid the scaling. The lead is now 0.0 at zero scale.
 - **C4. The menu-adapted baselines are our own heuristics.** `+menu_density` closes up to 68% of the gap and the rest is attributed to ordering, but a stronger adapted baseline might close more. `greedy_action` already gets within 0.0007 of optimal, so the claim "ordering matters" is only about published rankings, not about all heuristics. Fix: say so, and add one more adaptation (for example a knapsack-style greedy with lookahead).
 - **C5. The timeline analysis ignores caps when choosing actions in the static plan** and uses a toy cap structure (starts per year). Fix: add staffing and window constraints (as Lee does) or drop timing claims from the paper body.
 - **C6. Lee comparison in the corrected model.** Re-run with the adapter; this also tests whether the corrected lead survives on his inventories.
 - **C7. No dependencies between assets.** A shared vendor, a shared certificate authority or a precedence constraint changes the best plan. Fix: add a precedence model, or limit claims to independent assets (done in threats; a referee will still ask).
 - **C8. The harm model is one number per cohort.** Binary exposure (lifetime longer than arrival) hides partial decryption and a gradual adversary. Fix: a graded harm function as a sensitivity.
 - **C9. Costs are multiples of migration cost, rounded.** The rounding is shown not to matter (Phase 1), but costs are not in money, and the budget fractions (10, 25, 50%) are arbitrary. Fix: report results over a continuous budget curve only.
-- **C10. The generator is the benchmark.** Results on `pqcplan-bench-v2` say nothing beyond the generator. The sensitivity generator varies structure and finds little effect, but both are ours. Fix: ship the benchmark as a test of solvers and state it is not a hospital model.
+- **C10. The generator is the benchmark.** Results on `hospmit-bench-v2` say nothing beyond the generator. The sensitivity generator varies structure and finds little effect, but both are ours. Fix: ship the benchmark as a test of solvers and state it is not a hospital model.
 - **C11. CI has not run.** The reproduce job compares PNG output, which may differ across machines, and the Windows jobs are untested. Fix: run it, and exclude PNG from the diff if it flaps.
 - **C12. Python 3.14 users cannot reproduce the full pipeline** (scipy has no wheel). Documented, but a referee running the code on a new Python hits it.
 - **C13. Test gaps.** The tests check code against its own model. There is no test that the model reproduces a published worked example from a source paper (for example a worked case from Shaw or ETSI).

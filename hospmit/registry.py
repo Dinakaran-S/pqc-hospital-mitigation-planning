@@ -2,13 +2,13 @@
 
 Add an action in one call:
 
-    from pqcplan import Action, register_action
+    from hospmit import Action, register_action
     register_action(Action("segment", 0.12, 0.4, 1.0, ("kex",), False))
 
 Add a planner in a few lines (a planner maps a Problem and a budget to a Plan):
 
-    from pqcplan import register_planner
-    from pqcplan.planners import make_plan, defer_choices
+    from hospmit import register_planner
+    from hospmit.planners import make_plan, defer_choices
 
     @register_planner("my_planner")
     def my_planner(problem, budget, rng):

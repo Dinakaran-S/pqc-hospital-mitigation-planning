@@ -118,11 +118,11 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);paddi
 
 <section id="repro">
 <h2>Reproduce and extend</h2>
-<pre>pip install -r requirements-pqcplan.txt
+<pre>pip install -r requirements-hospmit.txt
 python -m pytest -q
-python -m pqcplan.reproduce        # regenerates results/
+python -m hospmit.reproduce        # regenerates results/
 python scripts/build_site.py       # regenerates this page
-python -m pqcplan.score --planner mymodule:my_planner   # score your own planner</pre>
+python -m hospmit.score --planner mymodule:my_planner   # score your own planner</pre>
 <p class="note">Planners and actions are plug-ins registered by name. Inventories can come from a CycloneDX CBOM enriched with the <code>hcbom:</code> healthcare property set. See the repository's <code>docs/</code> folder.</p>
 </section>
 
@@ -137,7 +137,7 @@ const lab=m=>LABEL[m]||m;
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const h=(t,a={},kids=[])=>{const e=document.createElement(t);for(const k in a)k==="text"?e.textContent=a[k]:e.setAttribute(k,a[k]);kids.forEach(c=>e.appendChild(c));return e};
 const f3=x=>x.toFixed(3);
-document.getElementById("meta").textContent=`pqcplan ${D.meta.version} · ${D.meta.benchmark} · generator ${D.meta.generator} · ${D.meta.seeds} seeds × ${D.meta.n_assets} assets`;
+document.getElementById("meta").textContent=`hospmit ${D.meta.version} · ${D.meta.benchmark} · generator ${D.meta.generator} · ${D.meta.seeds} seeds × ${D.meta.n_assets} assets`;
 
 // benchmark table
 (function(){

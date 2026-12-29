@@ -2,8 +2,8 @@
 
 Purpose: evaluate plans under a model that is NOT the one the optimizer
 optimizes, so a plan cannot look good merely because it exploits its own
-objective (circularity). This module imports nothing from pqcplan.model,
-pqcplan.planners, pqcplan.shared or the optimizer; tests/test_harm_sim.py
+objective (circularity). This module imports nothing from hospmit.model,
+hospmit.planners, hospmit.shared or the optimizer; tests/test_harm_sim.py
 enforces that. It reads only plain attributes of assets and a plan's
 `choices` mapping {asset_id: action_name}.
 

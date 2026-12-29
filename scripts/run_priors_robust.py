@@ -1,7 +1,7 @@
 """Reproduce results/effectiveness_priors_robust.csv. Run from the repo root."""
 import collections, csv, os, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from pqcplan.priors import robust_experiment
+from hospmit.priors import robust_experiment
 
 agg = collections.defaultdict(list)
 for r in robust_experiment():

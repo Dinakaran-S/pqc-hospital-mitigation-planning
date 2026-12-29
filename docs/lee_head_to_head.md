@@ -3,7 +3,7 @@
 > **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
 
 Run on 2026-12-27 with the user's permission. Lee's repository (MIT) is not a
-dependency; `pqcplan/lee_adapter.py` needs a local checkout plus numpy, scipy,
+dependency; `hospmit/lee_adapter.py` needs a local checkout plus numpy, scipy,
 pandas and jsonschema. Results: `results/lee_head_to_head.csv`.
 
 ## What was run
@@ -11,7 +11,7 @@ pandas and jsonschema. Results: `results/lee_head_to_head.csv`.
 - Common inventory: Lee's own synthetic CBOM (`generate_cbom`), archetypes
   `public_agency` and `fintech`, 80 records each (68-74 transition-required),
   seeds 0-2, so 6 inventories. Each transition-required record became one
-  pqcplan asset (mapping in `lee_to_assets`; all of it is an assumption).
+  hospmit asset (mapping in `lee_to_assets`; all of it is an assumption).
 - Lee's budget, staffing and change-window caps were scaled by 80/800 or
   80/2000 and by a factor of 1.0 or 2.0 (12 instances). HiGHS time limit 60 s.
   **All 12 stopped at the time limit**, with MIP gaps of 0-13%, so his plans are
@@ -43,7 +43,7 @@ Scale 2.0: optimizer 0.15, migrate-only 0.16, Lee MILP 0.36 (Lee's RHEY 0.24).
    they were translated with naive timing (migrate ends in quarter 16,
    hybridize in quarter 8). That ignores staffing, window, RTO and precedence
    limits, and the translated plans break 36-67 of them on average. Lee's plans
-   break none. A pqcplan plan is therefore not a deployable schedule under his
+   break none. A hospmit plan is therefore not a deployable schedule under his
    model, and the gap measures his constraints, not his optimiser.
 2. **On our simulator his plan looks weak (0.51 against 0.45 for migrate-only
    at equal spend).** Our simulator applies each action with a fixed delay
@@ -58,16 +58,16 @@ Scale 2.0: optimizer 0.15, migrate-only 0.16, Lee MILP 0.36 (Lee's RHEY 0.24).
    0.42-0.45 for ours), even though ours ignore his constraints. His plan is
    clearly better at scale 2.0 (0.24 against 0.41), where ours leave the time
    dimension unused.
-4. **What this does and does not show.** It supports the claim that pqcplan's
+4. **What this does and does not show.** It supports the claim that hospmit's
    extra actions matter on the same inventory under our model. It does not show
-   that pqcplan beats Lee's planner: his model answers a different question
+   that hospmit beats Lee's planner: his model answers a different question
    (when, with which people, with which evidence), ours answers which
    mitigation per asset. The natural next step is the time-indexed model with
    our action menu (master record H5).
 
 ## Differences that matter
 
-| | Lee | pqcplan |
+| | Lee | hospmit |
 |---|---|---|
 | Actions | direct, hybrid-first | eight (defer, compensate, retain, retain+purge, hybridize, migrate, sig variants) |
 | Time | 36 quarters, milestones | yearly cohorts, fixed action delays |

@@ -5,8 +5,8 @@ import pathlib
 
 import numpy as np
 
-from pqcplan.analysis import VENDOR_MODES
-from pqcplan.benchmark import SEEDS, run_cell
+from hospmit.analysis import VENDOR_MODES
+from hospmit.benchmark import SEEDS, run_cell
 
 PLANNERS = ["optimizer", "greedy_action", "migrate_only_optimal", "cost_of_delay", "rank_risk"]
 BUDGETS = (0.10, 0.25, 0.50)

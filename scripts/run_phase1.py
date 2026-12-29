@@ -1,7 +1,7 @@
 """Reproduce results/phase1_*.csv. Run from the repo root: python scripts/run_phase1.py"""
 import csv, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from pqcplan import phase1
+from hospmit import phase1
 
 JOBS = {
     "phase1_window_channel.csv": phase1.window_channel,

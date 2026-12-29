@@ -1,6 +1,6 @@
-# Exposure and Mitigation-Action Model (pqcplan v0.4)
+# Exposure and Mitigation-Action Model (hospmit v0.4)
 
-All inventories are **synthetic** and all parameters are **assumptions** unless `results/parameters.md` (generated from `pqcplan/provenance.py`) says a source was checked. No claim here is a finding about real hospitals.
+All inventories are **synthetic** and all parameters are **assumptions** unless `results/parameters.md` (generated from `hospmit/provenance.py`) says a source was checked. No claim here is a finding about real hospitals.
 
 ## Assets and exposure
 
@@ -23,7 +23,7 @@ Sensitivity options: `harvest_window="all"` (all 30 cohorts count) and `channel_
 | compensate_sig | sig | 0.20 | removes 30% | 1 | no |
 | migrate_sig | sig | 1.00 | removes 100% | 5 | yes |
 
-Add an action in one line with `pqcplan.register_action(Action(...))`.
+Add an action in one line with `hospmit.register_action(Action(...))`.
 
 ## Vendor-blocked semantics (a parameter, both variants are run)
 
@@ -31,7 +31,7 @@ Add an action in one line with `pqcplan.register_action(Action(...))`.
 
 ## Reading the results
 
-Run `python -m pqcplan.reproduce` and see `results/`. Main configuration, budget 25% of full-migration cost, 30% of assets vendor-affected, 20 synthetic inventories of 60 assets, residual exposure as a share of doing nothing (synthetic data, assumed parameters; `results/phase4_main_table.csv` has bootstrap intervals over inventories):
+Run `python -m hospmit.reproduce` and see `results/`. Main configuration, budget 25% of full-migration cost, 30% of assets vendor-affected, 20 synthetic inventories of 60 assets, residual exposure as a share of doing nothing (synthetic data, assumed parameters; `results/phase4_main_table.csv` has bootstrap intervals over inventories):
 
 | Method | blocked | delayed |
 |---|---:|---:|
@@ -46,14 +46,14 @@ What this does and does not show:
 
 - The optimizer's lead over the best migrate-only plan is 0.108 (blocked) and 0.104 (delayed). Over the whole benchmark grid (3 budgets, both vendor readings) the mean is optimizer 0.528, migrate-only 0.621, ranking baselines 0.62 to 0.72.
 - Most of the lead over ranking baselines is the action menu. Giving baselines the same menu (our adaptation, `docs/phase3_results.md`) closes 20 to 68% of their gap; the best adapted baseline stays 0.035 behind the optimizer.
-- The lead depends on assumed effectiveness: it is 0.028 at half the assumed effectiveness and 0.016 at a quarter (`results/breakeven.csv`). Over 2,000 joint random draws of the inputs it is at least 0.02 in 73% of draws (`docs/phase2_results.md`).
+- The lead depends on assumed effectiveness: it is 0.015 at half the assumed effectiveness and 0.002 at a quarter (`results/breakeven.csv`). Over 2,000 joint random draws of the inputs it is at least 0.02 in 73% of draws (`docs/phase2_results.md`).
 - Retention reduction is chosen for very few assets and adds little (0.518 with it, 0.527 without). Our retention floors leave little room; this is a property of the generator, not an empirical finding.
 - Exact solving adds about 0.0007 over the greedy action-aware rule: it is a certificate, not a gain.
 
-## Model v2 extensions (`pqcplan/extended.py`, outside benchmark v2)
+## Model v2 extensions (`hospmit/extended.py`, outside benchmark v2)
 
 - **Combined actions** (`compensate_retain`, `hybridize_retain`, costs additive, assumed) are available through `extended_actions()` and are not registered by default, so benchmark scores stay comparable. Effect: 0.504 against 0.518 (blocked) at the default setting (`results/action_sets.csv`).
-- **Phased budgets**: money arrives in tranches (default: part now, rest in 2 years); an action funded later starts later. `solve_phased` is exact; `myopic_phased_plan` plans each tranche without foresight as a comparison. Run by `python -m pqcplan.reproduce` into `results/funding_split.csv`.
+- **Phased budgets**: money arrives in tranches (default: part now, rest in 2 years); an action funded later starts later. `solve_phased` is exact; `myopic_phased_plan` plans each tranche without foresight as a comparison. Run by `python -m hospmit.reproduce` into `results/funding_split.csv`.
 
 ## Limits
 
@@ -68,7 +68,7 @@ Actions are independent per asset; no dependencies or shared vendors; phased bud
 Synthetic data, assumed parameters, 25% budget, 20 seeds, main configuration.
 
 - **Which actions matter (exact optimum with one action removed).** Blocked / delayed: all actions 0.518 / 0.517; without compensate 0.557 / 0.540; without hybridize 0.540 / 0.538; without retention 0.527 / 0.526; migrate only 0.627 / 0.621.
-- **How good must those actions be?** `results/breakeven.csv`, blocked: lead over migrate-only 0.108 at the assumed effectiveness, 0.056 at 75%, 0.028 at 50%, 0.016 at 25%, and still 0.015 at zero scale. We have not traced the source of that residual lead; a likely cause is retention, whose effect is a lifetime factor and is not reduced by the effectiveness scale, so the lead at low scales is partly not about compensate or hybridize. The decline is gradual, with no sharp threshold (`docs/phase2_results.md`).
+- **How good must those actions be?** `results/breakeven.csv`, blocked: lead over migrate-only 0.108 at the assumed effectiveness, 0.048 at 75%, 0.015 at 50%, 0.002 at 25%, and 0.0 at zero scale. (An earlier version showed a residual 0.015 at zero scale; it was a bug in which the retention factor was applied after effectiveness scaling and undid it, fixed in 0.4.1.) The decline is gradual, with no sharp threshold (`docs/phase2_results.md`).
 - **Phased budgets** (`funding_split.csv`, blocked): with 50% available now, the planned two-tranche optimum is 0.538 and the plan without foresight is 0.580.
 - **Paired intervals** (`paired_stats.csv`) report the size of each gap, for example 0.108 (95% bootstrap 0.101 to 0.116) against migrate-only. They are not evidence of "wins": the optimizer is exact on the model it is scored on and cannot lose there. The bootstrap covers inventory sampling only.
 

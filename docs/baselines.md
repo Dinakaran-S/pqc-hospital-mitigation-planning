@@ -20,13 +20,13 @@ All baselines use the same exposure model and budget. The "migrate only" ones ca
 
 **PQC Planner.** The project master record identifies it as Gharote et al., COMSNETS 2026 (poster track), an integer program that assigns each application to one migration phase under per-phase budget and resource limits; the record's author read it in full. An earlier web search in this project did not find it, the paper itself (DOI 10.1109/COMSNETS67989.2026.11418114) was supplied and checked on 27 Dec 2026 (see `notes/pqc_planner.md`). It is not reimplemented. `migrate_only_optimal` is the single-budget stand-in (exact optimum with migration as the only action); a phased, time-indexed reimplementation is not built.
 
-**Shared-action baselines** (`rank_risk_gateway`, `group_greedy`, `migrate_only`, `shared_optimizer`) live in `pqcplan/shared.py` and are described in [`shared_actions.md`](shared_actions.md). `rank_mosca` is a plain Mosca-margin ordering; the QARS score itself is the `qars` planner (see `notes/qars.md`).
+**Shared-action baselines** (`rank_risk_gateway`, `group_greedy`, `migrate_only`, `shared_optimizer`) live in `hospmit/shared.py` and are described in [`shared_actions.md`](shared_actions.md). `rank_mosca` is a plain Mosca-margin ordering; the QARS score itself is the `qars` planner (see `notes/qars.md`).
 
 Add a planner:
 
 ```python
-from pqcplan import register_planner
-from pqcplan.planners import make_plan, defer_choices
+from hospmit import register_planner
+from hospmit.planners import make_plan, defer_choices
 
 @register_planner("my_planner")
 def my_planner(problem, budget, rng):
@@ -34,4 +34,4 @@ def my_planner(problem, budget, rng):
     return make_plan("my_planner", picks)
 ```
 
-Score it without registering: `python -m pqcplan.score --planner mypkg.mymod:my_planner`.
+Score it without registering: `python -m hospmit.score --planner mypkg.mymod:my_planner`.

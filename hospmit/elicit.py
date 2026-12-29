@@ -1,6 +1,6 @@
 """Turn expert-elicitation responses into parameter-override files.
 
-    python -m pqcplan.elicit elicitation/responses.csv OUT_DIR
+    python -m hospmit.elicit elicitation/responses.csv OUT_DIR
 
 Input CSV columns: respondent_id, role, action, parameter, low, likely, high
 (other columns are ignored). `action` is a model action name, or `vendor`
@@ -9,7 +9,7 @@ delay_years, lifetime_factor (for vendor: delay_years).
 
 Output: overrides_low.json, overrides_likely.json, overrides_high.json
 (median across respondents of each statistic, loadable by
-`python -m pqcplan.params`) and summary.csv. "low" and "high" are raw values:
+`python -m hospmit.params`) and summary.csv. "low" and "high" are raw values:
 for effectiveness, low means LESS effective; for cost and delay, low means
 cheaper or faster. Run all three; do not average them.
 Fewer than 3 respondents are reported, not hidden: the provenance string says n.

@@ -130,4 +130,4 @@ These findings apply only to the scanned public endpoints.
 - The survey is real but small. It motivates the modelling problem (legacy TLS and no hybrid key exchange on hospital endpoints) and is not a prevalence estimate.
 - Only two of the ten endpoints are hospital-related; the others are comparison sectors.
 - Legacy-protocol findings for Google and www.aiims.edu still need confirmation with a second tool (planned: testssl.sh or nmap `ssl-enum-ciphers`).
-- The planning model in `pqcplan/` does not use these scan results as parameters; it uses synthetic inventories with assumed values.
+- The planning model in `hospmit/` does not use these scan results as parameters; it uses synthetic inventories with assumed values.

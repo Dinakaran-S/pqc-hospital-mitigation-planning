@@ -1,4 +1,4 @@
-from pqcplan.analysis import ablation_experiment, breakeven_experiment, paired_stats
+from hospmit.analysis import ablation_experiment, breakeven_experiment, paired_stats
 
 
 def test_ablation_orders_action_sets():

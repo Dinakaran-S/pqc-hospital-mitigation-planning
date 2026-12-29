@@ -24,5 +24,5 @@ Other details recorded: Eq. 7 asks for at least one application per category in 
 ## How this repository relates to it
 
 * `migrate_only_optimal` is our **single-budget stand-in**: exact optimum when migration is the only action. It is not a reimplementation of Eq. 1 to 7.
-* A phased, time-indexed migrate-only reimplementation (per-phase budgets, risk growth, dependencies) is **not built**. `pqcplan/extended.py` has a two-tranche budget split, which is a much smaller step. If a reviewer asks for a head-to-head with PQC Planner, build it from the paper itself, state which equations were reproduced, and allow unscheduled assets with a penalty so vendor-blocked assets do not make the model infeasible.
+* A phased, time-indexed migrate-only reimplementation (per-phase budgets, risk growth, dependencies) is **not built**. `hospmit/extended.py` has a two-tranche budget split, which is a much smaller step. If a reviewer asks for a head-to-head with PQC Planner, build it from the paper itself, state which equations were reproduced, and allow unscheduled assets with a penalty so vendor-blocked assets do not make the model infeasible.
 * Do not call it wrong in the paper. Cite it as the closest scheduling prior art.

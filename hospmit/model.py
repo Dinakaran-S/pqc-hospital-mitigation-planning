@@ -1,6 +1,6 @@
 """Exposure and mitigation-action model for hospital cryptographic assets.
 
-Parameters here are ASSUMPTIONS unless pqcplan/provenance.py says otherwise.
+Parameters here are ASSUMPTIONS unless hospmit/provenance.py says otherwise.
 
 Time is in years from the planning date. Two kinds of asset:
 
@@ -56,7 +56,7 @@ LEGACY_OPTIONS = ModelOptions(harvest_window="all", channel_aware=False)
 
 # Share of a key-exchange asset's exposure that is data in transit (WAN + LAN),
 # by category. ASSUMPTION; the numbers equal the WAN+LAN shares in
-# pqcplan/harm_sim.py CHANNEL_SHARES, so planner and simulator share this
+# hospmit/harm_sim.py CHANNEL_SHARES, so planner and simulator share this
 # assumption. The remainder is data at rest (stored data and backups).
 TRANSIT_SHARE = {
     "default": 0.60, "ehr_core": 0.40, "patient_portal": 0.70, "pacs_archive": 0.25,

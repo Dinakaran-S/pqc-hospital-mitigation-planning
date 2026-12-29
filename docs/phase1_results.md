@@ -47,13 +47,13 @@ Lead over the best migrate-only plan as non-migration actions are scaled
 
 | Effectiveness of non-migration actions | Main | Legacy |
 |---|---|---|
-| 0.25 times | 0.016 | 0.019 |
-| 0.50 times | 0.028 | 0.046 |
-| 0.75 times | 0.056 | 0.137 |
+| 0.25 times | 0.002 | 0.019 |
+| 0.50 times | 0.015 | 0.046 |
+| 0.75 times | 0.048 | 0.137 |
 | 1.00 times | 0.108 | 0.293 |
 
 In the main configuration the lead stays positive but is small below the
-assumed effectiveness and is 0.016 at a quarter of it. No confidence interval
+assumed effectiveness and is 0.002 at a quarter of it. No confidence interval
 has been computed, so "approaches zero" is the most this table supports.
 Intervals and a global sensitivity analysis are Phase 2.
 
@@ -90,7 +90,7 @@ average in-transit share), against 100% before; migrate removes 100%.
   parameters, so agreement between them is weak evidence.
 - Regenerated results are **not** yet committed for the older tables
   (`benchmark_scores.csv`, sweeps, README numbers): they still show the legacy
-  configuration. `python -m pqcplan.reproduce` now regenerates them with the new
+  configuration. `python -m hospmit.reproduce` now regenerates them with the new
   defaults. Phase 4 and 5 will bring every document in line.
 - Segment effectiveness differs between model (0.4 for both parts) and
   simulator (0.7 LAN, 0.3 stored); not changed, to be examined in Phase 2.

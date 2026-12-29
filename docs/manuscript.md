@@ -46,7 +46,7 @@ Mosca's argument that data lifetime plus migration time must be shorter than the
 
 ### 2.3 Migration modelling and optimisation
 
-Loebenberger et al. formalise migration projects with dependencies and expected complexity (arXiv:2408.05997); Näther et al. review migration of software systems (arXiv:2404.12854). The closest optimisation work we found is an open, unreviewed repository by Lee (`open_pqc_transition_planner`, 2026) that formulates a time-indexed MILP for the timing and route (direct or hybrid-first) of each asset's transition under budget, staffing, downtime, precedence and audit-evidence constraints, on synthetic finance and public-sector inventories **[verify: code not run, reported gains not checked]**. It differs from ours in what is decided: it schedules migration routes over time, while we choose among mitigation actions per asset with vendor-control semantics and healthcare retention. Our model has only two budget tranches and no precedence constraints, so the two are complementary and should be compared on a common benchmark; our `pqcplan.score` interface allows an external planner to be scored.
+Loebenberger et al. formalise migration projects with dependencies and expected complexity (arXiv:2408.05997); Näther et al. review migration of software systems (arXiv:2404.12854). The closest optimisation work we found is an open, unreviewed repository by Lee (`open_pqc_transition_planner`, 2026) that formulates a time-indexed MILP for the timing and route (direct or hybrid-first) of each asset's transition under budget, staffing, downtime, precedence and audit-evidence constraints, on synthetic finance and public-sector inventories **[verify: code not run, reported gains not checked]**. It differs from ours in what is decided: it schedules migration routes over time, while we choose among mitigation actions per asset with vendor-control semantics and healthcare retention. Our model has only two budget tranches and no precedence constraints, so the two are complementary and should be compared on a common benchmark; our `hospmit.score` interface allows an external planner to be scored.
 
 ### 2.4 Healthcare
 
@@ -74,7 +74,7 @@ Ranking baselines migrate assets in order of a score (risk, lifetime, weight, be
 
 ## 5. Experiments
 
-Benchmark `pqcplan-bench-v1`: 20 synthetic inventories of 60 assets (generator `pqcplan-inventory-v1.0`), budgets of 10%, 25% and 50% of the cost of migrating everything, both vendor semantics. Metric: residual exposure as a share of doing nothing (lower is better).
+Benchmark `hospmit-bench-v1`: 20 synthetic inventories of 60 assets (generator `hospmit-inventory-v1.0`), budgets of 10%, 25% and 50% of the cost of migrating everything, both vendor semantics. Metric: residual exposure as a share of doing nothing (lower is better).
 
 **Main comparison (25% budget, 30% of assets vendor-affected).**
 
@@ -94,7 +94,7 @@ Benchmark `pqcplan-bench-v1`: 20 synthetic inventories of 60 assets (generator `
 5. Funding cadence: with the same total budget, receiving 50% two years later raises residual exposure from 0.276 to 0.285 under the joint optimum but to 0.361 if each tranche is planned without foresight (blocked reading).
 6. Arrival-date shifts of -5 to +10 years move results by only a few points, because long-lived records dominate.
 
-Figures: `results/fig_*.png`. Reproduce everything with `python -m pqcplan.reproduce`.
+Figures: `results/fig_*.png`. Reproduce everything with `python -m hospmit.reproduce`.
 
 ![Figure: Residual exposure against budget.](../results/fig_budget_fraction.png)
 *Figure. Residual exposure against budget. Synthetic data.*
@@ -147,7 +147,7 @@ When the same total budget arrives in two tranches, a plan that anticipates the 
 
 ### Reuse
 
-The package registers actions and planners by name, so another group can add an action (for example segmentation) or a planner and score it on the same seeded benchmark with `python -m pqcplan.score`. A CBOM enrichment command adds the healthcare properties to scanner output. The `hcbom:` prefix is ours and unregistered; registering it with the CycloneDX community is an open item.
+The package registers actions and planners by name, so another group can add an action (for example segmentation) or a planner and score it on the same seeded benchmark with `python -m hospmit.score`. A CBOM enrichment command adds the healthcare properties to scanner output. The `hcbom:` prefix is ours and unregistered; registering it with the CycloneDX community is an open item.
 
 ## 8. Conclusion
 

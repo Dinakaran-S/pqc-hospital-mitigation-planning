@@ -1,4 +1,4 @@
-"""Open benchmark "pqcplan-bench-v2" and the sensitivity experiments.
+"""Open benchmark "hospmit-bench-v2" and the sensitivity experiments.
 
 Benchmark v2 is fully fixed: inventory generator version, 20 seeds, 60
 assets (key-exchange and signature categories; complexity 2 to 7), scenario
@@ -15,7 +15,7 @@ better. Regret is the gap to the exact action-aware optimizer.
 Score a new planner with one command (module:function must register itself
 or be passed as a planner callable):
 
-    python -m pqcplan.score --planner mypkg.mymodule:my_planner
+    python -m hospmit.score --planner mypkg.mymodule:my_planner
 """
 
 from dataclasses import replace
@@ -30,7 +30,7 @@ from .model import (
 from .registry import default_actions
 from .planners import run_planners
 
-BENCH_ID = "pqcplan-bench-v2"
+BENCH_ID = "hospmit-bench-v2"
 N_ASSETS = 60
 SEEDS = tuple(range(20))
 SCENARIO_SET = "central-v1"
@@ -70,10 +70,11 @@ def run_cell(params, seed, planner_names=None, extra_planners=None):
     p = dict(DEFAULT)
     p.update(params)
     assets = generate_inventory(N_ASSETS, seed, p["blocked_share"])
-    actions = tuple(
+    base = tuple(
         replace(a, lifetime_factor=p["retention_factor"]) if a.name.startswith("retain") else a
-        for a in scale_effectiveness(default_actions(), p["effectiveness_scale"])
+        for a in default_actions()
     )
+    actions = scale_effectiveness(base, p["effectiveness_scale"])
     scenarios = shift_scenarios(SCENARIO_SETS[p.get("scenario_set", SCENARIO_SET)], p["arrival_shift"])
     vendor = VendorPolicy(p["vendor_mode"], p["vendor_delay"])
     problem = make_problem(assets, actions, scenarios, vendor, horizon=p["horizon"],

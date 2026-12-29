@@ -1,6 +1,6 @@
 # Collecting real parameter values
 
-The model's costs, effects, delays and lifetimes are assumptions. To replace them, ask hospital IT, security and clinical-informatics staff the questions below, record answers per action or system category, and put them in a JSON file for `python -m pqcplan.params FILE` (see `examples/parameter_overrides.json`). Keep who answered, when, and how many people, in each `provenance` string. These questions are a starting point and were not piloted.
+The model's costs, effects, delays and lifetimes are assumptions. To replace them, ask hospital IT, security and clinical-informatics staff the questions below, record answers per action or system category, and put them in a JSON file for `python -m hospmit.params FILE` (see `examples/parameter_overrides.json`). Keep who answered, when, and how many people, in each `provenance` string. These questions are a starting point and were not piloted.
 
 **Per action** (compensate, retain, hybridize, migrate, signature variants)
 1. Relative to fully migrating one typical system of this category, what share of the effort and cost does the action need? (`cost_factor`)
@@ -18,4 +18,4 @@ The model's costs, effects, delays and lifetimes are assumptions. To replace the
 
 Use the low, likely and high answers as three runs, not as one average.
 
-A ready-to-use kit is in `elicitation/` (questionnaire, response template, invitation email draft). `python -m pqcplan.elicit` converts responses into override files.
+A ready-to-use kit is in `elicitation/` (questionnaire, response template, invitation email draft). `python -m hospmit.elicit` converts responses into override files.

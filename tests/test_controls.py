@@ -4,12 +4,12 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from pqcplan import ACTION_REGISTRY
-from pqcplan.benchmark import SEEDS, run_cell
-from pqcplan.harm_sim import ACTION_EFFECTS, ACTION_SCOPE, CHANNELS, evaluate_plans
-from pqcplan.model import (DEFAULT_OPTIONS, LEGACY_OPTIONS, SCENARIOS, Asset, ModelOptions,
+from hospmit import ACTION_REGISTRY
+from hospmit.benchmark import SEEDS, run_cell
+from hospmit.harm_sim import ACTION_EFFECTS, ACTION_SCOPE, CHANNELS, evaluate_plans
+from hospmit.model import (DEFAULT_OPTIONS, LEGACY_OPTIONS, SCENARIOS, Asset, ModelOptions,
                            expected_exposure, scenario_exposure, transit_share)
-from pqcplan.shared import GATEWAY, SEGMENT
+from hospmit.shared import GATEWAY, SEGMENT
 
 
 def kex(cat="ehr_core", life=12.0, weight=2.0, floor=0.0):

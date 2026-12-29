@@ -2,7 +2,7 @@
 
 > **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
 
-Status: first draft. Numbers come from `results/` (synthetic inventories, assumed parameters, 20 seeds of 60 assets, benchmark `pqcplan-bench-v1`). Items marked **[verify]** need checking against `docs/literature.md`. No novelty claim is made.
+Status: first draft. Numbers come from `results/` (synthetic inventories, assumed parameters, 20 seeds of 60 assets, benchmark `hospmit-bench-v1`). Items marked **[verify]** need checking against `docs/literature.md`. No novelty claim is made.
 
 ## Abstract (about 200 words)
 
@@ -43,7 +43,7 @@ When the same total budget arrives in two tranches, a plan that anticipates the 
 
 ### Reuse
 
-The package registers actions and planners by name, so another group can add an action (for example segmentation) or a planner and score it on the same seeded benchmark with `python -m pqcplan.score`. A CBOM enrichment command adds the healthcare properties to scanner output. The `hcbom:` prefix is ours and unregistered; registering it with the CycloneDX community is an open item.
+The package registers actions and planners by name, so another group can add an action (for example segmentation) or a planner and score it on the same seeded benchmark with `python -m hospmit.score`. A CBOM enrichment command adds the healthcare properties to scanner output. The `hcbom:` prefix is ours and unregistered; registering it with the CycloneDX community is an open item.
 
 ## Conclusion
 

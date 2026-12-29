@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from pqcplan import phase2 as P
+from hospmit import phase2 as P
 
 
 def test_latin_hypercube_has_one_point_per_stratum():
@@ -25,7 +25,7 @@ def test_lead_is_never_negative_because_the_menu_contains_migration():
 
 
 def test_run_draw_restores_module_globals():
-    from pqcplan import model
+    from hospmit import model
     before = (dict(model.TRANSIT_SHARE), model.SIG_EQUIVALENT_YEARS)
     P.run_draw(P.draw_parameters(1, seed=0)[0], 7, n_assets=20)
     assert (model.TRANSIT_SHARE, model.SIG_EQUIVALENT_YEARS) == before

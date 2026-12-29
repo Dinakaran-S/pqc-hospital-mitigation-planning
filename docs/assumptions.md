@@ -1,6 +1,6 @@
 # Table of assumptions
 
-Every number below is an assumption of this project unless the "Source" column says otherwise. None has been measured at a hospital or elicited from an expert. "Swept" says where the paper varies it. Code constants are in `pqcplan/model.py`, `pqcplan/shared.py`, `pqcplan/inventory.py`, `pqcplan/harm_sim.py`.
+Every number below is an assumption of this project unless the "Source" column says otherwise. None has been measured at a hospital or elicited from an expert. "Swept" says where the paper varies it. Code constants are in `hospmit/model.py`, `hospmit/shared.py`, `hospmit/inventory.py`, `hospmit/harm_sim.py`.
 
 ## A. Threat and exposure model
 
@@ -34,7 +34,7 @@ Every number below is an assumption of this project unless the "Source" column s
 
 Source for all rows: assumption. The ML-KEM benchmark in this repository shows that compute cost per handshake is tens to hundreds of microseconds on a desktop CPU, so these costs stand for labour, testing and coordination and are not derived from it.
 
-## C. Synthetic hospital inventory (generator `pqcplan-inventory-v1.0`)
+## C. Synthetic hospital inventory (generator `hospmit-inventory-v1.0`)
 
 | Category | Role | Share | Data life (y) | Weight | Complexity | Vendor propensity | Retention floor (y) | In-transit share |
 |---|---|---:|---:|---:|---:|---:|---:|---:|

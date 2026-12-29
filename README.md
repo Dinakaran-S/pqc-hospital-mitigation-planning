@@ -12,12 +12,12 @@ For each asset the planner picks one action: do nothing, compensate, reduce rete
 
 | Question | Answer in this repository |
 |---|---|
-| What can be chosen? | Eight per-asset actions plus gateway and segment shared actions (`pqcplan/model.py`, `pqcplan/shared.py`) |
-| How is exposure measured? | Expected exposure over quantum-arrival scenarios (planner), and independently by a Monte Carlo harm simulator with harvest channels and CVaR95 (`pqcplan/harm_sim.py`) |
-| How is the best plan found? | Exact multiple-choice knapsack, extended to fixed-charge shared actions for disjoint groups (`pqcplan/planners.py`, `pqcplan/shared.py`) |
-| What is it compared with? | 17 registered planners: 3 action-aware (exact optimizer, greedy rule, optimizer without retention), the migrate-only optimum, 11 migrate-only rankings (including our mappings of QARS, Europol 2026, AIVD handbook and Shaw cost-of-delay), a do-nothing and a random reference; plus group-aware greedy and a "ranking plus gateway" rule for shared actions. Menu-equipped versions of the rankings are our adaptations (`pqcplan/fairness.py`) |
+| What can be chosen? | Eight per-asset actions plus gateway and segment shared actions (`hospmit/model.py`, `hospmit/shared.py`) |
+| How is exposure measured? | Expected exposure over quantum-arrival scenarios (planner), and independently by a Monte Carlo harm simulator with harvest channels and CVaR95 (`hospmit/harm_sim.py`) |
+| How is the best plan found? | Exact multiple-choice knapsack, extended to fixed-charge shared actions for disjoint groups (`hospmit/planners.py`, `hospmit/shared.py`) |
+| What is it compared with? | 17 registered planners: 3 action-aware (exact optimizer, greedy rule, optimizer without retention), the migrate-only optimum, 11 migrate-only rankings (including our mappings of QARS, Europol 2026, AIVD handbook and Shaw cost-of-delay), a do-nothing and a random reference; plus group-aware greedy and a "ranking plus gateway" rule for shared actions. Menu-equipped versions of the rankings are our adaptations (`hospmit/fairness.py`) |
 | Where does ranking fail? | Fan-out sweep, regret decomposition, regime map, gateway sensitivity (`docs/shared_actions.md`) |
-| Can I plug in my own? | Yes: `@register_planner`, `register_action`, parameter overrides, a seeded benchmark and `python -m pqcplan.score` |
+| Can I plug in my own? | Yes: `@register_planner`, `register_action`, parameter overrides, a seeded benchmark and `python -m hospmit.score` |
 
 ## Headline results (synthetic data, assumed parameters, conditional on them)
 
@@ -25,7 +25,7 @@ Main configuration (traffic recorded before quantum arrival only; in-transit and
 
 * **Base comparison.** The action-aware optimizer leaves 0.52 of the do-nothing exposure, against 0.63 for the best migrate-only plan and 0.64 to 0.73 for the published-score rankings (blocked reading; delayed is similar). The lead over migrate-only is 0.108 (95% bootstrap over inventories 0.101 to 0.116). An earlier version of the model credited whole-asset effectiveness and post-arrival traffic and reported a lead of 0.29; that was an error and is corrected ([`docs/phase1_results.md`](docs/phase1_results.md)).
 * **Most of the lead over rankings is the menu, not the solver.** Rankings given the same menu (our adaptation, not the published methods) close 20 to 68% of their gap; the best remaining gap to the optimizer is 0.035. Exact solving adds 0.0007 over a greedy action-aware rule ([`docs/phase3_results.md`](docs/phase3_results.md)). Win counts against baselines are not used as evidence: an exact solver cannot lose on its own model.
-* **The lead depends on how well non-migration actions work.** It falls to 0.028 at half the assumed effectiveness and 0.016 at a quarter. With 19 inputs varied together (2,000 draws) it is at least 0.02 in 73% of draws, and in 38% when compensate and hybridize both work at half the assumed level or less. It declines gradually; there is no sharp threshold. The in-transit share, which we assumed, matters as much as any action parameter ([`docs/phase2_results.md`](docs/phase2_results.md)).
+* **The lead depends on how well non-migration actions work.** It falls to 0.015 at half the assumed effectiveness and 0.002 at a quarter. With 19 inputs varied together (2,000 draws) it is at least 0.02 in 73% of draws, and in 38% when compensate and hybridize both work at half the assumed level or less. It declines gradually; there is no sharp threshold. The in-transit share, which we assumed, matters as much as any action parameter ([`docs/phase2_results.md`](docs/phase2_results.md)).
 * **Shared gateways are a conditional benefit.** With zones of 10 assets the shared-aware optimum leaves 0.38, group-aware greedy 0.45, ranking 0.65 (independent simulator: 0.40, 0.54, 0.76). Over 400 draws the gateway's extra lead is at least 0.02 in 50% of draws and below 0.005 in 43%, and it is decided by the gateway's price and effectiveness, which are unmeasured. If a gateway can fail, a naive shared plan can be worse than no gateway ([`docs/phase2_results.md`](docs/phase2_results.md), [`docs/shared_actions.md`](docs/shared_actions.md)).
 * **Timing (secondary).** With a yearly cap on starts, optimize-then-schedule loses to ranking only if the scheduler is greedy; with an optimal scheduler it does not, and choosing action and start year jointly still helps ([`docs/phase3_results.md`](docs/phase3_results.md)).
 * **Lee's time-indexed planner.** His plans are the only executable schedules in that comparison, the comparison is not like-for-like, and it was run before the model correction. It is not a claim to beat his planner ([`docs/lee_head_to_head.md`](docs/lee_head_to_head.md)).
@@ -35,9 +35,9 @@ Main configuration (traffic recorded before quantum arrival only; in-transit and
 
 | Part | What it gives you |
 |---|---|
-| `pqcplan/` | **The action-aware system:** exposure model, action and planner registries, exact optimizer, shared actions, independent harm simulator, experiments, phased budgets, vendor readings |
-| Benchmark `pqcplan-bench-v2` ([`docs/benchmark.md`](docs/benchmark.md)) | Seeded synthetic inventory generator (golden-hash test), sensitivity sweeps, short-horizon arrival set, one command to reproduce everything |
-| CBOM adapter | A healthcare property set (`hcbom:`) for CycloneDX CBOM, a JSON Schema, and `python -m pqcplan.cbom --enrich` |
+| `hospmit/` | **The action-aware system:** exposure model, action and planner registries, exact optimizer, shared actions, independent harm simulator, experiments, phased budgets, vendor readings |
+| Benchmark `hospmit-bench-v2` ([`docs/benchmark.md`](docs/benchmark.md)) | Seeded synthetic inventory generator (golden-hash test), sensitivity sweeps, short-horizon arrival set, one command to reproduce everything |
+| CBOM adapter | A healthcare property set (`hcbom:`) for CycloneDX CBOM, a JSON Schema, and `python -m hospmit.cbom --enrich` |
 | Pages | Static results page and an in-browser explorer (JavaScript port, tested against Python) |
 | `elicitation/` | Questionnaire, invitation draft and a script that turns expert answers into parameter overrides |
 | `docs/review_protocol.md` | Draft scoping-review protocol for interim controls on non-migratable assets |
@@ -46,12 +46,12 @@ Main configuration (traffic recorded before quantum arrival only; in-transit and
 ## Quick start
 
 ```powershell
-pip install -r requirements-pqcplan.txt   # pinned versions
+pip install -r requirements-hospmit.txt   # pinned versions
 pip install -e .
 python -m pytest -q                 # all tests
-python -m pqcplan.score             # compare planners on the benchmark
-python -m pqcplan.reproduce         # ONE command: every CSV, figure, the explorer and results page (about 12 min)
-python -m pqcplan.reproduce --core-only   # benchmark tables and figures only
+python -m hospmit.score             # compare planners on the benchmark
+python -m hospmit.reproduce         # ONE command: every CSV, figure, the explorer and results page (about 12 min)
+python -m hospmit.reproduce --core-only   # benchmark tables and figures only
 ```
 
 ## Add your own planner or action
@@ -60,8 +60,8 @@ Planners and actions register by name, so another group can score a new idea on 
 
 ```python
 # my_planner.py
-from pqcplan.registry import register_planner
-from pqcplan.planners import make_plan, defer_choices
+from hospmit.registry import register_planner
+from hospmit.planners import make_plan, defer_choices
 
 @register_planner("my_planner")
 def my_planner(problem, budget, rng):
@@ -69,10 +69,10 @@ def my_planner(problem, budget, rng):
 ```
 
 ```powershell
-python -m pqcplan.score --planner my_planner:my_planner
+python -m hospmit.score --planner my_planner:my_planner
 ```
 
-To use your own parameter values instead of the assumed defaults, see [`docs/parameter_elicitation.md`](docs/parameter_elicitation.md) and `python -m pqcplan.params FILE`. Where every parameter comes from: [`results/parameters.md`](results/parameters.md).
+To use your own parameter values instead of the assumed defaults, see [`docs/parameter_elicitation.md`](docs/parameter_elicitation.md) and `python -m hospmit.params FILE`. Where every parameter comes from: [`results/parameters.md`](results/parameters.md).
 
 ## Documentation
 
@@ -92,11 +92,11 @@ To use your own parameter values instead of the assumed defaults, see [`docs/par
 
 ```text
 .
-├── pqcplan/        # THE ACTION-AWARE SYSTEM (model, planners, shared actions, harm simulator, experiments, benchmark, CBOM adapter)
+├── hospmit/        # THE ACTION-AWARE SYSTEM (model, planners, shared actions, harm simulator, experiments, benchmark, CBOM adapter)
 ├── schemas/        # JSON Schema for the hcbom: property set
 ├── examples/       # CBOM and parameter-override examples
 ├── elicitation/    # expert questionnaire kit
-├── results/        # generated by `python -m pqcplan.reproduce`
+├── results/        # generated by `python -m hospmit.reproduce`
 ├── docs/           # documentation, results page, explorer, manuscript drafts
 ├── scripts/        # page and manuscript builders
 ├── tests/

@@ -4,11 +4,11 @@ import itertools
 import numpy as np
 import pytest
 
-from pqcplan.benchmark import run_cell
-from pqcplan.fairness import RANKING_BASELINES, menu_adapted
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import Option, VendorPolicy, full_migration_cost, make_problem
-from pqcplan.planners import optimizer, solve_exact
+from hospmit.benchmark import run_cell
+from hospmit.fairness import RANKING_BASELINES, menu_adapted
+from hospmit.inventory import generate_inventory
+from hospmit.model import Option, VendorPolicy, full_migration_cost, make_problem
+from hospmit.planners import optimizer, solve_exact
 
 
 def _brute(options, budget):
@@ -50,7 +50,7 @@ def test_menu_adapted_baselines_respect_budget_and_cannot_beat_the_optimum():
 
 
 def test_menu_adaptation_leaves_the_planner_registry_untouched():
-    import pqcplan.planners as pl
+    import hospmit.planners as pl
     original = pl.fill_in_order
     pr = make_problem(generate_inventory(20, seed=0))
     menu_adapted("rank_risk", "density")(pr, 10, np.random.default_rng(0))
@@ -64,7 +64,7 @@ def _tiny_problem(seed=0, n=4):
 
 def test_timeline_milp_matches_brute_force_and_records_status():
     pytest.importorskip("scipy")
-    from pqcplan.timeline import _caps, _options, timeline_milp
+    from hospmit.timeline import _caps, _options, timeline_milp
     pr, B = _tiny_problem(seed=2, n=4)
     years, cap = 2, 2
     plan = timeline_milp(pr, B, years, time_limit=20, max_starts=cap)
@@ -88,7 +88,7 @@ def test_timeline_milp_matches_brute_force_and_records_status():
 
 def test_better_schedulers_are_ordered_and_feasible():
     pytest.importorskip("scipy")
-    from pqcplan.timeline import schedule_static, timeline_greedy, timeline_milp
+    from hospmit.timeline import schedule_static, timeline_greedy, timeline_milp
     pr, B = _tiny_problem(seed=3, n=8)
     stat = optimizer(pr, B, np.random.default_rng(0)).choices
     years, cap = 4, 3

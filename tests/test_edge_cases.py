@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import make_problem
-from pqcplan.planners import run_planners, solve_exact
+from hospmit.inventory import generate_inventory
+from hospmit.model import make_problem
+from hospmit.planners import run_planners, solve_exact
 
 
 def test_empty_inventory_runs_every_planner():

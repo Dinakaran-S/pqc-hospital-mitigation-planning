@@ -5,9 +5,9 @@ from pathlib import Path
 
 CODE = """
 import numpy as np
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import VendorPolicy, full_migration_cost, make_problem
-from pqcplan.shared import build_shared_problem, make_groups, solve_shared_exact
+from hospmit.inventory import generate_inventory
+from hospmit.model import VendorPolicy, full_migration_cost, make_problem
+from hospmit.shared import build_shared_problem, make_groups, solve_shared_exact
 out = []
 for seed in range(6):
     assets = generate_inventory(40, seed=seed, vendor_blocked_share=0.3)
@@ -22,7 +22,7 @@ print(repr(out))
 
 
 FAIL_CODE = """
-from pqcplan.phase2 import failure_experiment, shared_sensitivity
+from hospmit.phase2 import failure_experiment, shared_sensitivity
 print(repr(failure_experiment(qs=(0.25,), seeds=(0, 1, 2))))
 print(repr(shared_sensitivity(n=12, seed=0)))
 """
@@ -42,7 +42,7 @@ def test_failure_and_shared_experiments_are_independent_of_hash_seed():
 
 
 def test_normalise_line_endings_rewrites_crlf(tmp_path):
-    from pqcplan.reproduce import normalise_line_endings
+    from hospmit.reproduce import normalise_line_endings
     (tmp_path / "results").mkdir()
     (tmp_path / "docs").mkdir()
     f = tmp_path / "results" / "x.csv"

@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from pqcplan import ACTION_REGISTRY, Asset, VendorPolicy, generate_inventory, make_problem
-from pqcplan.model import (
+from hospmit import ACTION_REGISTRY, Asset, VendorPolicy, generate_inventory, make_problem
+from hospmit.model import (
     LEGACY_OPTIONS, SCENARIOS, expected_exposure, is_available, scale_effectiveness,
     scenario_exposure, shift_scenarios,
 )
@@ -124,3 +124,9 @@ def test_options_list_defer_first_and_cost_zero():
     problem = make_problem(generate_inventory(20, seed=1))
     for opts in problem.options.values():
         assert opts[0].action == "defer" and opts[0].cost == 0
+
+
+def test_null_effectiveness_gives_no_lead():
+    from hospmit.analysis import breakeven_experiment
+    rows = breakeven_experiment(seeds=range(3), scales=(0.0,))
+    assert all(abs(r["mean_gap_vs_migrate_only"]) < 1e-9 for r in rows)

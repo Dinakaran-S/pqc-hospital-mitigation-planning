@@ -33,6 +33,6 @@ The paper itself says the most valuable outcome is the insight gained from the p
 
 ## What the repository does
 
-`europol_scored` (in `pqcplan/planners.py`) uses `europol_score` for both scores, orders assets by risk (high first) then migration time (low first), then complexity, and migrates in that order. Not reproduced: the matrix figure's exact cell colours.
+`europol_scored` (in `hospmit/planners.py`) uses `europol_score` for both scores, orders assets by risk (high first) then migration time (low first), then complexity, and migrates in that order. Not reproduced: the matrix figure's exact cell colours.
 
 **Mapping caveat:** the paper's *exposure* factor is about who can reach the data (owned infrastructure, third parties, public). Our synthetic assets have no such field, so `europol_scored` uses 3 for key-exchange assets and 2 for signature assets. That is our assumption and probably the weakest part of this baseline; real inventories should rate exposure by network position.

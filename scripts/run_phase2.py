@@ -2,7 +2,7 @@
 import collections, csv, os, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from pqcplan import phase2 as P
+from hospmit import phase2 as P
 
 
 def write(name, rows):

@@ -1,17 +1,17 @@
 """Head-to-head adapter for Lee's open_pqc_transition_planner (optional).
 
-Lee's repository (MIT) is NOT a dependency of pqcplan. This module needs a
+Lee's repository (MIT) is NOT a dependency of hospmit. This module needs a
 local checkout plus numpy, scipy, pandas and jsonschema; nothing runs on
-import. Usage:  python -m pqcplan.lee_adapter --lee PATH_TO_CHECKOUT/src
+import. Usage:  python -m hospmit.lee_adapter --lee PATH_TO_CHECKOUT/src
 
 Direction of the mapping: Lee's synthetic CBOM is the common inventory. Each
-transition-required record becomes one pqcplan Asset, so both planners plan
-for the same assets. Both plans are then scored on pqcplan's independent
-harm simulator (pqcplan.harm_sim), which neither planner uses internally.
+transition-required record becomes one hospmit Asset, so both planners plan
+for the same assets. Both plans are then scored on hospmit's independent
+harm simulator (hospmit.harm_sim), which neither planner uses internally.
 
 Not comparable (see docs/lee_head_to_head.md): Lee's model has two routes
 (direct, hybrid-first) and quarterly staffing, change-window, RTO, evidence
-and precedence constraints. pqcplan has eight actions, one total budget and no
+and precedence constraints. hospmit has eight actions, one total budget and no
 precedence. The mapping below is an assumption, not a validated equivalence.
 """
 import argparse
@@ -28,7 +28,7 @@ KEEP = ("optimizer", "greedy_action", "migrate_only_optimal", "rank_risk", "rank
 
 
 def lee_to_assets(cbom, vendor_lag_q=4):
-    """Map Lee's transition-required records to pqcplan Assets.
+    """Map Lee's transition-required records to hospmit Assets.
 
     role: 'sig' when w_sig > w_conf, else 'kex'.
     weight: w_conf + w_sig.  lifetime: confidentiality_shelf_life_years.
@@ -57,13 +57,13 @@ def lee_plan_to_choices(schedule):
 
 
 def choices_to_naive_schedule(choices, by_id):
-    """Translate pqcplan choices into Lee's schedule format with NAIVE timing.
+    """Translate hospmit choices into Lee's schedule format with NAIVE timing.
 
-    migrate -> direct route finishing after pqcplan's 4-year delay (quarter 16);
+    migrate -> direct route finishing after hospmit's 4-year delay (quarter 16);
     hybridize -> hybrid-first route at its 2-year delay (quarter 8). Every other
     action has no counterpart in Lee's model and is left unscheduled. Timing
     ignores Lee's staffing, window, RTO and precedence limits on purpose: the
-    resulting violation counts show how far a pqcplan plan is from executable
+    resulting violation counts show how far a hospmit plan is from executable
     under his model.
     """
     sched = {}

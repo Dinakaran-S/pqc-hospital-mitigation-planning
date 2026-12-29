@@ -8,8 +8,8 @@ model agrees with it.
 
 Data is split into **in transit** (WAN and LAN traffic) and **at rest** (stored
 data and backups). The split by asset category is `TRANSIT_SHARE` in
-`pqcplan/model.py` (the same numbers as the WAN+LAN shares in
-`pqcplan/harm_sim.py`, so planner and simulator share this assumption).
+`hospmit/model.py` (the same numbers as the WAN+LAN shares in
+`hospmit/harm_sim.py`, so planner and simulator share this assumption).
 
 | Action | What it is | Protects | Cannot protect | Failure modes (not yet modelled unless stated) |
 |---|---|---|---|---|

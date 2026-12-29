@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from pqcplan.inventory import generate_inventory  # noqa: E402
+from hospmit.inventory import generate_inventory  # noqa: E402
 
 
 def main():

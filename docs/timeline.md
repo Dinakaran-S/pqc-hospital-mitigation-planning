@@ -2,7 +2,7 @@
 
 > **Numbers in this file come from the model used before Phase 1 (all 30 cohorts counted, whole-asset effectiveness, benchmark v1) and are superseded.** The corrected results are in `docs/paper.md`, `docs/phase1_results.md` to `docs/phase3_results.md` and the regenerated `results/` files. The text is kept for the method description and history; do not cite its numbers.
 
-`pqcplan/timeline.py` adds the missing time dimension to the action-aware model.
+`hospmit/timeline.py` adds the missing time dimension to the action-aware model.
 The budget arrives in yearly tranches (unspent money rolls forward), and an
 action started in year s takes effect s years later than its stated delay.
 Reproduce with `python scripts/run_timeline.py` (needs scipy for the joint

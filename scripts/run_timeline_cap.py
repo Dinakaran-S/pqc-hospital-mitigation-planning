@@ -2,10 +2,10 @@
 import csv, os, sys, statistics as st
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from pqcplan.inventory import generate_inventory
-from pqcplan.model import VendorPolicy, make_problem, full_migration_cost
-from pqcplan.planners import optimizer
-from pqcplan.timeline import timeline_milp, schedule_static, schedule_ranking
+from hospmit.inventory import generate_inventory
+from hospmit.model import VendorPolicy, make_problem, full_migration_cost
+from hospmit.planners import optimizer
+from hospmit.timeline import timeline_milp, schedule_static, schedule_ranking
 rows = []
 rng = np.random.default_rng(0)
 for seed in range(6):
