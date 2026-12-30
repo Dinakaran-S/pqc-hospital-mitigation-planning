@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
@@ -90,7 +90,7 @@ DEFAULT_CATEGORY_PROFILES: dict[str, dict[str, Any]] = {
 
 
 def load_inventory_json(path: str | Path) -> list[InventoryAsset]:
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    payload = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     source_type = payload.get("metadata", {}).get("source_type", "oss_reference")
     assets: list[InventoryAsset] = []
     for raw in payload["assets"]:
