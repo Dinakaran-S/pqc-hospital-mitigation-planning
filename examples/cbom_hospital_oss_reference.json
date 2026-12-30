@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "schema_version": "hcbom-v2-draft",
+    "source_type": "oss_reference",
+    "disclaimer": "Reference hospital architecture derived from open-source healthcare components; not a private hospital audit."
+  },
+  "assets": [
+    {
+      "asset_id": "OSS-EHR-01",
+      "name": "OpenMRS / PostgreSQL Clinical Core",
+      "category": "ehr_core",
+      "role": "kex",
+      "complexity": 6,
+      "cost_units": 3.2,
+      "data_lifetime_years": 25,
+      "retention_floor_years": 7,
+      "channel_shares": {
+        "wan_transit": 0.20,
+        "lan_transit": 0.20,
+        "at_rest_db": 0.40,
+        "backup_archive": 0.20
+      },
+      "tags": ["openmrs", "ehr", "hipaa-like"]
+    },
+    {
+      "asset_id": "OSS-PACS-01",
+      "name": "Orthanc DICOM Archive & WADO Proxy",
+      "category": "pacs_imaging",
+      "role": "kex",
+      "complexity": 5,
+      "cost_units": 2.6,
+      "data_lifetime_years": 20,
+      "retention_floor_years": 7,
+      "channel_shares": {
+        "wan_transit": 0.25,
+        "lan_transit": 0.25,
+        "at_rest_db": 0.30,
+        "backup_archive": 0.20
+      },
+      "tags": ["orthanc", "dicom", "imaging"]
+    },
+    {
+      "asset_id": "OSS-FHIR-01",
+      "name": "HL7/FHIR Interoperability Gateway",
+      "category": "hl7_fhir_gateway",
+      "role": "sig",
+      "complexity": 4,
+      "cost_units": 1.4,
+      "data_lifetime_years": 10,
+      "retention_floor_years": 3,
+      "channel_shares": {
+        "wan_transit": 0.45,
+        "lan_transit": 0.25,
+        "at_rest_db": 0.20,
+        "backup_archive": 0.10
+      },
+      "tags": ["fhir", "hl7", "edge"]
+    },
+    {
+      "asset_id": "OSS-IAM-01",
+      "name": "Keycloak Identity & Token Authority",
+      "category": "iam_sso",
+      "role": "sig",
+      "complexity": 4,
+      "cost_units": 1.2,
+      "data_lifetime_years": 8,
+      "retention_floor_years": 2,
+      "channel_shares": {
+        "wan_transit": 0.40,
+        "lan_transit": 0.30,
+        "at_rest_db": 0.20,
+        "backup_archive": 0.10
+      },
+      "tags": ["keycloak", "iam", "signing"]
+    },
+    {
+      "asset_id": "OSS-BAK-01",
+      "name": "Immutable Offsite Object Backup",
+      "category": "backup_replica",
+      "role": "kex",
+      "complexity": 3,
+      "cost_units": 1.8,
+      "data_lifetime_years": 15,
+      "retention_floor_years": 7,
+      "channel_shares": {
+        "wan_transit": 0.10,
+        "lan_transit": 0.05,
+        "at_rest_db": 0.15,
+        "backup_archive": 0.70
+      },
+      "tags": ["backup", "worm", "archive"]
+    },
+    {
+      "asset_id": "OSS-BIL-01",
+      "name": "Billing & Claims Ledger",
+      "category": "billing_payments",
+      "role": "sig",
+      "complexity": 3,
+      "cost_units": 1.0,
+      "data_lifetime_years": 7,
+      "retention_floor_years": 5,
+      "channel_shares": {
+        "wan_transit": 0.35,
+        "lan_transit": 0.20,
+        "at_rest_db": 0.30,
+        "backup_archive": 0.15
+      },
+      "tags": ["billing", "ledger"]
+    }
+  ]
+}
