@@ -1,0 +1,13 @@
+{
+  "invalid_server_strings": [
+    {
+      "server_string": "www.sgpgi.ac.in:443",
+      "error_message": "Could not resolve hostname www.sgpgi.ac.in"
+    }
+  ],
+  "server_scan_results": [],
+  "date_scans_started": "2026-12-31T07:41:24.283003Z",
+  "date_scans_completed": "2026-12-31T07:41:24.562592Z",
+  "sslyze_version": "7.0.1",
+  "sslyze_url": "https://github.com/nabla-c0d3/sslyze"
+}
